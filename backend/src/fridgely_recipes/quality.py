@@ -5,6 +5,7 @@ Thermometer endpoints: https://www.fda.gov/food/buy-store-serve-safe-food/safe-f
 """
 import re
 import math
+import unicodedata
 
 
 class RecipeQualityError(ValueError):
@@ -27,9 +28,14 @@ CHECKED_EXTRAS = {
 # such as "without salt and pepper" in the same omission scope.
 INSTRUCTION_BREAK = re.compile(
     r'[.;,]|\b(?:then|but)\b|\band(?=\s+(?:add|use|include|season|sprinkle|'
-    r'cook|bake|roast|grill|fry|boil|steam|simmer|poach|broil|sear|saute|'
+    r'preheat|cook|bake|roast|grill|fry|boil|steam|simmer|poach|broil|sear|saute|'
     r'microwave|cut|slice|dice|cube|halve|quarter|place|put|arrange|mix|'
     r'combine|stir|serve|with|do|never|omit|skip)\b)')
+
+
+def instruction_text(text):
+    # Match customary accented English actions, without changing stored steps.
+    return ''.join(c for c in unicodedata.normalize('NFKD',text.casefold()) if not unicodedata.combining(c))
 
 
 def omission_before(tokens):
@@ -52,7 +58,7 @@ def omission_after(tokens):
 
 def required_extra(step, ingredient):
     """Distinguish explicit bounded omissions from actual ingredient use."""
-    for clause in INSTRUCTION_BREAK.split(step.casefold()):
+    for clause in INSTRUCTION_BREAK.split(instruction_text(step)):
         tokens = re.findall(r'[a-z]+',clause)
         for index, token in enumerate(tokens):
             if token == ingredient and not omission_before(tokens[:index]) and not omission_after(tokens[index+1:index+6]):
@@ -131,10 +137,14 @@ PROTEINS = {'chicken','turkey','duck','poultry','fish','salmon','cod','trout','t
 COOK_ACTIONS = {'cook','bake','roast','grill','fry','boil','steam','simmer','poach','broil','sear','saute','brown','microwave'}
 POTATO_PREP = {'cut','slice','dice','cube','halve','quarter','boil','parboil','microwave','precook'}
 ALIASES = {'potatoes':'potato','tomatoes':'tomato','eggs':'egg','olives':'olive','strawberries':'strawberry'}
+EQUIPMENT = {'grill','microwave'}
+EQUIPMENT_NOUN_PREFIX = {'the','a','an','your','our','their','my','its','this','that',
+    'hot','clean','preheated','on','in','under','over','onto','into','from','with','using','of'}
+EQUIPMENT_SETUP = {'coat','oil','grease','clean','wipe','preheat','prepare','heat','use'}
 
 
 def food_words(text):
-    return {ALIASES.get(word,word) for word in re.findall(r'[a-z]+',text.casefold())}
+    return {ALIASES.get(word,word) for word in re.findall(r'[a-z]+',instruction_text(text))}
 
 
 def raw_words(name):
@@ -145,11 +155,14 @@ def raw_words(name):
 
 def preparation_clauses(steps):
     for step in steps:
-        parts = INSTRUCTION_BREAK.split(step.casefold())
+        parts = INSTRUCTION_BREAK.split(instruction_text(step))
         for clause in (piece for part in parts for piece in re.split(r'\b(?:serve|serving)\b',part)):
             tokens = re.findall(r'[a-z]+',clause)
-            if tokens[:1] == ['preheat']:
-                tokens = tokens[tokens.index('and')+1:] if 'and' in tokens else []
+            if 'preheat' in tokens:
+                position=tokens.index('preheat')
+                if not positive_action(tokens[:position],COOK_ACTIONS | POTATO_PREP):
+                    tail=tokens[position+1:]
+                    tokens=tail[tail.index('and')+1:] if 'and' in tail else []
             yield tokens
 
 
@@ -158,7 +171,10 @@ def positive_action(tokens, actions):
         previous = tokens[max(0,index-3):index]
         negative = (previous[-1:] in [['not'],['never']] or previous[-2:] == ['don','t'] or
                     previous[-3:] == ['no','need','to'])
-        if word in actions and not negative:
+        equipment_noun = word in EQUIPMENT and (
+            bool(previous) and previous[-1] in EQUIPMENT_NOUN_PREFIX or
+            previous[-1:] != ['to'] and bool(set(tokens[:index]) & EQUIPMENT_SETUP))
+        if word in actions and not negative and not equipment_noun:
             return True
     return False
 
