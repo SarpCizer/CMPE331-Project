@@ -202,7 +202,8 @@ def test_contracted_omissions_and_positive_controls(instruction,omitted):
 ])
 def test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking(instruction,usable,curate):
     candidate={**RECIPE,'title':'Fish preparation review','ingredients':['fish','olive oil'],
-        'ingredientAmounts':['200 g','10 ml'],'cookingMinutes':25,'steps':[instruction,'Serve.']}
+        'ingredientAmounts':['200 g','10 ml'],'cookingMinutes':25,
+        'steps':['Brush the fish with the oil.',instruction,'Serve.']}
     if not usable:
         with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
         assert failure.value.status==502

@@ -132,6 +132,60 @@
       "cookingMinutes": 25,
       "caloriesPerServing": 400,
       "servings": 2
+    },
+    "additional_oil_baked_chicken": {
+      "title": "Baked Chicken and Potato",
+      "ingredients": [
+        "chicken breast",
+        "potato",
+        "onion",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "400 g",
+        "300 g",
+        "1 pcs",
+        "5 g",
+        "20 ml"
+      ],
+      "steps": [
+        "Preheat oven to 200°C",
+        "Cut potato into wedges",
+        "Season chicken with salt",
+        "Bake chicken and potato for 30 minutes",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve with onion"
+      ],
+      "cookingMinutes": 40,
+      "caloriesPerServing": 420,
+      "servings": 4
+    },
+    "additional_oil_grilled_chicken": {
+      "title": "Grilled Chicken and Spinach",
+      "ingredients": [
+        "chicken breast",
+        "spinach",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "100 g",
+        "5 g",
+        "20 ml"
+      ],
+      "steps": [
+        "Preheat grill to 200°C",
+        "Season chicken with salt",
+        "Grill chicken for 6 minutes per side",
+        "Add spinach to grill for 1 minute",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve chicken with spinach"
+      ],
+      "cookingMinutes": 15,
+      "caloriesPerServing": 320,
+      "servings": 2
     }
   },
   "valid": {
@@ -207,34 +261,6 @@
       "cookingMinutes": 15,
       "caloriesPerServing": 260,
       "servings": 2
-    },
-    "4180ddc364fc4393b3862ae0130b688c": {
-      "title": "Baked Chicken and Potato",
-      "ingredients": [
-        "chicken breast",
-        "potato",
-        "onion",
-        "salt",
-        "olive oil"
-      ],
-      "ingredientAmounts": [
-        "400 g",
-        "300 g",
-        "1 pcs",
-        "5 g",
-        "20 ml"
-      ],
-      "steps": [
-        "Preheat oven to 200°C",
-        "Cut potato into wedges",
-        "Season chicken with salt",
-        "Bake chicken and potato for 30 minutes",
-        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
-        "Serve with onion"
-      ],
-      "cookingMinutes": 40,
-      "caloriesPerServing": 420,
-      "servings": 4
     },
     "43aa087e796f40fdbdc8a41c5685e4d1": {
       "title": "Grilled Salmon with Spinach",
@@ -313,32 +339,6 @@
       ],
       "cookingMinutes": 30,
       "caloriesPerServing": 380,
-      "servings": 2
-    },
-    "a6f5dff78f1944afaf58bda19121a2e0": {
-      "title": "Grilled Chicken and Spinach",
-      "ingredients": [
-        "chicken breast",
-        "spinach",
-        "salt",
-        "olive oil"
-      ],
-      "ingredientAmounts": [
-        "200 g",
-        "100 g",
-        "5 g",
-        "20 ml"
-      ],
-      "steps": [
-        "Preheat grill to 200°C",
-        "Season chicken with salt",
-        "Grill chicken for 6 minutes per side",
-        "Add spinach to grill for 1 minute",
-        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
-        "Serve chicken with spinach"
-      ],
-      "cookingMinutes": 15,
-      "caloriesPerServing": 320,
       "servings": 2
     },
     "99473425fd8f49a6bcb4c8183e5b8e11": {

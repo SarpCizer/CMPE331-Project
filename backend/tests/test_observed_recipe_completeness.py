@@ -46,6 +46,11 @@ def test_negating_rice_cooking_cannot_make_raw_inventory_already_cooked():
     with pytest.raises(RecipeError):validate_batch([candidate],())
 
 
+def test_boiling_water_without_rice_does_not_prepare_later_assumed_cooked_rice():
+    candidate={**RECIPE,'steps':['Boil water.','Add cooked rice and stir.']}
+    with pytest.raises(RecipeError):validate_batch([candidate],())
+
+
 @pytest.mark.parametrize('title,ingredients,amounts,steps',[
     ('Potatoes without chives',['potato'],['200 g'],['Bake the potato until tender.']),
     ('Chive-free potatoes',['potato'],['200 g'],['Bake the potato until tender.']),
