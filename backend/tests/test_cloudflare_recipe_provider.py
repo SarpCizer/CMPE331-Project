@@ -51,9 +51,9 @@ def cloudflare_host(tmp_path, monkeypatch):
     engine = make_engine(url)
     migrate(engine)
     engine.dispose()
-    state.new_app = lambda: host.create_app(
+    state.new_app = lambda **options: host.create_app(
         database_url=url, jwt_secret="test-cloudflare-signing-secret-at-least-32-bytes",
-        frontend_dir=tmp_path,
+        frontend_dir=tmp_path, **options,
     )
     return state
 
