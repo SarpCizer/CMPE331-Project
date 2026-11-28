@@ -202,6 +202,16 @@ def action_applies(recipe, names, target, actions):
     return False
 
 
+def serves_named_food(steps, target):
+    for step in steps:
+        for clause in INSTRUCTION_BREAK.split(instruction_text(step)):
+            tokens = re.findall(r'[a-z]+', clause)
+            if positive_action(tokens, {'serve'}) and any(
+                    ALIASES.get(token, token) == target and required_extra(clause, token) for token in tokens):
+                return True
+    return False
+
+
 def review_observed_completeness(recipe, names):
     """Bounded checks from the captured 94e98ab batch, not general food NLP."""
     listed = set().union(*(food_words(name) for name in names))
@@ -222,14 +232,17 @@ def review_observed_completeness(recipe, names):
             if mentioned and context & {'rice'} and positive_action(tokens, {'cook','boil','steam','simmer'}):
                 prepared = True
 
-    if 'oil' in listed and not any(required_extra(step, word)
-            for step in recipe.steps for word in ('oil','grease','greased','oiled')):
+    if 'oil' in listed and not any(required_extra(step, token)
+            for step in recipe.steps for token in ('oil','grease','greased','oiled')):
         raise RecipeQualityError('unused_measured_oil')
 
     if 'egg' in listed and action_applies(recipe, names, {'egg'}, {'bake'}):
         assembly = COOK_ACTIONS | {'add','mix','combine','stir','layer','arrange','place','put','fold','pour'}
+        preparation = recipe.model_copy(update={'steps': [
+            re.split(r'\b(?:serve|serving)\b', instruction_text(step), maxsplit=1)[0] for step in recipe.steps]})
         for vegetable in ('onion','tomato'):
-            if vegetable in listed and not action_applies(recipe, names, {vegetable}, assembly):
+            if (vegetable in listed and not action_applies(preparation, names, {vegetable}, assembly)
+                    and not serves_named_food(recipe.steps, vegetable)):
                 raise RecipeQualityError('incomplete_egg_bake_assembly')
 
 
