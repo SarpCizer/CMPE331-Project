@@ -194,6 +194,7 @@ jobs:
         run: |
           mkdir -p test-results
           python -m pytest backend/tests --cov=backend/src --cov-branch --cov-report=xml:test-results/coverage.xml --cov-report=json:test-results/backend-coverage.json --junitxml=test-results/backend-junit.xml -q | tee test-results/backend.log
+          python scripts/tests/audit_skips.py --junit test-results/backend-junit.xml --revision "$TESTED_REVISION" --require-no-skips --output test-results/skip-audit.json
       - name: Functional acceptance cases through the real host
         run: node --test tests/functional/requirements.test.mjs | tee test-results/acceptance.log
       - name: Build web app and start isolated integrated host
