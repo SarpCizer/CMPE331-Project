@@ -1,0 +1,161 @@
+[
+  {
+    "id": 15279120725,
+    "name": "coverage-policy-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 569,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15279120725",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15279120725/zip",
+    "expired": false,
+    "created_at": "2026-11-28T19:58:45Z",
+    "expires_at": "2026-12-28T19:58:44Z",
+    "updated_at": "2026-11-28T19:58:45Z",
+    "digest": "sha256:fb25a56c13a2b59a7cd9462b3edf8efa349e6743efbb6ae49391a47b72174f21",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    },
+    "verified_archive_sha256": "fb25a56c13a2b59a7cd9462b3edf8efa349e6743efbb6ae49391a47b72174f21"
+  },
+  {
+    "id": 15279031238,
+    "name": "sonarqube-evidence-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 221675,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15279031238",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15279031238/zip",
+    "expired": false,
+    "created_at": "2026-11-28T20:01:42Z",
+    "expires_at": "2026-12-28T20:01:40Z",
+    "updated_at": "2026-11-28T20:01:42Z",
+    "digest": "sha256:28c89743b020cd6ce4aa9660cd6acc9b7eb798507d11182776812a5de1b34bfe",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    },
+    "verified_archive_sha256": "28c89743b020cd6ce4aa9660cd6acc9b7eb798507d11182776812a5de1b34bfe"
+  },
+  {
+    "id": 15278910148,
+    "name": "mutation-evidence-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 5752,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278910148",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278910148/zip",
+    "expired": false,
+    "created_at": "2026-11-28T19:47:22Z",
+    "expires_at": "2026-12-28T19:47:21Z",
+    "updated_at": "2026-11-28T19:47:22Z",
+    "digest": "sha256:c5d8a810d1e4e24b5ae02d9cbb8acc615f00b1625613c407a9ecd7c936c9119e",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    },
+    "verified_archive_sha256": "c5d8a810d1e4e24b5ae02d9cbb8acc615f00b1625613c407a9ecd7c936c9119e"
+  },
+  {
+    "id": 15278735094,
+    "name": "zap-evidence-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 24094,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278735094",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278735094/zip",
+    "expired": false,
+    "created_at": "2026-11-28T19:46:18Z",
+    "expires_at": "2026-12-28T19:46:18Z",
+    "updated_at": "2026-11-28T19:46:18Z",
+    "digest": "sha256:733008a51ec7b755f80efe53ee1a04477660e519dddaf91a6e770ba8567c0fdb",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    },
+    "verified_archive_sha256": "733008a51ec7b755f80efe53ee1a04477660e519dddaf91a6e770ba8567c0fdb"
+  },
+  {
+    "id": 15278535875,
+    "name": "source-archive-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 706129,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278535875",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278535875/zip",
+    "expired": false,
+    "created_at": "2026-11-28T19:44:55Z",
+    "expires_at": "2026-12-28T19:44:53Z",
+    "updated_at": "2026-11-28T19:44:55Z",
+    "digest": "sha256:dc80344cd0fcb14bc47af1b075eb9248b3675fd736bb4ed0cf6a659ac6eb9b4a",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    }
+  },
+  {
+    "id": 15278423428,
+    "name": "integrated-evidence-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 10438943,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278423428",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278423428/zip",
+    "expired": false,
+    "created_at": "2026-11-28T19:58:31Z",
+    "expires_at": "2026-12-28T19:58:28Z",
+    "updated_at": "2026-11-28T19:58:31Z",
+    "digest": "sha256:da1a1d6b5ee524832c3ffec5baf99e37ac945583ea7389ccc93ffecbdc638d8d",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    },
+    "verified_archive_sha256": "da1a1d6b5ee524832c3ffec5baf99e37ac945583ea7389ccc93ffecbdc638d8d"
+  },
+  {
+    "id": 15278391377,
+    "name": "secret-scan-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 356,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278391377",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278391377/zip",
+    "expired": false,
+    "created_at": "2026-11-28T19:44:48Z",
+    "expires_at": "2026-12-28T19:44:47Z",
+    "updated_at": "2026-11-28T19:44:48Z",
+    "digest": "sha256:26258a0de44bde3739ba8205a3eae93253f3fdd55e352a38de9bbc1d4f76a7b6",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    },
+    "verified_archive_sha256": "26258a0de44bde3739ba8205a3eae93253f3fdd55e352a38de9bbc1d4f76a7b6"
+  },
+  {
+    "id": 15278311752,
+    "name": "container-evidence-31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+    "size_in_bytes": 562,
+    "url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278311752",
+    "archive_download_url": "https://api.github.com/repos/SarpCizer/CMPE331-Project/actions/artifacts/15278311752/zip",
+    "expired": false,
+    "created_at": "2026-11-28T19:45:36Z",
+    "expires_at": "2027-02-26T19:44:18Z",
+    "updated_at": "2026-11-28T19:45:36Z",
+    "digest": "sha256:f26d3b3c4c1957c106d3af6b96f161af56201487d67c23129d9bb630abcea8ec",
+    "workflow_run": {
+      "id": 46182723518,
+      "repository_id": 1386339700,
+      "head_repository_id": 1386339700,
+      "head_branch": "fix/complete-recipe-preparation",
+      "head_sha": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b"
+    },
+    "verified_archive_sha256": "f26d3b3c4c1957c106d3af6b96f161af56201487d67c23129d9bb630abcea8ec"
+  }
+]

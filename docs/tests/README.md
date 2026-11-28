@@ -2,12 +2,18 @@
 
 This folder contains the requirement traceability, executed results, non-functional
 measurements, code-quality evidence and review report for the integrated application.
-The latest final verification candidate is
-[`final-software-test-report.md`](final-software-test-report.md) and its companion
-PDF. It identifies measured source `93d60d0`, actual nine-job CI 46157083697,
-the current browser/module inventories and 57 assertion mappings. Deployment
-and review status are explicit; isolated passes do not imply a live release.
-The source-pinned historical `software-test-report.md` and PDF remain intact.
+The current review copy is
+[`review-software-test-report.md`](review-software-test-report.md) and its
+[companion PDF](review-software-test-report.pdf). It identifies measured source
+`31f3b4a`, actual nine-job CI 46182723518, 1,142 backend passes without skips,
+57 browser cases, 41 backend modules, 57 criterion mappings and 36 killed
+seeded mutations. All 402 missing-PostgreSQL cases from the 740-pass local
+run have exact passed counterparts in that CI. Independent peer approval,
+protected-main merge and exact-source production verification remain pending.
+This copy cannot be relabelled final without actual release evidence.
+The earlier `final-software-test-report.md` and PDF identify the historical
+`93d60d0` candidate; `software-test-report.md` preserves the approved course
+baseline. Their measurements are not relabelled as current-source results.
 All report figures and the actual Sonar dashboard are embedded in the PDF.
 
 For current assignment and integration status, read

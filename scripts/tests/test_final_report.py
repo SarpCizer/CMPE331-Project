@@ -19,7 +19,7 @@ class FinalReportTests(unittest.TestCase):
         self.base = self.root/'docs/tests'
         shutil.copytree(report.BASE,self.base)
         scripts = self.root/'scripts/tests';scripts.mkdir(parents=True)
-        for name in ('export_final_report.py','review_follow_up.py'):
+        for name in ('export_final_report.py','review_follow_up.py','final_release_evidence.py','audit_skips.py'):
             shutil.copy2(report.ROOT/'scripts/tests'/name,scripts/name)
         self.output = self.root/'build/not-created/final'
 
@@ -33,14 +33,19 @@ class FinalReportTests(unittest.TestCase):
         self.assertFalse(self.output.exists())
         result = self.run_export()
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertTrue((self.output/'Fridgely-Final-Software-Test-Report.pdf').read_bytes().startswith(b'%PDF-'))
-        text = (self.output/'Fridgely-Final-Software-Test-Report.md').read_text(encoding='utf-8')
+        config=report.read(self.base/'final-report-input.json')
+        name='Fridgely-Software-Test-Report-Review-Copy' if config.get('publication_status')=='review-candidate' else 'Fridgely-Final-Software-Test-Report'
+        self.assertTrue((self.output/(name+'.pdf')).read_bytes().startswith(b'%PDF-'))
+        text = (self.output/(name+'.md')).read_text(encoding='utf-8')
         self.assertIn(report.read(self.base/'final-report-input.json')['source_revision'],text)
         self.assertIn('completion.spec.js',text)
         self.assertIn('failed the 500 ms requirement',text)
         self.assertIn('371.47',text)
         self.assertIn('28 unique',text)
         self.assertEqual(len(list((self.output/'final-release/figures').glob('*.svg'))),3)
+        if config.get('publication_status')=='review-candidate':
+            self.assertIn('Review copy - release gates pending',text)
+            self.assertIn('independent peer approval, protected-main merge and exact-source live verification remain pending',text)
 
     def test_mismatched_revision_cannot_publish(self):
         config = report.read(self.base/'final-report-input.json');config['source_revision']='0'*40
@@ -76,6 +81,15 @@ class FinalReportTests(unittest.TestCase):
         index['files']['sonar/quality-gate.json']={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
         self.put(root/'evidence-index.json',index)
         with self.assertRaisesRegex(ValueError,'evaluated Sonar conditions'):
+            report.load(self.base)
+
+    def test_candidate_cannot_be_relabelled_final_without_actual_release_evidence(self):
+        config=report.read(self.base/'final-report-input.json')
+        if config.get('publication_status')!='review-candidate':
+            self.skipTest('Only applicable to a source-qualified review candidate')
+        config['publication_status']='verified-release'
+        self.put(self.base/'final-report-input.json',config)
+        with self.assertRaisesRegex(ValueError,'Final publication requires'):
             report.load(self.base)
 
 

@@ -49,6 +49,7 @@ def node_count(path):
 
 def load(base=BASE):
     config = read(base/'final-report-input.json')
+    modern = config.get('schema_version',1)>=2
     source = config['source_revision']
     if not re.fullmatch('[0-9a-f]{40}',source): raise ValueError('Invalid full source revision')
     root = (base/config['evidence_root']).resolve()
@@ -61,8 +62,8 @@ def load(base=BASE):
         'integrated/penetration.json','integrated/postgresql-load.json','integrated/recipe-generation-load.json',
         'coverage-policy/coverage-gate.json','sonar/source-identity.json','sonar/quality-gate.json',
         'sonar/metrics.json','sonar/dashboard.png','sonar/dashboard-capture.json','zap/summary.json',
-        'mutation/mutation.json','secret/gitleaks.json','secret/secret-gate-canary.json',
-        'local/sqlite-interleavings.xml'}
+        'mutation/mutation.json','secret/gitleaks.json','secret/secret-gate-canary.json'}
+    required.add('local/backend-junit.xml' if modern else 'local/sqlite-interleavings.xml')
     if not required.issubset(index['files']): raise ValueError('Incomplete indexed final evidence')
     for name, meta in index['files'].items():
         path = (root/name).resolve()
@@ -81,9 +82,11 @@ def load(base=BASE):
         if value['failures'] or value['errors'] or value['passed']<=0: raise ValueError('Failing final '+name+' tests')
     cases = list(ET.parse(root/'integrated/backend-junit.xml').getroot().iter('testcase'))
     skipped = [c for c in cases if c.find('skipped') is not None]
-    if len(skipped)!=3 or any('test_planner_sqlite_race' not in c.get('classname','') for c in skipped):
+    if modern and skipped:
+        raise ValueError('Unexpected skipped applicable backend tests')
+    if not modern and (len(skipped)!=3 or any('test_planner_sqlite_race' not in c.get('classname','') for c in skipped)):
         raise ValueError('Unexpected backend skips')
-    if junit(root/'local/sqlite-interleavings.xml') != {'tests':10,'failures':0,'errors':0,'skipped':5,'passed':5}:
+    if not modern and junit(root/'local/sqlite-interleavings.xml') != {'tests':10,'failures':0,'errors':0,'skipped':5,'passed':5}:
         raise ValueError('Missing complementary SQLite race results')
     if junit(root/'integrated/browser-junit.xml')['skipped']: raise ValueError('Unexpected browser skips')
     mapping = read(base/'final-release/traceability/traceability.json')
@@ -130,8 +133,11 @@ def load(base=BASE):
     if zap['revision']!=source or not zap['passed'] or zap['authenticated_successful_requests_observed']<=0 or any(zap['alerts_by_risk'][k] for k in ('high','medium','low')):
         raise ValueError('Final authenticated ZAP policy failed')
     mutation = read(root/'mutation/mutation.json')
-    if mutation['revision']!=source or not mutation['passed'] or mutation['counts']!={'killed':27,'survived':0,'invalid':0,'timeout':0}:
+    expected_mutants=config.get('mutation_count',27)
+    if mutation['revision']!=source or not mutation['passed'] or mutation['counts']!={'killed':expected_mutants,'survived':0,'invalid':0,'timeout':0}:
         raise ValueError('Incomplete final seeded mutation campaign')
+    if modern and (len(mutation['mutants'])!=expected_mutants or any(m['status']!='killed' for m in mutation['mutants'])):
+        raise ValueError('Actual mutation rows do not support the claimed count')
     if read(root/'secret/gitleaks.json') or not read(root/'secret/secret-gate-canary.json')['passed']:
         raise ValueError('Final secret gate or detector canary failed')
     coverage = read(root/'coverage-policy/coverage-gate.json')
@@ -145,6 +151,9 @@ def load(base=BASE):
     if deployment is not None:
         if not re.fullmatch('[0-9a-f]{40}',deployment['revision']) or deployment['measured_source']!=source or not deployment['source_tree_equal'] or not deployment['live_checks_passed']:
             raise ValueError('Unverified final deployment')
+    if modern:
+        import final_release_evidence
+        final_release_evidence.load(base,config,root)
     return config,root
 
 
@@ -188,7 +197,7 @@ def export(base=BASE, output=None):
             ('LINEBELOW',(0,0),(-1,0),.7,ink),('LINEBELOW',(0,1),(-1,-1),.25,colors.HexColor('#d4ddd4'))]))
         story.extend([t,Spacer(1,9)])
         md.extend(['| '+' | '.join(head)+' |','| '+' | '.join('---' for _ in head)+' |'])
-        md.extend('| '+' | '.join(str(v).replace('|','/') for v in row)+' |' for row in rows);md.append('')
+        md.extend('| '+' | '.join(str(v).replace('|','/').replace('\n','<br>') for v in row)+' |' for row in rows);md.append('')
     def fig(name,drawing):
         renderSVG.drawToFile(drawing,str(figures/name));story.extend([drawing,Spacer(1,10)])
         md.extend([f'![{name}](final-release/figures/{name})',''])
@@ -207,23 +216,30 @@ def export(base=BASE, output=None):
     inventory = read(base/'final-release/browser-inventory.json')
     modules = read(base/'final-release/module-map.json')
     index = read(root/'evidence-index.json')
+    mutants=read(root/'mutation/mutation.json')['counts']['killed']
+    release=None
+    if config.get('schema_version',1)>=2:
+        import final_release_evidence
+        release=final_release_evidence.load(base,config,root)
+    pr=config.get('pull_request_number',103)
+    candidate=config.get('publication_status')=='review-candidate'
     page('Fridgely\nSoftware Testing Report')
-    p('Final verification edition | 28 November 2026 | CMPE331','small')
-    p('Prepared by Sarp Çizer with Codex assistance, continuing the reviewed team work through Berfin Gökgöz\'s PR #102. Earlier measurements and unsuccessful attempts retain their original identities. No instructor acceptance or course-platform upload is inferred.')
+    p(('Review copy - release gates pending' if candidate else 'Final verification edition')+' | '+config.get('report_date','28 November 2026')+' | CMPE331','small')
+    p(f'Prepared by Sarp Çizer with Codex assistance, continuing the reviewed team work through PR #{pr}. Earlier measurements and unsuccessful attempts retain their original identities. No instructor acceptance or course-platform upload is inferred.')
     p('Measured application and test source: '+source,'small')
-    p(f'[Nine-job CI {run}]({REPO}/actions/runs/{run}) | [Measured source {short}]({REPO}/commit/{source}) | [Finalization PR #103]({REPO}/pull/103)')
+    p(f'[Nine-job CI {run}]({REPO}/actions/runs/{run}) | [Measured source {short}]({REPO}/commit/{source}) | [Runtime PR #{pr}]({REPO}/pull/{pr})')
     if config.get('deployment'):
         p('Deployment verified: '+config['deployment']['revision']+'. Its application source tree matches the measured source; live checks are recorded separately.')
     else:
         p('Release candidate: isolated verification has passed. Protected-main review, merge and exact-source production verification remain pending. This edition does not claim that the candidate is live.')
     table(['Verification layer','Observed result'],[
-        ['Backend / PostgreSQL',f'{backend["passed"]} passed, {backend["skipped"]} SQLite-only cases skipped; zero failures/errors'],
-        ['Complementary SQLite run','5 passed; 5 PostgreSQL variants intentionally skipped locally'],
+        ['Backend / configured CI',f'{backend["passed"]} passed, {backend["skipped"]} skipped; zero failures/errors'],
+        ['Local SQLite / paired database audit',f'{release["local"]["passed"]} passed; all {release["local"]["skipped"]} missing-PostgreSQL variants match passing CI cases' if release else '5 targeted passes; 5 PostgreSQL variants intentionally skipped locally'],
         ['Production-build browser',f'{browser["passed"]} passed; zero failures or skips'],
         ['Acceptance / HTTP isolation',f'{ac} / {http} passed; 28 unique US test IDs, repeated per-engine executions distinguished'],
         ['Static analysis / security','Five evaluated Sonar conditions passed; ZAP 0 high/medium/low; four targeted probes passed'],
         ['Coverage / performance','All five coverage floors and both isolated load scenarios passed'],
-        ['Mutation / reproducibility','27/27 seeded mutations killed; archive, secret detector canary and container restart passed'],
+        ['Mutation / reproducibility',f'{mutants}/{mutants} seeded mutations killed; archive, secret detector canary and container restart passed'],
     ],[173,326])
     h('Scope and exit criteria')
     p('Exercise the real FastAPI host, SQL persistence and built React interface. Controlled provider fixtures isolate deterministic contracts and failure paths; bounded live model checks are a separate release gate. Completion requires green required checks, legitimate peer approval, the merged source observed on Render, and a visually verified report. A test pass is evidence for its scenario, not a guarantee that all future generated meals are safe or correct.','small')
@@ -231,8 +247,8 @@ def export(base=BASE, output=None):
     page('1. Strategy and requirements')
     p('The syllabus asks for unit-module traceability, explained coverage metrics, performance and security experiments, SonarQube and penetration findings with their treatment. The instructor\'s PR #67 review adds criterion-level assertions, honest version labels, load/concurrency and brute-force tests, evaluated quality conditions, and report figures. This edition addresses each using retained results.')
     table(['Layer / environment','What the result establishes'],[
-        ['Python 3.12, Linux CI, PostgreSQL 17','Real transactions, migrations, ownership, restart persistence, recipe validation and interleavings; engine-specific SQLite cases are covered separately.'],
-        ['Windows local, Python 3.12, SQLite','Five targeted planner/sign-in interleavings on measured source '+short+'. PostgreSQL skips are disclosed; no local full-suite pass is inferred.'],
+        ['Python 3.12, Linux CI, PostgreSQL 17','Real transactions, migrations, ownership, restart persistence, recipe validation and interleavings; applicable SQLite variants also execute in this suite.'],
+        ['Windows local, Python 3.12, SQLite',f'{release["local"]["passed"]} full-suite passes at {short}; {release["local"]["skipped"]} missing-PostgreSQL variants audited individually against this source\'s configured CI.' if release else 'Five targeted planner/sign-in interleavings on measured source '+short+'. PostgreSQL skips are disclosed; no local full-suite pass is inferred.'],
         ['Node + Playwright Chromium, built React','Actual host/browser flows with controllable provider, DOM assertions, keyboard navigation, error/empty states, accessibility and 360/768/1440 px layouts.'],
         ['Disposable Docker/Sonar/ZAP hosts','Production Docker image and PostgreSQL restart; static quality gate; authenticated active API scan. No attack or load scan targets production.'],
         ['Load host / one worker / PostgreSQL','Five-minute 50-user non-AI scenario and separate 10-user controlled-generation experiment. Runner characteristics come from each raw JSON.'],
@@ -262,6 +278,18 @@ def export(base=BASE, output=None):
     p('Generation, viewing, history, favorites, missing-ingredient shopping and wheel selection preserve fridge stock. Normal Remove only removes a shopping row. Bought - add to fridge and confirmed cooking are explicit transactions; retries are idempotent. Cross-user methods deny access and preserve all owned snapshots. Legacy unit/quantity and migration cases remain covered.')
     p('New provider regressions cover bounded input parsing, transport variants and confirmed truncated-prefix recovery, batch atomicity for hard failures, honest usable-candidate curation, undosed/unlisted ingredient rejection and bounded poultry/fish temperature guidance. These fixtures establish rejection and normalization rules; they cannot certify arbitrary inference, estimated nutrition or undeclared allergens.','small')
 
+    if release:
+        page('3.1 Skip investigation')
+        table(['Observed case','Investigation and retained evidence'],[
+            ['Configured CI backend',f'{backend["passed"]} passed; zero skips. SQLite and PostgreSQL execute applicable cases. The skip audit rejects any skipped applicable backend test.'],
+            ['Local database availability',f'{release["local"]["passed"]} passed; {release["local"]["skipped"]} PostgreSQL cases skipped because TEST_DATABASE_URL is absent. Every exact case identity matches a passed execution in the same-source CI JUnit. No local PostgreSQL pass is claimed.'],
+            ['Earlier three CI skips','They were PostgreSQL parameterizations of a SQLite-specific locking test. Its three actual SQLite cases already ran in that CI. The fixture now collects SQLite only; no applicable case was removed and no duplicate replay job was added.'],
+            ['Archive symlink privilege','The local Windows archive suite reports nine passes and one missing-privilege symlink skip. The Linux CI archive suite executes that case. This is separate from the backend skip audit.'],
+        ],[166,333])
+        h('PR105: meaningful failures before corrections')
+        p('At 9a2aa54, eight new regressions failed and five controls passed: explicit seasoning omissions were wrongly discarded, and generic cooking after naming one protein was credited to another. Test commit ecb7897 precedes fix 027170c. At 2d27d32, two contracted-omission cases failed while two required-seasoning controls passed; f523216 precedes fix 66e1ffe. Original instructions and ingredient amounts remain intact. M35/M36 detect removal of these safeguards.')
+        p('The first full local run at 66e1ffe retained a real failure: 739 passes, 402 missing-PostgreSQL skips and one assertion about the last pantry entry. All fourteen entries reached the provider, but wall-clock ties made order nondeterministic. Commit 31f3b4a injects a deterministic clock through the existing test seam and preserves every ordering, quantity, preference and unchanged-stock assertion. Production ordering and clocks were not changed. The corrected full local result is reported separately above.','small')
+
     page('4. Coverage and mutation analysis')
     fig('final-coverage.svg',bars('Measured source coverage | '+short,
         ['Backend statements','Backend branches','Frontend lines','Frontend branches','Frontend functions'],
@@ -275,7 +303,7 @@ def export(base=BASE, output=None):
     p('Statement coverage counts executed source statements; branch coverage counts taken exits. Executing a validation line once does not exercise both its success and rejection paths. The earlier 91.83% statement / 73.91% branch snapshot therefore did not imply its missed exits were tested. Current denominators above are taken from coverage.py; frontend source maps and per-file denominators are retained.','small')
     missed = sorted(raw_cov['files'].items(),key=lambda x:x[1]['summary']['missing_branches'],reverse=True)[:4]
     table(['Current remaining branch gaps','Missed exits / example arcs'],[[name.replace('backend/src/',''),str(v['summary']['missing_branches'])+' / '+', '.join(f'{a}->{b}' for a,b in v.get('missing_branches',[])[:3])] for name,v in missed],[315,184])
-    p('Arcs are exact source line-to-line exits (negative numbers denote function exit), not invented failure cases. These gaps remain visible; thresholds were not lowered to hide them. The coverage canary proves a synthetic regression fails. All 27 targeted seeded source mutants were killed by real failing assertions; none survived, timed out or failed to compile. This is a deliberately selected campaign, not whole-project mutation coverage.','small')
+    p(f'Arcs are exact source line-to-line exits (negative numbers denote function exit), not invented failure cases. These gaps remain visible; thresholds were not lowered to hide them. The coverage canary proves a synthetic regression fails. All {mutants} targeted seeded source mutants were killed by real failing assertions; none survived, timed out or failed to compile. This is a deliberately selected campaign, not whole-project mutation coverage.','small')
 
     page('5. Performance and concurrency')
     stats = load_result['overall'];steady = generation['steady']
@@ -315,12 +343,13 @@ def export(base=BASE, output=None):
     p('The three retained ZAP informational categories are client-error responses to invalid/unauthorized probes, identification of the authentication request, and non-storable responses. They document observed API/authentication/cache behavior; no scanner rule is suppressed to obtain the pass. Recheck if the contract or cache policy changes.','small')
     h('Password rotation race: genuine test-first fix')
     p('A stale sign-in rehash could overwrite a concurrently changed password. A deterministic real-route regression first failed against abdca3f: 1 failed / 1 passed / 2 PostgreSQL variants skipped locally (test commit 03d0f3d). The fix c3558ba compares both the previously verified hash and auth_version before updating. On a conflict it reloads and verifies current credentials; a stale old password is rejected, while two legitimate concurrent rehashes can both complete.')
-    p('The final CI executes both engines\' password-race cases. A complementary SQLite run has five passes across planner and password interleavings; local PostgreSQL variants are explicitly skipped. Mutant M27 removes the compare-and-set guard and is killed by the race assertion. No database schema, account data or auth-version migration was rewritten.','small')
+    p('The configured CI executes both engines\' password-race cases. SQLite-only first-write tests now collect only their applicable SQLite variants; the earlier three PostgreSQL copies were logically inapplicable, not missing SQLite coverage. The local missing-PostgreSQL variants are separately matched to actual CI executions. M27 removes the compare-and-set guard and is killed by the race assertion. No production schema or account data was rewritten.','small')
 
     page('8. Evaluated SonarQube quality gate')
     table(['Server-evaluated condition','Threshold','Actual','Status'],[[c['metricKey'],c['comparator']+' '+c['errorThreshold'],c['actualValue'],c['status']] for c in gate['conditions']],[211,99,90,99])
     p('The server returned five actual evaluated conditions. A historical green status with an empty conditions array was insufficient; current validation rejects missing, altered or non-passing conditions. The independent policy also requires zero security hotspots; zero does not imply a manual review of nonexistent hotspots. Sonar analysis and imported test coverage both identify '+short+' with no reused test artifacts.','small')
-    p('Sonar reports combined-source coverage 96.4%, line coverage 97.5% and condition/branch coverage 92.2%; these use its imported multi-language line/condition aggregation. They are not the backend-only coverage.py statement/exit percentages on page 5. Current exported bugs, vulnerabilities, code smells, blocker/critical issues and hotspots are all zero.','small')
+    metrics={m['metric']:m['value'] for m in read(root/'sonar/metrics.json')['component']['measures']}
+    p(f'Sonar reports combined-source coverage {metrics["coverage"]}%, line coverage {metrics["line_coverage"]}% and condition/branch coverage {metrics["branch_coverage"]}%; these use its imported multi-language line/condition aggregation. They are not backend-only coverage.py statement/exit percentages. Exported bugs: {metrics["bugs"]}; vulnerabilities: {metrics["vulnerabilities"]}; code smells: {metrics["code_smells"]}; hotspots: {metrics["security_hotspots"]}.','small')
     image = Image(str(root/'sonar/dashboard.png'))
     ratio = min(499/image.imageWidth,390/image.imageHeight)
     image.drawWidth=image.imageWidth*ratio;image.drawHeight=image.imageHeight*ratio;image.hAlign='CENTER'
@@ -341,35 +370,43 @@ def export(base=BASE, output=None):
     p('The earlier a59556e course ZIP/PDF, delivery branch and v0.1.0 tag are preserved. This final verification edition does not silently replace their source labels. The new PDF is a companion to the exact selected source ZIP. Report regeneration requires the full checkout with retained evidence; the deliberately source-only ZIP is not a scanner-evidence mirror.','small')
     p('A final packaging regression also found the manifest hard-coded to 0.1.0 despite current 0.6.0 components. Two tests failed before the correction. The packager now reads the selected commit, rejects mismatched component versions before writing, and ignores dirty working-version changes. Locally nine archive cases pass; one Windows symlink case is explicitly skipped and remains required on Linux CI. The historical 0.1.0 source retains its own version.','small')
     h('Production verification status')
-    if config.get('deployment'):
+    if release and release['live']:
+        live=release['live'];accepted=release['accepted'];review=accepted['independent_approval']
+        p('The normal protected-main merge produced '+config['deployment']['revision']+'. Independent reviewer '+review['login']+' approved the exact measured head. Sarp implemented the final fixes; his own acceptance is not counted as independent review. All nine merged-main CI jobs passed. '+str(release['compared_blobs'])+' application/test source blobs were compared with the measured source and are identical.')
+        p('Actual production verification used two disposable synthetic accounts on '+live['url']+'. Every recorded API response identified the expected deployed commit. Passwords and tokens remain in memory; the retained evidence contains none. No attack scan, load experiment, paid credit purchase or billing change targeted production.','small')
+        table(['Live experiment','Actual result'],[[g['scenario'],f'HTTP {g["status"]}; {g["seconds"]:.3f} s; {len(g["recipes"])} recipes. Real UI generation, detail, wheel, responsive controls and axe checks passed; inventory and saved preferences unchanged.'] for g in live['generations']],[186,313])
+        p('Live feature checks cover returning sign-in, password rotation and token revocation, owner isolation, inventory, saved preferences, normal/Quick recipes, details/history, favorite add/remove, missing-quantity shopping, ordinary Remove, purchase-to-fridge retry protection, confirmed cooking retry protection, weekly save/read/shopping/remove, all five mood controls, the current-batch wheel, 360/768/1440 px layouts and generated-page accessibility. The retained check list is authoritative; two real model calls are samples, not a production load or food-safety guarantee.','small')
+        p('Every returned normal and Quick recipe was also read for its actual ingredient quantities and steps. Manual review covers exactly '+str(len(live['manual_recipe_review']['reviewed_recipe_ids']))+' observed recipe IDs, with no unresolved findings. Quick outputs were checked against the 20-minute bound and the saved fish/peanut exclusions. Other mood constraints retain the same-source deterministic test coverage; no unperformed live inference is claimed.','small')
+    elif config.get('deployment'):
         p(json.dumps(config['deployment'],ensure_ascii=False),'small')
     else:
         p('Pending legitimate peer review and normal protected-main merge. After CI-triggered Render deployment, observe the new revision header and verify real normal/Quick recipes, details/history, favorites, missing-shopping and unchanged stock using a disposable test account. Isolated controlled-provider tests above are complete; these outstanding live checks are not marked passed.')
 
     page('10. Instructor checklist and limits')
     table(['Instructor request','Evidence in this edition'],[
-        ['Rebuild without build/; accurate file inventory','Clean nested-directory export regression; JUnit/Git-blob browser inventory on pages 4 and companion JSON.'],
-        ['Local versus CI versions','Full source labels, environments and retained failed Windows benchmark; historical comparison on page 7.'],
+        ['Rebuild without build/; accurate file inventory','Clean nested-directory export regression; JUnit/Git-blob browser inventory in section 3 and companion JSON.'],
+        ['Local versus CI versions','Full source labels, environments and retained failed Windows benchmark; historical comparison in section 6.'],
         ['Interpret p95 and branch gaps','Measured denominators, missed arcs and unchanged floors; 8.38x historical comparison and 128.53 ms historical margin; current route-level p95 and margins.'],
         ['Granular AC / NFR assertions; duplicated IDs','57 unique criterion rows, concrete immutable assertion links; 28 physical IDs distinguished from '+str(ac)+' executions.'],
         ['Standard penetration / brute force / generation load','Authenticated ZAP, four custom probes, sign-in throttle; 10-user generation load and five simultaneous cancelled deadlines.'],
         ['Real Sonar gate and false-positive interpretation','Five evaluated conditions plus zero-hotspot policy; retained issue exports and actual dashboard. S2970 helper false positives identified accurately.'],
         ['Graphs and embedded report images','Coverage, current/historical performance plots and actual Sonar dashboard embedded directly in PDF.'],
-        ['Review discipline','Work isolated in PR #103; review and merge status are explicit. Peer review does not imply instructor approval.'],
+        ['Review discipline',f'Runtime PR #{pr}; '+('independent peer approval, protected-main merge and exact-source live verification remain pending.' if candidate else 'review and merge provenance are explicit. Peer review does not imply instructor approval.')],
     ],[176,323])
     p('Known limits: isolated performance is not a Render capacity promise; ZAP/probes are bounded automated assessment, not exhaustive independent penetration testing; estimated nutrition and arbitrary generated food safety are not certified. Automated keyboard/axe coverage complements, but does not replace, human usability review. Remaining branch exits are disclosed rather than presented as executed.')
     p('Course submission and team presentation require actual human completion. No Learn receipt, instructor acceptance, teammate review, future reliability or grade is invented. Final production completion is reported only after exact-source deployment and bounded live evidence exist.','small')
     p('[Instructor review](https://github.com/SarpCizer/CMPE331-Project/pull/67#issuecomment-7198211995) | [Requirements](https://github.com/SarpCizer/CMPE331-Project/tree/'+source+'/docs/requirements) | [Historical corrected report](https://github.com/SarpCizer/CMPE331-Project/blob/'+source+'/docs/tests/software-test-report.md)','small')
-    pdf = out/'Fridgely-Final-Software-Test-Report.pdf'
+    name='Fridgely-Software-Test-Report-Review-Copy' if candidate else 'Fridgely-Final-Software-Test-Report'
+    pdf = out/(name+'.pdf')
     def footer(canvas,doc):
         canvas.saveState();canvas.setStrokeColor(ink);canvas.line(48,40,547,40)
         canvas.setFont('Report',7);canvas.setFillColor(ink)
-        canvas.drawString(48,28,'FRIDGELY  |  Measured '+short+'  |  '+str(run))
+        canvas.drawString(48,28,'FRIDGELY  |  '+('REVIEW COPY  |  ' if candidate else '')+'Measured '+short+'  |  '+str(run))
         canvas.drawRightString(547,28,str(doc.page));canvas.restoreState()
     doc = SimpleDocTemplate(str(pdf),pagesize=A4,rightMargin=48,leftMargin=48,topMargin=43,bottomMargin=55,
         title='Fridgely - Final Software Testing Report',author='Sarp Çizer / Fridgely team; Codex assisted')
     doc.build(story,onFirstPage=footer,onLaterPages=footer)
-    (out/'Fridgely-Final-Software-Test-Report.md').write_text('\n'.join(md).rstrip()+'\n',encoding='utf-8')
+    (out/(name+'.md')).write_text('\n'.join(md).rstrip()+'\n',encoding='utf-8')
     print(json.dumps({'pdf':str(pdf),'source_revision':source,'ci_run_id':run,'deployment_verified':config.get('deployment') is not None}))
     return pdf
 
