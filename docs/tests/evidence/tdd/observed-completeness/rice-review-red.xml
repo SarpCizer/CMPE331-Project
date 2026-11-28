@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="16" time="0.570" timestamp="2026-11-29T01:33:22.842534+03:00" hostname="Sarp"><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps0-True-False]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.">backend\tests\test_observed_recipe_completeness.py:69: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    result,=validate_batch([candidate],(),curate=curate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:53: in reviewed_batch
+    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+E   fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps0-True-True]" time="0.002"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">backend\tests\test_observed_recipe_completeness.py:69: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    result,=validate_batch([candidate],(),curate=curate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:58: in reviewed_batch
+    raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E   fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps1-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:72: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps1-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:72: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps2-True-False]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps2-True-True]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps3-True-False]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps3-True-True]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps4-True-False]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps4-True-True]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps5-False-False]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps5-False-True]" time="0.001" /><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps6-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:72: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps6-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:72: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps7-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:72: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_reviewed_rice_omissions_separate_water_and_real_continuations[steps7-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:72: in test_reviewed_rice_omissions_separate_water_and_real_continuations
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase></testsuite></testsuites>

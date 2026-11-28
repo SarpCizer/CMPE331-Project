@@ -220,16 +220,25 @@ def review_title_herbs(recipe, listed):
             raise RecipeQualityError('unlisted_title_herb')
 
 
+def rice_focus(tokens, previous, actual_rice):
+    if 'rice' in tokens:
+        return actual_rice
+    if set(tokens) & {'water','pan','pot','kettle','oven','grill','microwave'}:
+        return previous and 'it' in tokens
+    return previous
+
+
 def review_assumed_rice(recipe, names):
     if any('rice' in raw_words(name) for name in names):
-        prepared = mentioned = False
+        prepared = focused = False
         for tokens, context in preparation_contexts(recipe, names):
+            actual_rice = required_extra(' '.join(tokens), 'rice')
             assumed = any(left in {'cooked','boiled','steamed','precooked'} and right == 'rice'
                           for left, right in zip(tokens, tokens[1:]))
-            if assumed and not prepared:
+            if assumed and actual_rice and not prepared:
                 raise RecipeQualityError('assumed_cooked_rice')
-            mentioned = mentioned or 'rice' in tokens
-            if mentioned and context & {'rice'} and positive_action(tokens, {'cook','boil','steam','simmer'}):
+            focused = rice_focus(tokens, focused, actual_rice)
+            if focused and context & {'rice'} and positive_action(tokens, {'cook','boil','steam','simmer'}):
                 prepared = True
 
 

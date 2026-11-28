@@ -77,7 +77,34 @@ compliance or eliminate future provider failures.
   source-pinned measurements. No applicable PostgreSQL case is removed or
   claimed locally executed. The final CI must execute all applicable cases.
 
-## Retained raw results
+## Independent review corrections
+
+Berfin independently reviewed `f30d5dd`, requested changes, and supplied two
+rice counterexamples: an explicitly omitted cooked-rice phrase wrongly blocked
+later real cooking, while separately boiling water after rinsing rice wrongly
+credited rice cooking. Her
+[omission finding](https://github.com/SarpCizer/CMPE331-Project/pull/109#discussion_r4729055887)
+and [separate-water finding](https://github.com/SarpCizer/CMPE331-Project/pull/109#discussion_r4729055890)
+remain review evidence rather than an approval.
+
+Main's independently approved mobile correction was already merged by Berfin at
+`8f1ae5c`. This branch incorporated that main normally as `9aff1c2`, with no
+conflict, before the new regressions. Test commit `61892e0` produced **8 failures,
+8 passes**, 0.57s, across both validation modes. Four existing/new real cooking
+and pronoun-continuation controls stayed valid. The correction checks actual
+use/omission before assuming cooked rice, and ends rice focus when explicitly
+separate water or equipment becomes the object. A real “boil it” continuation
+and adding it to boiling water remain usable. It invents no cooking step.
+
+The focused preparation/completeness/serving/provider-schema/curation run then
+passed **146 cases**, 5.33s. [Review RED](observed-completeness/rice-review-red.xml)
+and [focused GREEN](observed-completeness/rice-review-green.xml) retain the
+original outcomes. M46/M47 remove the two review corrections; the configured
+campaign contains 47 selected mutants. New-head CI, exact-head independent
+re-review and actual production verification remain required. Review threads
+are left for the independent reviewer to verify and resolve.
+
+## Earlier retained raw results
 
 - [Initial RED](observed-completeness/initial-red.xml)
 - [Additional oil/water RED](observed-completeness/extra-red.xml)
