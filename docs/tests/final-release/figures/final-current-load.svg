@@ -10,15 +10,15 @@
 	</clipPath>
 	<g id="group" transform="scale(1,-1) translate(0,-120)" style="clip-path: url(#clip)">
 		<g transform="">
-			<text x="0" y="105" style="font-family: ReportBold; font-size: 10px;fill: rgb(9%,24%,18%); stroke:none;" transform="translate(0,210) scale(1,-1)">Isolated p95 response time | 93d60d0</text>
+			<text x="0" y="105" style="font-family: ReportBold; font-size: 10px;fill: rgb(9%,24%,18%); stroke:none;" transform="translate(0,210) scale(1,-1)">Isolated p95 response time | 31f3b4a</text>
 			<text x="0" y="81" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,162) scale(1,-1)">Non-AI HTTP</text>
 			<rect x="190" y="77" width="240" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,90%); fill-rule: evenodd;"/>
-			<rect x="190" y="77" width="14.986015559993575" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,45%,34%); fill-rule: evenodd;"/>
-			<text x="436" y="81" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,162) scale(1,-1)">124.88 ms</text>
+			<rect x="190" y="77" width="14.648700960010501" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,45%,34%); fill-rule: evenodd;"/>
+			<text x="436" y="81" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,162) scale(1,-1)">122.07 ms</text>
 			<text x="0" y="50" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,100) scale(1,-1)">Controlled generation</text>
 			<rect x="190" y="46" width="240" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,90%); fill-rule: evenodd;"/>
-			<rect x="190" y="46" width="31.124663040000087" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,45%,34%); fill-rule: evenodd;"/>
-			<text x="436" y="50" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,100) scale(1,-1)">259.37 ms</text>
+			<rect x="190" y="46" width="32.46788064001066" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,45%,34%); fill-rule: evenodd;"/>
+			<text x="436" y="50" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,100) scale(1,-1)">270.57 ms</text>
 			<path d="M 250,22 L 250,94 Z" style="stroke: rgb(71%,30%,20%); stroke-linecap: butt; stroke-width: 1;"/>
 			<text x="215.0" y="6" style="font-family: Report; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,12) scale(1,-1)">Limit 500 ms</text>
 		</g>

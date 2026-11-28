@@ -1,14 +1,20 @@
 """Reject concrete release-evidence mistakes without network/provider calls."""
 from copy import deepcopy
+from pathlib import Path
 import unittest
 
-from final_release_evidence import validate_acceptance, validate_live, validate_source_proof
+from final_release_evidence import load, validate_acceptance, validate_live, validate_source_proof
 
 SOURCE='a'*40
 DEPLOYED='b'*40
 
 
 class ReleaseEvidenceTests(unittest.TestCase):
+    def test_candidate_cannot_be_relabelled_final_without_actual_release_evidence(self):
+        config={'source_revision':SOURCE,'deployment':None,'publication_status':'verified-release'}
+        with self.assertRaisesRegex(ValueError,'Final publication requires'):
+            load(Path('.'),config,Path('.'))
+
     def live(self):
         return {'target_kind':'actual_production','url':'https://fridgely-web.onrender.com',
             'expected_revision':DEPLOYED,'automated_checks_passed':True,

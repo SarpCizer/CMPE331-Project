@@ -83,16 +83,6 @@ class FinalReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'evaluated Sonar conditions'):
             report.load(self.base)
 
-    def test_candidate_cannot_be_relabelled_final_without_actual_release_evidence(self):
-        config=report.read(self.base/'final-report-input.json')
-        if config.get('publication_status')!='review-candidate':
-            self.skipTest('Only applicable to a source-qualified review candidate')
-        config['publication_status']='verified-release'
-        self.put(self.base/'final-report-input.json',config)
-        with self.assertRaisesRegex(ValueError,'Final publication requires'):
-            report.load(self.base)
-
-
 class FinalEvidenceCheckoutTests(unittest.TestCase):
     def git(self,*args):
         return subprocess.check_output(['git','-c','safe.directory='+str(report.ROOT),'-C',str(report.ROOT),*args])
