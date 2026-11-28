@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="3" skipped="0" tests="3" time="0.546" timestamp="2026-11-29T01:22:45.797796+03:00" hostname="Sarp"><testcase classname="tests.test_nonblank_provider_steps" name="test_cloudflare_step_contract_excludes_empty_array_and_blank_strings_in_every_wire_mode[normal]" time="0.003"><failure message="AssertionError: Provider schema must exclude an empty preparation list&#10;assert 0 &gt;= 1&#10; +  where 0 = &lt;built-in method get of dict object at 0x000002466F938B80&gt;('minItems', 0)&#10; +    where &lt;built-in method get of dict object at 0x000002466F938B80&gt; = {'type': 'array', 'items': {'type': 'string'}}.get">backend\tests\test_nonblank_provider_steps.py:37: in test_cloudflare_step_contract_excludes_empty_array_and_blank_strings_in_every_wire_mode
+    asyncio.run(scenario())
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+backend\tests\test_nonblank_provider_steps.py:31: in scenario
+    assert steps.get('minItems',0)&gt;=1,'Provider schema must exclude an empty preparation list'
+E   AssertionError: Provider schema must exclude an empty preparation list
+E   assert 0 &gt;= 1
+E    +  where 0 = &lt;built-in method get of dict object at 0x000002466F938B80&gt;('minItems', 0)
+E    +    where &lt;built-in method get of dict object at 0x000002466F938B80&gt; = {'type': 'array', 'items': {'type': 'string'}}.get</failure></testcase><testcase classname="tests.test_nonblank_provider_steps" name="test_cloudflare_step_contract_excludes_empty_array_and_blank_strings_in_every_wire_mode[parallel]" time="0.002"><failure message="AssertionError: Provider schema must exclude an empty preparation list&#10;assert 0 &gt;= 1&#10; +  where 0 = &lt;built-in method get of dict object at 0x000002466F956940&gt;('minItems', 0)&#10; +    where &lt;built-in method get of dict object at 0x000002466F956940&gt; = {'type': 'array', 'items': {'type': 'string'}}.get">backend\tests\test_nonblank_provider_steps.py:37: in test_cloudflare_step_contract_excludes_empty_array_and_blank_strings_in_every_wire_mode
+    asyncio.run(scenario())
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+backend\tests\test_nonblank_provider_steps.py:31: in scenario
+    assert steps.get('minItems',0)&gt;=1,'Provider schema must exclude an empty preparation list'
+E   AssertionError: Provider schema must exclude an empty preparation list
+E   assert 0 &gt;= 1
+E    +  where 0 = &lt;built-in method get of dict object at 0x000002466F956940&gt;('minItems', 0)
+E    +    where &lt;built-in method get of dict object at 0x000002466F956940&gt; = {'type': 'array', 'items': {'type': 'string'}}.get</failure></testcase><testcase classname="tests.test_nonblank_provider_steps" name="test_cloudflare_step_contract_excludes_empty_array_and_blank_strings_in_every_wire_mode[weekly]" time="0.002"><failure message="AssertionError: Provider schema must exclude an empty preparation list&#10;assert 0 &gt;= 1&#10; +  where 0 = &lt;built-in method get of dict object at 0x000002466FA15A00&gt;('minItems', 0)&#10; +    where &lt;built-in method get of dict object at 0x000002466FA15A00&gt; = {'type': 'array', 'items': {'type': 'string'}}.get">backend\tests\test_nonblank_provider_steps.py:37: in test_cloudflare_step_contract_excludes_empty_array_and_blank_strings_in_every_wire_mode
+    asyncio.run(scenario())
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:195: in run
+    return runner.run(main)
+           ^^^^^^^^^^^^^^^^
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\runners.py:118: in run
+    return self._loop.run_until_complete(task)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+C:\Users\sarpc\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\Lib\asyncio\base_events.py:691: in run_until_complete
+    return future.result()
+           ^^^^^^^^^^^^^^^
+backend\tests\test_nonblank_provider_steps.py:31: in scenario
+    assert steps.get('minItems',0)&gt;=1,'Provider schema must exclude an empty preparation list'
+E   AssertionError: Provider schema must exclude an empty preparation list
+E   assert 0 &gt;= 1
+E    +  where 0 = &lt;built-in method get of dict object at 0x000002466FA15A00&gt;('minItems', 0)
+E    +    where &lt;built-in method get of dict object at 0x000002466FA15A00&gt; = {'type': 'array', 'items': {'type': 'string'}}.get</failure></testcase></testsuite></testsuites>

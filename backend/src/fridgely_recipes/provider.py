@@ -2,6 +2,7 @@ import asyncio
 import json
 import os
 import logging
+from copy import deepcopy
 from decimal import Decimal
 import re
 from urllib.parse import quote
@@ -44,6 +45,10 @@ INSTRUCTIONS = (
     "Explicitly state how each raw poultry/fish ingredient is cooked; a thermometer check alone is not cooking. "
     "For oven/grill potatoes under20minutes, explicitly include actual cutting, precooking or microwave preparation. "
     "Use exact pantry names for existing stock; never relabel raw stock as already cooked to shorten preparation."
+    " Keep dish titles consistent with the measured ingredient list; do not name an unlisted herb or topping. "
+    "If rice is raw in inventory, explicitly cook it before using cooked rice and include that time. "
+    "State how chopped vegetables enter an egg bake; chopping alone is not incorporation. "
+    "Use every measured cooking fat in the instructions, including oil for baking or greasing a pan."
 )
 
 
@@ -110,12 +115,19 @@ RESPONSE_FORMAT = {
     },
 }
 
+# Align Cloudflare's requested steps with the public nonblank-step contract.
+# Server validation remains authoritative when a model ignores its schema.
+NONBLANK_STEPS = {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": r"\S"}}
+CLOUDFLARE_SCHEMA = deepcopy(RESPONSE_FORMAT['schema'])
+CLOUDFLARE_SCHEMA['properties']['recipes']['items']['properties']['steps'] = NONBLANK_STEPS
+
 # The parallel-only provider wire uses short keys and measured strings instead
 # of repeating long field names and quantity/unit objects for every ingredient.
 # Public DTOs, stored records and the other provider retain their full contract.
 COMPACT_NAMES = {'t': 'title', 'i': 'ingredients', 'a': 'ingredientAmounts',
                  's': 'steps', 'm': 'cookingMinutes', 'k': 'caloriesPerServing', 'p': 'servings'}
 COMPACT_FIELDS = {short: RECIPE_FIELDS[long] for short, long in COMPACT_NAMES.items()}
+COMPACT_FIELDS['s'] = NONBLANK_STEPS
 COMPACT_FIELDS['a'] = {'type': 'array', 'items': {'type': 'string',
     'pattern': r'^\d+(?:\.\d+)? (?:g|kg|ml|L|pcs)$'}}
 COMPACT_SCHEMA = {'type': 'object', 'properties': {'recipes': {'type': 'array',
@@ -373,7 +385,7 @@ class CloudflareRecipeProvider:
                     {"role": "system", "content": instructions},
                     {"role": "user", "content": json.dumps(body, ensure_ascii=False)},
                 ],
-                "response_format": {"type": "json_schema", "json_schema": COMPACT_SCHEMA if priorities is not None else RESPONSE_FORMAT["schema"]},
+                "response_format": {"type": "json_schema", "json_schema": COMPACT_SCHEMA if priorities is not None else CLOUDFLARE_SCHEMA},
                 "max_tokens": 3200 if priorities is not None else (2400 if data.requested_dish else 4800),
             },
         )

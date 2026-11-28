@@ -1,0 +1,442 @@
+{
+  "source_revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "capture_kind": "Actual public production output; disposable synthetic account; IDs removed for deterministic validation fixtures",
+  "scope": "Observed English consistency defects, not general culinary or food-safety certification",
+  "bad": {
+    "raw_rice_assumed_cooked": {
+      "title": "Tomato and Onion Fried Rice",
+      "ingredients": [
+        "rice",
+        "tomato",
+        "onion",
+        "olive oil",
+        "salt"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "1 pcs",
+        "1 pcs",
+        "15 ml",
+        "5 g"
+      ],
+      "steps": [
+        "Heat olive oil in a pan over medium heat",
+        "Add diced onion and cook until softened",
+        "Add diced tomato and cook for 2 minutes",
+        "Add cooked rice and stir-fry for 2 minutes",
+        "Season with salt to taste"
+      ],
+      "cookingMinutes": 10,
+      "caloriesPerServing": 320,
+      "servings": 2
+    },
+    "title_chives_not_listed": {
+      "title": "Baked Potato with Yogurt and Chives",
+      "ingredients": [
+        "potato",
+        "yogurt",
+        "onion",
+        "olive oil",
+        "salt"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "50 g",
+        "1 pcs",
+        "10 ml",
+        "5 g"
+      ],
+      "steps": [
+        "Preheat oven to 200°C",
+        "Poke holes in potato and bake for 45 minutes or until tender",
+        "Mix yogurt with diced onion and a pinch of salt",
+        "Serve yogurt mixture over baked potato",
+        "Drizzle with olive oil"
+      ],
+      "cookingMinutes": 50,
+      "caloriesPerServing": 220,
+      "servings": 1
+    },
+    "onion_not_incorporated_in_egg_bake": {
+      "title": "Egg and Onion Frittata",
+      "ingredients": [
+        "egg",
+        "onion",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "4 pcs",
+        "1 pcs",
+        "5 g",
+        "10 ml"
+      ],
+      "steps": [
+        "Preheat oven to 180°C",
+        "Chop onion",
+        "Whisk eggs with salt",
+        "Pour egg mixture into a greased pan",
+        "Bake for 20 minutes"
+      ],
+      "cookingMinutes": 30,
+      "caloriesPerServing": 200,
+      "servings": 4
+    },
+    "tomato_not_incorporated_in_egg_bake": {
+      "title": "Baked Egg and Tomato",
+      "ingredients": [
+        "egg",
+        "tomato",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "2 pcs",
+        "1 pcs",
+        "5 g",
+        "10 ml"
+      ],
+      "steps": [
+        "Preheat oven to 180°C",
+        "Cut tomato into slices",
+        "Whisk eggs with salt",
+        "Pour egg mixture into a greased pan",
+        "Bake for 20 minutes"
+      ],
+      "cookingMinutes": 30,
+      "caloriesPerServing": 180,
+      "servings": 2
+    },
+    "measured_oil_never_used": {
+      "title": "Baked Salmon and Potato",
+      "ingredients": [
+        "salmon",
+        "potato",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "150 g",
+        "200 g",
+        "5 g",
+        "20 ml"
+      ],
+      "steps": [
+        "Preheat oven to 200°C",
+        "Slice potato into 1cm thick rounds",
+        "Bake potato for 15 minutes",
+        "Season salmon with salt",
+        "Bake salmon for 10 minutes",
+        "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F)."
+      ],
+      "cookingMinutes": 25,
+      "caloriesPerServing": 400,
+      "servings": 2
+    },
+    "additional_oil_baked_chicken": {
+      "title": "Baked Chicken and Potato",
+      "ingredients": [
+        "chicken breast",
+        "potato",
+        "onion",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "400 g",
+        "300 g",
+        "1 pcs",
+        "5 g",
+        "20 ml"
+      ],
+      "steps": [
+        "Preheat oven to 200°C",
+        "Cut potato into wedges",
+        "Season chicken with salt",
+        "Bake chicken and potato for 30 minutes",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve with onion"
+      ],
+      "cookingMinutes": 40,
+      "caloriesPerServing": 420,
+      "servings": 4
+    },
+    "additional_oil_grilled_chicken": {
+      "title": "Grilled Chicken and Spinach",
+      "ingredients": [
+        "chicken breast",
+        "spinach",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "100 g",
+        "5 g",
+        "20 ml"
+      ],
+      "steps": [
+        "Preheat grill to 200°C",
+        "Season chicken with salt",
+        "Grill chicken for 6 minutes per side",
+        "Add spinach to grill for 1 minute",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve chicken with spinach"
+      ],
+      "cookingMinutes": 15,
+      "caloriesPerServing": 320,
+      "servings": 2
+    }
+  },
+  "valid": {
+    "a2b593a1f7e44c0592b8c4550c4227b0": {
+      "title": "Baked Salmon with Tomato",
+      "ingredients": [
+        "salmon",
+        "tomato",
+        "olive oil",
+        "salt"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "2 pcs",
+        "20 ml",
+        "5 g"
+      ],
+      "steps": [
+        "Preheat oven to 200°C",
+        "Season salmon with salt",
+        "Drizzle olive oil over salmon and tomato",
+        "Bake for 12 minutes or until salmon reaches 63°C",
+        "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+        "Serve hot"
+      ],
+      "cookingMinutes": 15,
+      "caloriesPerServing": 240,
+      "servings": 2
+    },
+    "7c8c1d21165d4c2b8b158eaa30639989": {
+      "title": "Yogurt and Strawberry Parfait",
+      "ingredients": [
+        "yogurt",
+        "strawberry",
+        "oats"
+      ],
+      "ingredientAmounts": [
+        "150 g",
+        "100 g",
+        "20 g"
+      ],
+      "steps": [
+        "Layer yogurt, strawberry, and oats in a bowl",
+        "Repeat layers two more times",
+        "Serve chilled"
+      ],
+      "cookingMinutes": 5,
+      "caloriesPerServing": 150,
+      "servings": 1
+    },
+    "bce8644391be4c9aa04dd620936eb236": {
+      "title": "Grilled Chicken and Spinach",
+      "ingredients": [
+        "chicken breast",
+        "spinach",
+        "olive oil",
+        "salt"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "100 g",
+        "15 ml",
+        "5 g"
+      ],
+      "steps": [
+        "Preheat grill to medium-high heat",
+        "Season chicken with salt",
+        "Drizzle olive oil over chicken and spinach",
+        "Grill for 6 minutes per side or until chicken reaches 74°C",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve hot"
+      ],
+      "cookingMinutes": 15,
+      "caloriesPerServing": 260,
+      "servings": 2
+    },
+    "43aa087e796f40fdbdc8a41c5685e4d1": {
+      "title": "Grilled Salmon with Spinach",
+      "ingredients": [
+        "salmon",
+        "spinach",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "100 g",
+        "5 g",
+        "15 ml"
+      ],
+      "steps": [
+        "Preheat grill to 180°C",
+        "Season salmon with salt",
+        "Grill salmon for 10 minutes",
+        "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+        "Serve with spinach",
+        "Drizzle with olive oil"
+      ],
+      "cookingMinutes": 20,
+      "caloriesPerServing": 240,
+      "servings": 2
+    },
+    "0de62bf90da14fab8d4d5eb86e9a2f95": {
+      "title": "Oatmeal with Strawberry and Yogurt",
+      "ingredients": [
+        "oats",
+        "strawberry",
+        "yogurt",
+        "milk"
+      ],
+      "ingredientAmounts": [
+        "100 g",
+        "100 g",
+        "100 g",
+        "200 ml"
+      ],
+      "steps": [
+        "Cook oats with milk",
+        "Add strawberry and yogurt",
+        "Stir well",
+        "Serve warm",
+        "Enjoy"
+      ],
+      "cookingMinutes": 15,
+      "caloriesPerServing": 250,
+      "servings": 2
+    },
+    "fa17ee0d8c7d4665809a80ee6340f1e3": {
+      "title": "Chicken and Rice Bowl",
+      "ingredients": [
+        "chicken breast",
+        "rice",
+        "onion",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "150 g",
+        "1 pcs",
+        "5 g",
+        "15 ml"
+      ],
+      "steps": [
+        "Cook rice",
+        "Grill chicken with salt",
+        "Chop onion",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve chicken with rice and onion",
+        "Drizzle with olive oil"
+      ],
+      "cookingMinutes": 30,
+      "caloriesPerServing": 380,
+      "servings": 2
+    },
+    "99473425fd8f49a6bcb4c8183e5b8e11": {
+      "title": "Spinach and Strawberry Salad",
+      "ingredients": [
+        "spinach",
+        "strawberry",
+        "yogurt",
+        "salt"
+      ],
+      "ingredientAmounts": [
+        "100 g",
+        "100 g",
+        "50 g",
+        "2 g"
+      ],
+      "steps": [
+        "Wash and chop spinach",
+        "Hull and slice strawberries",
+        "Mix yogurt with salt",
+        "Combine spinach, strawberries, and yogurt"
+      ],
+      "cookingMinutes": 10,
+      "caloriesPerServing": 120,
+      "servings": 2
+    },
+    "3af29b406bc6485ea96081741a430e76": {
+      "title": "Chicken and Rice Bowl",
+      "ingredients": [
+        "chicken breast",
+        "rice",
+        "onion",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "150 g",
+        "150 g",
+        "1 pcs",
+        "20 ml"
+      ],
+      "steps": [
+        "Cook rice according to package",
+        "Dice onion and sauté in olive oil",
+        "Grill chicken for 6 minutes per side",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve chicken on top of rice and onion"
+      ],
+      "cookingMinutes": 20,
+      "caloriesPerServing": 420,
+      "servings": 2
+    },
+    "a1176b5451154c69b9d2aec4d5412118": {
+      "title": "Strawberry Oat Parfait",
+      "ingredients": [
+        "strawberry",
+        "oats",
+        "yogurt",
+        "milk"
+      ],
+      "ingredientAmounts": [
+        "100 g",
+        "50 g",
+        "50 g",
+        "50 ml"
+      ],
+      "steps": [
+        "Layer oats, strawberries, and yogurt in a bowl",
+        "Drizzle with milk",
+        "Repeat layers one more time",
+        "Serve chilled"
+      ],
+      "cookingMinutes": 10,
+      "caloriesPerServing": 200,
+      "servings": 1
+    },
+    "d5721d9a298844b2bce74644bf516930": {
+      "title": "Egg and Spinach Scramble",
+      "ingredients": [
+        "egg",
+        "spinach",
+        "salt",
+        "olive oil"
+      ],
+      "ingredientAmounts": [
+        "2 pcs",
+        "50 g",
+        "2 g",
+        "10 ml"
+      ],
+      "steps": [
+        "Beat eggs with salt",
+        "Heat olive oil in a pan",
+        "Add spinach to pan and cook until wilted",
+        "Pour in eggs and scramble"
+      ],
+      "cookingMinutes": 10,
+      "caloriesPerServing": 180,
+      "servings": 1
+    }
+  }
+}

@@ -179,7 +179,7 @@ def positive_action(tokens, actions):
     return False
 
 
-def action_applies(recipe, names, target, actions):
+def preparation_contexts(recipe, names):
     # A generic "Bake ..." continues the preceding named food preparation;
     # seasoning alone does not replace the food in that context.
     auxiliary = HERBS | {'salt','pepper','oil','butter','water'}
@@ -192,9 +192,80 @@ def action_applies(recipe, names, target, actions):
             context = named
         elif 'everything' in words or {'all','ingredients'} <= words:
             context = foods
+        yield tokens, context
+
+
+def action_applies(recipe, names, target, actions):
+    for tokens, context in preparation_contexts(recipe, names):
         if positive_action(tokens, actions) and context & target:
             return True
     return False
+
+
+def serves_named_food(steps, target):
+    for step in steps:
+        for clause in INSTRUCTION_BREAK.split(instruction_text(step)):
+            tokens = re.findall(r'[a-z]+', clause)
+            if positive_action(tokens, {'serve'}) and any(
+                    ALIASES.get(token, token) == target and required_extra(clause, token) for token in tokens):
+                return True
+    return False
+
+
+def review_title_herbs(recipe, listed):
+    title = re.findall(r'[a-z]+', instruction_text(recipe.title))
+    for index, word in enumerate(title):
+        if (word in HERBS and title[index+1:index+2] != ['free'] and
+                required_extra(recipe.title, word) and not (CHECKED_EXTRAS[word] & listed)):
+            raise RecipeQualityError('unlisted_title_herb')
+
+
+def rice_focus(tokens, previous, actual_rice):
+    if 'rice' in tokens:
+        return actual_rice
+    if set(tokens) & {'water','pan','pot','kettle','oven','grill','microwave'}:
+        return previous and 'it' in tokens
+    return previous
+
+
+def review_assumed_rice(recipe, names):
+    if any('rice' in raw_words(name) for name in names):
+        prepared = focused = False
+        for tokens, context in preparation_contexts(recipe, names):
+            actual_rice = required_extra(' '.join(tokens), 'rice')
+            assumed = any(left in {'cooked','boiled','steamed','precooked'} and right == 'rice'
+                          for left, right in zip(tokens, tokens[1:]))
+            if assumed and actual_rice and not prepared:
+                raise RecipeQualityError('assumed_cooked_rice')
+            focused = rice_focus(tokens, focused, actual_rice)
+            if focused and context & {'rice'} and positive_action(tokens, {'cook','boil','steam','simmer'}):
+                prepared = True
+
+
+def review_measured_oil(recipe, listed):
+    if 'oil' in listed and not any(required_extra(step, token)
+            for step in recipe.steps for token in ('oil','grease','greased','oiled')):
+        raise RecipeQualityError('unused_measured_oil')
+
+
+def review_egg_bake(recipe, names, listed):
+    if 'egg' in listed and action_applies(recipe, names, {'egg'}, {'bake'}):
+        assembly = COOK_ACTIONS | {'add','mix','combine','stir','layer','arrange','place','put','fold','pour'}
+        preparation = recipe.model_copy(update={'steps': [
+            re.split(r'\b(?:serve|serving)\b', instruction_text(step), maxsplit=1)[0] for step in recipe.steps]})
+        for vegetable in ('onion','tomato'):
+            if (vegetable in listed and not action_applies(preparation, names, {vegetable}, assembly)
+                    and not serves_named_food(recipe.steps, vegetable)):
+                raise RecipeQualityError('incomplete_egg_bake_assembly')
+
+
+def review_observed_completeness(recipe, names):
+    """Bounded checks from the captured 94e98ab batch, not general food NLP."""
+    listed = set().union(*(food_words(name) for name in names))
+    review_title_herbs(recipe, listed)
+    review_assumed_rice(recipe, names)
+    review_measured_oil(recipe, listed)
+    review_egg_bake(recipe, names, listed)
 
 
 def review_protein_preparation(recipe, names):
@@ -232,6 +303,7 @@ def review_recipe(recipe):
     review_toast(recipe, names)
     review_protein_preparation(recipe, names)
     review_potato_preparation(recipe, names)
+    review_observed_completeness(recipe, names)
     # Preserve the generated instructions and attach an explicit endpoint before
     # any serving step. Colour alone is not a poultry/fish doneness check.
     notes = [note for note in protein_notes(names) if note not in recipe.steps]

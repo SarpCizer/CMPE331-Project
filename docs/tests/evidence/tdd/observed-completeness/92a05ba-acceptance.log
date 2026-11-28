@@ -1,0 +1,40 @@
+✔ US-01-T01 register without email verification (1864.8369ms)
+✔ US-01-T02 reject duplicate email and invalid registration without creating an account (1787.3585ms)
+✔ US-02-T01 accept correct credentials and reject incorrect credentials (1825.7645ms)
+✔ US-03-T01 persist and clear preferences (1780.841ms)
+✔ US-04-T01 add an ingredient with addition timestamp (1645.1251ms)
+✔ US-04-T02 reject a blank ingredient (1749.9704ms)
+✔ US-05-T01 list own ingredients and preserve original dates (1682.2518ms)
+✔ US-05-T02 list repeated ingredient names as separate entries (1691.0431ms)
+✔ US-06-T01 delete only the selected ingredient (1639.5744ms)
+✔ US-07-T01 send fridge and current preferences to provider without deducting inventory (1727.3116ms)
+✔ US-07 quantities reach the provider without changing inventory (1712.7633ms)
+✔ US-07 mood reaches the provider while the existing request shape remains compatible (1691.3669ms)
+✔ US-07-T02 reject a batch containing a declared allergen conflict (1759.9312ms)
+✔ US-07-T03 block recipe generation for an empty fridge (1665.7012ms)
+✔ US-08-T01 return complete details using the application-assigned recipe ID (1762.3174ms)
+✔ US-08-T02 reject empty cooking steps (1643.9913ms)
+✔ US-08-T03 reject missing calories (1762.1142ms)
+✔ US-08-T04 reject zero cooking time (1751.9593ms)
+✔ US-08-T05 reject negative calories (1720.6158ms)
+✔ US-08-T06 reject zero servings (1662.892ms)
+✔ US-08-T07 reject blank ingredient names (1706.4551ms)
+✔ US-09-T01 return retryable provider error and preserve successful state snapshots (1774.3767ms)
+✔ US-10-T01 add only missing ingredients and preserve item IDs on repeated actions (1718.4132ms)
+✔ US-11-T01 manually add list and remove shopping items (1725.96ms)
+✔ US-12-T01 save favorites idempotently without inventory changes (1687.4571ms)
+✔ US-13-T01 remove a favorite while retaining viewed history (1938.1296ms)
+✔ US-14-T01 record views and update history in newest-first order (1786.4523ms)
+✔ US-15-T01 deny requests with no token or a malformed token (1647.2899ms)
+✔ US-15-T02 isolate personal data and deny access to another users objects (1904.5334ms)
+✔ US-15-T03 reject an authentic token after its expiry (1804.278ms)
+✔ weekly planner scales separate user-added dishes and subtracts fridge stock once (1799.2926ms)
+✔ weekly typed dish carries requested portions and preserves plan when provider is unavailable (1792.0112ms)
+ℹ tests 32
+ℹ suites 0
+ℹ pass 32
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55902.432

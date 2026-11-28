@@ -1,0 +1,17 @@
+{
+  "reported_by": "Sarp, forwarding sanitized log obtained through Berfin service access",
+  "agent_direct_render_log_access": false,
+  "date_local": "2026-11-29",
+  "timezone": "Europe/Istanbul",
+  "range_local": [
+    "00:19:00",
+    "00:21:00"
+  ],
+  "matching_lines": [
+    "00:20:08.886 Recipe validation rejected field=steps code=string_too_short"
+  ],
+  "other_matching_lines_reported": 0,
+  "raw_provider_response_available": false,
+  "deployed_revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "interpretation": "Existing nonblank step validation rejected malformed provider output before persistence; raw step/index unknown. Empty/whitespace-after-trim inference follows current schema, not an inspected raw provider payload."
+}
