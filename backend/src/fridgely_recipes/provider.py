@@ -40,6 +40,10 @@ INSTRUCTIONS = (
     "Do not silently treat raw rice as already cooked; account for all cooking and preparation time."
     " Every garnish, accompaniment and cooking fat must already be a named ingredient with a measured amount. "
     "Do not suggest extra bread, oil, herbs or lemon outside that list, even as an optional serving suggestion."
+    " List every seasoning used, including salt and pepper, with its measured amount. "
+    "Explicitly state how each raw poultry/fish ingredient is cooked; a thermometer check alone is not cooking. "
+    "For oven/grill potatoes under20minutes, explicitly include actual cutting, precooking or microwave preparation. "
+    "Use exact pantry names for existing stock; never relabel raw stock as already cooked to shorten preparation."
 )
 
 

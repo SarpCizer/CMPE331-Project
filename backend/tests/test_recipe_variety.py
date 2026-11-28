@@ -1,5 +1,7 @@
 """Full-fridge input and broader, preference-aware provider requests."""
 import json
+from datetime import datetime,timedelta,timezone
+from itertools import count
 import httpx
 import pytest
 from fastapi.testclient import TestClient
@@ -13,7 +15,10 @@ def test_suggestions_keep_every_stocked_ingredient_including_recent_fish(cloudfl
     batch=[{**RECIPE, 'title':f'Idea {i+1}'} for i in range(6)]
     cloudflare_host.respond=lambda: cloudflare_result({'recipes':batch}) if provider=='cloudflare' else httpx.Response(200,json={
         'status':'completed','output':[{'type':'message','role':'assistant','content':[{'type':'output_text','text':json.dumps({'recipes':batch})}]}]})
-    with TestClient(cloudflare_host.new_app()) as client:
+    origin,ticks = datetime.now(timezone.utc),count()
+    def addition_clock():
+        return origin+timedelta(milliseconds=next(ticks))
+    with TestClient(cloudflare_host.new_app(clock=addition_clock)) as client:
         headers=sign_in(client)
         for name in ['milk','potatoes','egg','banana','tomatoes','strawberry','sugar','butter','salt','eggplant','olives','chicken','fish']:
             assert client.post('/api/inventory',headers=headers,json={'name':name,'quantity':2,'unit':'pcs'}).status_code==201

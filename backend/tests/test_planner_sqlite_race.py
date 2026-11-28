@@ -6,9 +6,10 @@ from fridgely_recipes.storage import Recipe
 from test_planner_requested_recipes import custom,generate,WEEK
 
 
+@pytest.mark.parametrize('custom',['sqlite'],indirect=True)
 @pytest.mark.parametrize('slot_state',['existing','empty','cleared'])
 def test_sqlite_generation_first_write_cannot_overwrite_a_newer_committed_edit(custom,slot_state):
-    if custom.database!='sqlite':pytest.skip('SQLite-specific first-write interleaving; PostgreSQL uses owner row locks')
+    assert custom.database == 'sqlite'
     first=generate(custom,servings=1).json()['entries'][0]['recipe']['id']
     day=1 if slot_state=='empty' else 0
     if slot_state=='cleared':

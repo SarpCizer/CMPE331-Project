@@ -1,0 +1,166 @@
+{
+  "observed_source": "6ba6abc146765560bc14bc0774a7d82c90a2e2e8",
+  "bad": {
+    "unlisted_salt": {
+      "title": "Grilled Chicken and Vegetables",
+      "ingredients": [
+        "chicken",
+        "eggplant",
+        "tomatoes",
+        "olives",
+        "butter"
+      ],
+      "ingredientAmounts": [
+        "500 g",
+        "1 pcs",
+        "200 g",
+        "100 g",
+        "20 g"
+      ],
+      "steps": [
+        "Preheat grill to medium heat",
+        "Season chicken with salt and grill for 20 minutes",
+        "Grill eggplant, tomatoes, and olives for 10 minutes",
+        "Melt butter and brush on chicken and vegetables",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve hot"
+      ],
+      "cookingMinutes": 30.0,
+      "caloriesPerServing": 380.0,
+      "servings": 4
+    },
+    "unheated_fish": {
+      "title": "Fish with Roasted Vegetables",
+      "ingredients": [
+        "fish",
+        "potatoes",
+        "tomatoes",
+        "olives",
+        "salt"
+      ],
+      "ingredientAmounts": [
+        "1 pcs",
+        "100 g",
+        "100 g",
+        "50 g",
+        "5 g"
+      ],
+      "steps": [
+        "Preheat oven to 200\u00b0C",
+        "Season fish with salt",
+        "Roast potatoes and tomatoes for 20 minutes",
+        "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+        "Top fish with olives and serve with roasted vegetables"
+      ],
+      "cookingMinutes": 25.0,
+      "caloriesPerServing": 280.0,
+      "servings": 1
+    },
+    "short_whole_baked_potato": {
+      "title": "Baked Potatoes with Olives",
+      "ingredients": [
+        "potatoes",
+        "olives",
+        "salt",
+        "butter"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "100 g",
+        "5 g",
+        "20 g"
+      ],
+      "steps": [
+        "Preheat oven to 200\u00b0C",
+        "Bake potatoes for 10 minutes",
+        "Top with olives and butter",
+        "Season with salt",
+        "Serve hot"
+      ],
+      "cookingMinutes": 12.0,
+      "caloriesPerServing": 320.0,
+      "servings": 2
+    },
+    "short_whole_grilled_potato": {
+      "title": "Grilled Chicken and Potatoes",
+      "ingredients": [
+        "chicken",
+        "potatoes",
+        "salt",
+        "butter"
+      ],
+      "ingredientAmounts": [
+        "500 g",
+        "200 g",
+        "5 g",
+        "20 g"
+      ],
+      "steps": [
+        "Preheat grill to 200\u00b0C",
+        "Season chicken with salt",
+        "Grill chicken for 5 minutes per side",
+        "Grill potatoes for 5 minutes per side",
+        "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+        "Serve with butter"
+      ],
+      "cookingMinutes": 15.0,
+      "caloriesPerServing": 420.0,
+      "servings": 2
+    }
+  },
+  "valid": {
+    "heated_fish": {
+      "title": "Grilled Fish with Roasted Potatoes",
+      "ingredients": [
+        "fish",
+        "potatoes",
+        "salt",
+        "butter"
+      ],
+      "ingredientAmounts": [
+        "1 pcs",
+        "200 g",
+        "5 g",
+        "20 g"
+      ],
+      "steps": [
+        "Preheat oven to 200\u00b0C",
+        "Cut potatoes into wedges",
+        "Season with salt and roast for 20 minutes",
+        "Grill fish for 5 minutes per side",
+        "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+        "Serve with roasted potatoes"
+      ],
+      "cookingMinutes": 30.0,
+      "caloriesPerServing": 400.0,
+      "servings": 1
+    },
+    "cut_baked_potato": {
+      "title": "Baked Potatoes with Olives and Tomatoes",
+      "ingredients": [
+        "potatoes",
+        "olives",
+        "tomatoes",
+        "salt",
+        "butter"
+      ],
+      "ingredientAmounts": [
+        "200 g",
+        "50 g",
+        "100 g",
+        "5 g",
+        "20 g"
+      ],
+      "steps": [
+        "Preheat oven to 200\u00b0C",
+        "Cut potatoes in half",
+        "Top with olives, tomatoes, and salt",
+        "Dot with butter and bake for 20 minutes",
+        "Serve hot"
+      ],
+      "cookingMinutes": 25.0,
+      "caloriesPerServing": 300.0,
+      "servings": 1
+    }
+  }
+}
