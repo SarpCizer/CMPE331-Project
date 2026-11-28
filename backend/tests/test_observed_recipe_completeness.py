@@ -51,6 +51,28 @@ def test_boiling_water_without_rice_does_not_prepare_later_assumed_cooked_rice()
     with pytest.raises(RecipeError):validate_batch([candidate],())
 
 
+@pytest.mark.parametrize('curate',[False,True])
+@pytest.mark.parametrize('steps,usable',[
+    (['Do not use cooked rice.','Boil the rice for 15 minutes until tender.','Serve.'],True),
+    (['Rinse the rice.','Boil water separately.','Add cooked rice to a bowl.'],False),
+    (['Rinse the rice.','Boil it for 15 minutes until tender.','Add the cooked rice to a bowl.'],True),
+    (['Rinse rice.','Add it to boiling water.','Simmer for 15 minutes.','Add cooked rice to a bowl.'],True),
+    (['Boil the rice for 15 minutes.','Add cooked rice to a bowl.'],True),
+    (['Do not use cooked rice.','Add cooked rice to a bowl.'],False),
+    (['Rinse the rice.','Boil water separately.','Cook it for 15 minutes.','Add cooked rice to a bowl.'],False),
+    (['Rinse the rice.','Boil water in a separate pot.','Add cooked rice to a bowl.'],False),
+])
+def test_reviewed_rice_omissions_separate_water_and_real_continuations(steps,usable,curate):
+    candidate={**RECIPE,'ingredients':['rice'],'ingredientAmounts':['150 g'],
+        'steps':steps,'cookingMinutes':20,'servings':1}
+    if usable:
+        result,=validate_batch([candidate],(),curate=curate)
+        assert result.steps==steps and result.ingredientAmounts==['150 g']
+    else:
+        with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+        assert failure.value.status==502
+
+
 @pytest.mark.parametrize('title,ingredients,amounts,steps',[
     ('Potatoes without chives',['potato'],['200 g'],['Bake the potato until tender.']),
     ('Chive-free potatoes',['potato'],['200 g'],['Bake the potato until tender.']),
