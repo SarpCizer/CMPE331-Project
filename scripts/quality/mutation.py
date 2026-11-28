@@ -73,6 +73,9 @@ MUTANTS = [
     ('M32', QUALITY, "'salt': {'salt'}", "'salt_unused': {'salt_unused'}", PREPARATION_TESTS),
     ('M33', QUALITY, '    review_protein_preparation(recipe, names)', '    pass', PREPARATION_TESTS),
     ('M34', QUALITY, '    review_potato_preparation(recipe, names)', '    pass', PREPARATION_TESTS),
+    ('M35', QUALITY, 'required_extra(step, word)', 'word in tokens', PREPARATION_TESTS),
+    ('M36', QUALITY, 'if positive_action(tokens, actions) and context & target:',
+     'if positive_action(tokens, actions):', PREPARATION_TESTS),
     ('M31', PROVIDER, '(httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError)',
      '(httpx.TimeoutException, httpx.NetworkError)', RESILIENCE_TESTS),
 ]
@@ -137,7 +140,7 @@ def campaign(revision):
             print(f'{identity}: {result["status"]}', flush=True)
     counts = {status: sum(row['status'] == status for row in rows) for status in ('killed', 'survived', 'invalid', 'timeout')}
     denominator = counts['killed'] + counts['survived']
-    return {'revision': revision, 'scope': '34 seeded source mutations in recipe validation/concurrency, compact transport, wire recovery/aliases, usable content curation, password rotation/rehash, input/security headers and login throttling',
+    return {'revision': revision, 'scope': '36 seeded source mutations in recipe validation/concurrency, compact transport, wire recovery/aliases, usable content curation, preparation context/omissions, password rotation/rehash, input/security headers and login throttling',
             'whole_project_mutation_coverage': False, 'real_provider_used': False, 'baseline': baseline,
             'source_sha256': {name: hashlib.sha256(text.encode()).hexdigest() for name, text in files.items()},
             'counts': counts, 'score': counts['killed'] / denominator if denominator else None, 'mutants': rows,

@@ -23,6 +23,32 @@ CHECKED_EXTRAS = {
     **{name: {name} for name in HERBS - {'herb', 'herbs'}},
 }
 
+# Split a new imperative after "and", but keep coordinated ingredient lists
+# such as "without salt and pepper" in the same omission scope.
+INSTRUCTION_BREAK = re.compile(
+    r'[.;,]|\b(?:then|but)\b|\band(?=\s+(?:add|use|include|season|sprinkle|'
+    r'cook|bake|roast|grill|fry|boil|steam|simmer|poach|broil|sear|saute|'
+    r'microwave|cut|slice|dice|cube|halve|quarter|place|put|arrange|mix|'
+    r'combine|stir|serve|with|do|never|omit|skip)\b)')
+
+
+def required_extra(step, ingredient):
+    """Distinguish explicit bounded omissions from actual ingredient use."""
+    for clause in INSTRUCTION_BREAK.split(step.casefold()):
+        tokens = re.findall(r'[a-z]+',clause)
+        for index, token in enumerate(tokens):
+            if token != ingredient:
+                continue
+            before, after = tokens[:index], tokens[index+1:index+6]
+            omitted = any(word in {'without','omit','skip','avoid','never','no'} for word in before)
+            omitted |= any(word == 'not' and before[i+1:i+2] not in [['forget'],['only']]
+                           for i,word in enumerate(before))
+            omitted |= ('not' in after or 'never' in after) and bool(
+                {'needed','required','necessary','used','added'} & set(after))
+            if not omitted:
+                return True
+    return False
+
 
 def optional_side(words):
     if words[:1] == ['garnish'] or words[:2] == ['serve', 'with']:
@@ -42,8 +68,7 @@ def review_unlisted_extras(recipe, names):
     for step in recipe.steps:
         text = step.casefold().strip()
         tokens = re.findall(r'[a-z]+', text)
-        words = set(tokens)
-        missing = any(word in words and not (aliases & listed) for word, aliases in CHECKED_EXTRAS.items())
+        missing = any(required_extra(step, word) and not (aliases & listed) for word, aliases in CHECKED_EXTRAS.items())
         if missing:
             if optional_side(tokens):
                 continue
@@ -110,7 +135,8 @@ def raw_words(name):
 
 def preparation_clauses(steps):
     for step in steps:
-        for clause in re.split(r'[.;,]|\b(?:then|but|serve|serving)\b',step.casefold()):
+        parts = INSTRUCTION_BREAK.split(step.casefold())
+        for clause in (piece for part in parts for piece in re.split(r'\b(?:serve|serving)\b',part)):
             tokens = re.findall(r'[a-z]+',clause)
             if tokens[:1] == ['preheat']:
                 tokens = tokens[tokens.index('and')+1:] if 'and' in tokens else []
@@ -128,10 +154,19 @@ def positive_action(tokens, actions):
 
 
 def action_applies(recipe, names, target, actions):
-    others = set().union(*(food_words(name) for name in names)) - target
+    # A generic "Bake ..." continues the preceding named food preparation;
+    # seasoning alone does not replace the food in that context.
+    auxiliary = HERBS | {'salt','pepper','oil','butter','water'}
+    foods = set().union(*(food_words(name) for name in names)) - auxiliary
+    context = foods
     for tokens in preparation_clauses(recipe.steps):
         words = {ALIASES.get(word,word) for word in tokens}
-        if positive_action(tokens, actions) and (words & target or not words & others):
+        named = words & foods
+        if named:
+            context = named
+        elif 'everything' in words or {'all','ingredients'} <= words:
+            context = foods
+        if positive_action(tokens, actions) and context & target:
             return True
     return False
 
