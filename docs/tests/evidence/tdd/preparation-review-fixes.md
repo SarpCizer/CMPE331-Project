@@ -18,3 +18,11 @@ report **58 passed in 3.43 seconds**. Original recipe ingredients and measured
 amounts are preserved. Explicit omissions remain in the instructions; actual
 undosed seasoning still fails. Generic heating follows the named food context,
 and a shared chicken/fish dish still accepts a shared cooking step.
+
+A final contraction check against `2d27d32` produced **2 failures / 2 passes
+in 0.36 seconds**, retained in a separate test-first commit: "Don't add salt"
+and "Salt isn't needed" failed, while their genuine-required-ingredient
+controls passed. The narrow omission handling now preserves those contractions
+without accepting "Don't forget to add salt" or "Salt isn't optional". All
+35 preparation cases pass after this correction; the final full-suite and CI
+counts retain their own immutable source identities.

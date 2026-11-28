@@ -32,20 +32,30 @@ INSTRUCTION_BREAK = re.compile(
     r'combine|stir|serve|with|do|never|omit|skip)\b)')
 
 
+def omission_before(tokens):
+    for index, word in enumerate(tokens):
+        if word in {'without','omit','skip','avoid','never','no'}:
+            return True
+        if word == 'not' and tokens[index+1:index+2] not in [['forget'],['only']]:
+            return True
+        if word in {'don','doesn','didn','shouldn','mustn'} and tokens[index+1:index+2] == ['t']:
+            if tokens[index+2:index+3] not in [['forget'],['only']]:
+                return True
+    return False
+
+
+def omission_after(tokens):
+    negative = 'not' in tokens or 'never' in tokens or any(
+        word in {'isn','aren','wasn','weren'} and tokens[i+1:i+2] == ['t'] for i,word in enumerate(tokens))
+    return negative and bool({'needed','required','necessary','used','added'} & set(tokens))
+
+
 def required_extra(step, ingredient):
     """Distinguish explicit bounded omissions from actual ingredient use."""
     for clause in INSTRUCTION_BREAK.split(step.casefold()):
         tokens = re.findall(r'[a-z]+',clause)
         for index, token in enumerate(tokens):
-            if token != ingredient:
-                continue
-            before, after = tokens[:index], tokens[index+1:index+6]
-            omitted = any(word in {'without','omit','skip','avoid','never','no'} for word in before)
-            omitted |= any(word == 'not' and before[i+1:i+2] not in [['forget'],['only']]
-                           for i,word in enumerate(before))
-            omitted |= ('not' in after or 'never' in after) and bool(
-                {'needed','required','necessary','used','added'} & set(after))
-            if not omitted:
+            if token == ingredient and not omission_before(tokens[:index]) and not omission_after(tokens[index+1:index+6]):
                 return True
     return False
 
