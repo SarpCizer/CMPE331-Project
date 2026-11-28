@@ -106,5 +106,14 @@ class FinalEvidenceCheckoutTests(unittest.TestCase):
                 actual = self.git('rev-parse',config['source_revision']+':'+item['path']).decode().strip()
                 self.assertEqual(actual,item['git_blob_sha'])
 
+    def test_historical_charts_are_not_overwritten_by_a_new_report_edition(self):
+        historical='73fc27d148f074ee99bf6660e4db5af14b1099b1'
+        for name in ('final-coverage.svg','final-current-load.svg','final-historical-load.svg'):
+            path='docs/tests/final-release/figures/'+name
+            with self.subTest(path=path):
+                original=self.git('show',historical+':'+path).replace(b'\r\n',b'\n')
+                self.assertEqual(hashlib.sha256(original).hexdigest(),
+                    hashlib.sha256((report.ROOT/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest())
+
 
 if __name__ == '__main__': unittest.main()

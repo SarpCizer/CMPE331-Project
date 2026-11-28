@@ -27,10 +27,10 @@
 			<rect x="190" y="77" width="240" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,90%); fill-rule: evenodd;"/>
 			<rect x="190" y="77" width="17.286193559998537" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,45%,34%); fill-rule: evenodd;"/>
 			<text x="436" y="81" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,162) scale(1,-1)">144.05 ms</text>
-			<text x="0" y="50" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,100) scale(1,-1)">31f3b4a final CI PostgreSQL</text>
+			<text x="0" y="50" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,100) scale(1,-1)">93d60d0 final CI PostgreSQL</text>
 			<rect x="190" y="46" width="240" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(91%,94%,90%); fill-rule: evenodd;"/>
-			<rect x="190" y="46" width="14.648700960010501" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,45%,34%); fill-rule: evenodd;"/>
-			<text x="436" y="50" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,100) scale(1,-1)">122.07 ms</text>
+			<rect x="190" y="46" width="14.986015559993575" height="16" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(21%,45%,34%); fill-rule: evenodd;"/>
+			<text x="436" y="50" style="font-family: Report; font-size: 8px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,100) scale(1,-1)">124.88 ms</text>
 			<path d="M 250,22 L 250,187 Z" style="stroke: rgb(71%,30%,20%); stroke-linecap: butt; stroke-width: 1;"/>
 			<text x="215.0" y="6" style="font-family: Report; font-size: 7px;fill: rgb(0%,0%,0%); stroke:none;" transform="translate(0,12) scale(1,-1)">Limit 500 ms</text>
 		</g>

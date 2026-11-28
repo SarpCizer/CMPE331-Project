@@ -181,6 +181,7 @@ def export(base=BASE, output=None):
     figures = out/'final-release/figures'; figures.mkdir(parents=True,exist_ok=True)
     source,run = config['source_revision'],config['ci_run_id']
     short = source[:7]
+    figure_prefix=short if config.get('schema_version',1)>=2 else 'final'
     def markup(s):
         return re.sub(r'\[([^\]]+)\]\((https://[^)]+)\)',r'<link href="\2" color="#24633f">\1</link>',html.escape(str(s)))
     def p(s,kind='body'):
@@ -291,7 +292,7 @@ def export(base=BASE, output=None):
         p('The first full local run at 66e1ffe retained a real failure: 739 passes, 402 missing-PostgreSQL skips and one assertion about the last pantry entry. All fourteen entries reached the provider, but wall-clock ties made order nondeterministic. Commit 31f3b4a injects a deterministic clock through the existing test seam and preserves every ordering, quantity, preference and unchanged-stock assertion. Production ordering and clocks were not changed. The corrected full local result is reported separately above.','small')
 
     page('4. Coverage and mutation analysis')
-    fig('final-coverage.svg',bars('Measured source coverage | '+short,
+    fig(figure_prefix+'-coverage.svg',bars('Measured source coverage | '+short,
         ['Backend statements','Backend branches','Frontend lines','Frontend branches','Frontend functions'],
         [cov['actual_percent'][k] for k in cov['minimum_percent']],100))
     table(['Metric','Actual numerator / denominator','Required floor'],[
@@ -307,7 +308,7 @@ def export(base=BASE, output=None):
 
     page('5. Performance and concurrency')
     stats = load_result['overall'];steady = generation['steady']
-    fig('final-current-load.svg',bars('Isolated p95 response time | '+short,['Non-AI HTTP','Controlled generation'],[stats['p95_ms'],steady['p95_ms']],2000,' ms',threshold=500))
+    fig(figure_prefix+'-current-load.svg',bars('Isolated p95 response time | '+short,['Non-AI HTTP','Controlled generation'],[stats['p95_ms'],steady['p95_ms']],2000,' ms',threshold=500))
     p('The 500 ms marker applies only to NFR-03 non-AI routes. Controlled generation has a separate 2000 ms experimental threshold and a 200 ms fixture provider; its timing is not real external model latency.','small')
     table(['Experiment','Observed result / interpretation'],[
         ['Non-AI, 50 users, 100 fridge rows each, 300 s',f'{stats["requests"]} requests, {stats["errors"]} errors; p95 {stats["p95_ms"]:.2f} ms. Margin to 500 ms: {500-stats["p95_ms"]:.2f} ms. Each route is also checked independently.'],
@@ -325,7 +326,7 @@ def export(base=BASE, output=None):
     ci_old = old['25c111aa5a8d678b60c17745289675821b62f91d']['overall']['p95_ms']
     windows = read(base/'evidence/review94-fafd3fd/local/non-ai-load.json')
     follow = read(base/'evidence/review94-fafd3fd/integrated/postgresql-load.json')
-    fig('final-historical-load.svg',bars('Historical non-AI p95: different sources/environments',
+    fig(figure_prefix+'-historical-load.svg',bars('Historical non-AI p95: different sources/environments',
         ['9f43e3a local SQLite','25c111a CI PostgreSQL','6cc96e7 Windows SQLite','fafd3fd CI PostgreSQL',short+' final CI PostgreSQL'],
         [local_old,ci_old,windows['overall']['p95_ms'],follow['overall']['p95_ms'],stats['p95_ms']],2000,' ms',threshold=500))
     p(f'The original 371.47 ms CI p95 is {ci_old/local_old:.2f} times the 44.35 ms local p95, leaving {500-ci_old:.2f} ms below the 500 ms limit. The local source is 9f43e3af07f08d070251e371fb6112c989db330e (macOS ARM64, SQLite, eight reported CPUs); the CI source is 25c111aa5a8d678b60c17745289675821b62f91d (Linux, PostgreSQL, two reported CPUs). Code, database, hardware and scheduler differ. The data cannot establish one causal explanation.')

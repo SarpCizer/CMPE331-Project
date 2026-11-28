@@ -108,7 +108,7 @@ The first full local run at 66e1ffe retained a real failure: 739 passes, 402 mis
 
 # 4. Coverage and mutation analysis
 
-![final-coverage.svg](final-release/figures/final-coverage.svg)
+![31f3b4a-coverage.svg](final-release/figures/31f3b4a-coverage.svg)
 
 | Metric | Actual numerator / denominator | Required floor |
 | --- | --- | --- |
@@ -131,7 +131,7 @@ Arcs are exact source line-to-line exits (negative numbers denote function exit)
 
 # 5. Performance and concurrency
 
-![final-current-load.svg](final-release/figures/final-current-load.svg)
+![31f3b4a-current-load.svg](final-release/figures/31f3b4a-current-load.svg)
 
 The 500 ms marker applies only to NFR-03 non-AI routes. Controlled generation has a separate 2000 ms experimental threshold and a 200 ms fixture provider; its timing is not real external model latency.
 
@@ -152,7 +152,7 @@ Runner: {"system": "Linux", "architecture": "x86_64", "python": "3.12.16", "cpu_
 
 # 6. Historical timing interpretation
 
-![final-historical-load.svg](final-release/figures/final-historical-load.svg)
+![31f3b4a-historical-load.svg](final-release/figures/31f3b4a-historical-load.svg)
 
 The original 371.47 ms CI p95 is 8.38 times the 44.35 ms local p95, leaving 128.53 ms below the 500 ms limit. The local source is 9f43e3af07f08d070251e371fb6112c989db330e (macOS ARM64, SQLite, eight reported CPUs); the CI source is 25c111aa5a8d678b60c17745289675821b62f91d (Linux, PostgreSQL, two reported CPUs). Code, database, hardware and scheduler differ. The data cannot establish one causal explanation.
 
