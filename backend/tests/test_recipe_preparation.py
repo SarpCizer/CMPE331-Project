@@ -179,3 +179,42 @@ def test_contracted_omissions_and_positive_controls(instruction,omitted):
         assert instruction in recipe.steps
     else:
         with pytest.raises(RecipeError):validate_batch([candidate], (), curate=True)
+
+
+@pytest.mark.parametrize('curate',[False,True])
+@pytest.mark.parametrize('instruction,usable',[
+    ('Now preheat the grill.',False),
+    ('First preheat the grill.',False),
+    ('Please preheat the grill.',False),
+    ('Now preheat the oven to bake the fish.',False),
+    ('Coat the grill with the oil.',False),
+    ('Wipe your microwave with the oil.',False),
+    ('Place the fish on the grill.',False),
+    ('Place the fish on grill.',False),
+    ('Sauté the fish in the oil.',True),
+    ('Saute the fish in the oil.',True),
+    ('SAUTÉ the fish in the oil.',True),
+    ('Saute\u0301 the fish in the oil.',True),
+    ('Now grill the fish for 20 minutes.',True),
+    ('Use a grill to grill the fish for 20 minutes.',True),
+    ('Preheat the grill and gently cook the fish for 20 minutes.',True),
+    ('Grill the fish for 20 minutes and preheat the oven.',True),
+])
+def test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking(instruction,usable,curate):
+    candidate={**RECIPE,'title':'Fish preparation review','ingredients':['fish','olive oil'],
+        'ingredientAmounts':['200 g','10 ml'],'cookingMinutes':25,'steps':[instruction,'Serve.']}
+    if not usable:
+        with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+        assert failure.value.status==502
+        return
+    recipe,=validate_batch([candidate],(),curate=curate)
+    assert recipe.ingredients==candidate['ingredients']
+    assert recipe.ingredientAmounts==candidate['ingredientAmounts']
+    assert all(step in recipe.steps for step in candidate['steps'])
+
+
+def test_accented_new_action_ends_the_previous_seasoning_omission_scope():
+    candidate={**RECIPE,'ingredients':['fish'],'ingredientAmounts':['200 g'],
+        'steps':['Bake the fish for 20 minutes.','Do not add salt and sauté the fish in oil.']}
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=True)
+    assert failure.value.status==502
