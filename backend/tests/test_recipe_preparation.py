@@ -114,3 +114,52 @@ def test_preheating_an_empty_grill_is_not_cooking_the_fish():
         'steps': ['Preheat the grill.','Season the fish.','Check 63 C with a thermometer.','Serve.']}
     with pytest.raises(RecipeError):
         validate_batch([candidate], ())
+
+
+@pytest.mark.parametrize('instruction', [
+    'Serve without salt.',
+    'Do not add salt.',
+    'No salt is needed.',
+    'Skip the pepper.',
+    'Serve without salt and pepper.',
+    'Bake without adding black pepper.',
+])
+def test_explicit_seasoning_omissions_preserve_complete_recipes(instruction):
+    candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+        'steps': ['Place the fish in a baking dish.', 'Bake for 20 minutes.', instruction]}
+    recipe, = validate_batch([candidate], (), curate=True)
+    assert recipe.ingredients == candidate['ingredients']
+    assert recipe.ingredientAmounts == candidate['ingredientAmounts']
+    assert all(step in recipe.steps for step in candidate['steps'])
+
+
+@pytest.mark.parametrize('instruction', [
+    'Serve without salt; add pepper.',
+    'Do not add salt, but season with pepper.',
+    'Serve without salt and season with pepper.',
+    'Do not forget to add salt.',
+])
+def test_an_omission_does_not_hide_a_separate_required_unlisted_seasoning(instruction):
+    candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+        'steps': ['Bake the fish for 20 minutes.', instruction]}
+    with pytest.raises(RecipeError):
+        validate_batch([candidate], (), curate=True)
+
+
+@pytest.mark.parametrize('first_food,other_food', [('chicken','fish'),('potatoes','fish')])
+def test_generic_baking_only_applies_to_the_food_previously_placed(first_food,other_food):
+    candidate = {**RECIPE, 'ingredients': [first_food,other_food,'salt'],
+        'ingredientAmounts': ['200 g','200 g','2 g'],
+        'steps': [f'Place the {first_food} in a baking dish.', 'Bake for 20 minutes.',
+                  f'Season the {other_food} with salt.', 'Serve.']}
+    with pytest.raises(RecipeError):
+        validate_batch([candidate], (), curate=True)
+
+
+def test_a_shared_generic_cooking_step_can_apply_to_both_named_proteins():
+    candidate = {**RECIPE, 'ingredients': ['chicken','fish','salt'],
+        'ingredientAmounts': ['200 g','200 g','2 g'],
+        'steps': ['Place the chicken and fish in a baking dish.', 'Season with salt.',
+                  'Bake for 25 minutes.', 'Serve.']}
+    recipe, = validate_batch([candidate], (), curate=True)
+    assert all(step in recipe.steps for step in candidate['steps'])
