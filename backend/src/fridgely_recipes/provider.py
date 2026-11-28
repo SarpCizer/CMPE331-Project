@@ -44,6 +44,10 @@ INSTRUCTIONS = (
     "Explicitly state how each raw poultry/fish ingredient is cooked; a thermometer check alone is not cooking. "
     "For oven/grill potatoes under20minutes, explicitly include actual cutting, precooking or microwave preparation. "
     "Use exact pantry names for existing stock; never relabel raw stock as already cooked to shorten preparation."
+    " Keep dish titles consistent with the measured ingredient list; do not name an unlisted herb or topping. "
+    "If rice is raw in inventory, explicitly cook it before using cooked rice and include that time. "
+    "State how chopped vegetables enter an egg bake; chopping alone is not incorporation. "
+    "Use every measured cooking fat in the instructions, including oil for baking or greasing a pan."
 )
 
 

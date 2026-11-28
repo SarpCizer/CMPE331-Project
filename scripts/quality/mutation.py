@@ -32,6 +32,7 @@ LIVE_TESTS = ['backend/tests/test_live_generation_followup.py']
 SECURITY_TESTS = ['backend/tests/test_final_security.py']
 REHASH_TESTS = ['backend/tests/test_password_rehash_race.py']
 PREPARATION_TESTS = ['backend/tests/test_recipe_preparation.py']
+COMPLETENESS_TESTS = ['backend/tests/test_observed_recipe_completeness.py']
 RESILIENCE_TESTS = ['backend/tests/test_generation_resilience.py']
 PARALLEL_TESTS = ['backend/tests/test_parallel_generation.py']
 METRIC_TESTS = ['backend/tests/test_metric_recipe_amounts.py', 'backend/tests/test_generation_output_reliability.py']
@@ -81,6 +82,10 @@ MUTANTS = [
      'if word in actions and not negative:', PREPARATION_TESTS),
     ('M39', QUALITY, "return ''.join(c for c in unicodedata.normalize('NFKD',text.casefold()) if not unicodedata.combining(c))",
      'return text.casefold()', PREPARATION_TESTS),
+    ('M40', QUALITY, 'word in HERBS and title[index+1:index+2]', 'False and title[index+1:index+2]', COMPLETENESS_TESTS),
+    ('M41', QUALITY, 'if assumed and not prepared:', 'if False:', COMPLETENESS_TESTS),
+    ('M42', QUALITY, "if 'oil' in listed and not any", 'if False and not any', COMPLETENESS_TESTS),
+    ('M43', QUALITY, "if 'egg' in listed and action_applies", 'if False and action_applies', COMPLETENESS_TESTS),
     ('M31', PROVIDER, '(httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError)',
      '(httpx.TimeoutException, httpx.NetworkError)', RESILIENCE_TESTS),
 ]
@@ -145,7 +150,7 @@ def campaign(revision):
             print(f'{identity}: {result["status"]}', flush=True)
     counts = {status: sum(row['status'] == status for row in rows) for status in ('killed', 'survived', 'invalid', 'timeout')}
     denominator = counts['killed'] + counts['survived']
-    return {'revision': revision, 'scope': '39 seeded source mutations in recipe validation/concurrency, compact transport, wire recovery/aliases, usable content curation, preparation context/omissions/equipment/accents, password rotation/rehash, input/security headers and login throttling',
+    return {'revision': revision, 'scope': f'{len(MUTANTS)} seeded source mutations in recipe validation/concurrency, compact transport, wire recovery/aliases, usable content curation, preparation context/omissions/equipment/accents/completeness, password rotation/rehash, input/security headers and login throttling',
             'whole_project_mutation_coverage': False, 'real_provider_used': False, 'baseline': baseline,
             'source_sha256': {name: hashlib.sha256(text.encode()).hexdigest() for name, text in files.items()},
             'counts': counts, 'score': counts['killed'] / denominator if denominator else None, 'mutants': rows,
