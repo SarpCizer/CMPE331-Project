@@ -72,7 +72,7 @@ export default function SurpriseWheel({
       </p>
       <div className="flex flex-wrap items-center gap-8">
         <div
-          className="relative mx-auto h-[260px] w-[260px] shrink-0"
+          className="relative mx-auto h-[260px] w-[260px] shrink-0 overflow-hidden"
           aria-hidden="true"
         >
           <div className="absolute left-1/2 top-0 z-10 -translate-x-1/2 text-3xl text-[#b57950]">
