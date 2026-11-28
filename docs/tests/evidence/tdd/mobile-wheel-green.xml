@@ -1,0 +1,24 @@
+<testsuites id="" name="" tests="8" failures="0" skipped="0" errors="0" time="12.705677">
+<testsuite name="generation-resilience.spec.js" timestamp="2026-11-28T21:46:24.531Z" hostname="" tests="2" failures="0" skipped="0" time="2.821" errors="0">
+<testcase name="ready recipes and wheel survive incomplete transport at 360px" classname="generation-resilience.spec.js" time="1.448">
+</testcase>
+<testcase name="ready recipes and wheel survive incomplete transport at 1440px" classname="generation-resilience.spec.js" time="1.373">
+</testcase>
+</testsuite>
+<testsuite name="surprise.spec.js" timestamp="2026-11-28T21:46:24.531Z" hostname="" tests="3" failures="0" skipped="0" time="3.941" errors="0">
+<testcase name="wheel includes all three displayed cards, including manual quantities, at 360" classname="surprise.spec.js" time="1.414">
+</testcase>
+<testcase name="wheel includes all three displayed cards, including manual quantities, at 1440" classname="surprise.spec.js" time="1.603">
+</testcase>
+<testcase name="wheel loads every current card immediately, makes no wheel/provider requests, and resets with results" classname="surprise.spec.js" time="0.924">
+</testcase>
+</testsuite>
+<testsuite name="wheel-responsive.spec.js" timestamp="2026-11-28T21:46:24.531Z" hostname="" tests="3" failures="0" skipped="0" time="4.751" errors="0">
+<testcase name="all 17 wheel positions keep page and controls within 360px" classname="wheel-responsive.spec.js" time="1.576">
+</testcase>
+<testcase name="all 17 wheel positions keep page and controls within 768px" classname="wheel-responsive.spec.js" time="1.54">
+</testcase>
+<testcase name="all 17 wheel positions keep page and controls within 1440px" classname="wheel-responsive.spec.js" time="1.635">
+</testcase>
+</testsuite>
+</testsuites>
