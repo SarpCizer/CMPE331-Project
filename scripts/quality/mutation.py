@@ -76,6 +76,11 @@ MUTANTS = [
     ('M35', QUALITY, 'required_extra(step, word)', 'word in tokens', PREPARATION_TESTS),
     ('M36', QUALITY, 'if positive_action(tokens, actions) and context & target:',
      'if positive_action(tokens, actions):', PREPARATION_TESTS),
+    ('M37', QUALITY, "if 'preheat' in tokens:", "if tokens[:1] == ['preheat']:", PREPARATION_TESTS),
+    ('M38', QUALITY, 'if word in actions and not negative and not equipment_noun:',
+     'if word in actions and not negative:', PREPARATION_TESTS),
+    ('M39', QUALITY, "return ''.join(c for c in unicodedata.normalize('NFKD',text.casefold()) if not unicodedata.combining(c))",
+     'return text.casefold()', PREPARATION_TESTS),
     ('M31', PROVIDER, '(httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError)',
      '(httpx.TimeoutException, httpx.NetworkError)', RESILIENCE_TESTS),
 ]
@@ -140,7 +145,7 @@ def campaign(revision):
             print(f'{identity}: {result["status"]}', flush=True)
     counts = {status: sum(row['status'] == status for row in rows) for status in ('killed', 'survived', 'invalid', 'timeout')}
     denominator = counts['killed'] + counts['survived']
-    return {'revision': revision, 'scope': '36 seeded source mutations in recipe validation/concurrency, compact transport, wire recovery/aliases, usable content curation, preparation context/omissions, password rotation/rehash, input/security headers and login throttling',
+    return {'revision': revision, 'scope': '39 seeded source mutations in recipe validation/concurrency, compact transport, wire recovery/aliases, usable content curation, preparation context/omissions/equipment/accents, password rotation/rehash, input/security headers and login throttling',
             'whole_project_mutation_coverage': False, 'real_provider_used': False, 'baseline': baseline,
             'source_sha256': {name: hashlib.sha256(text.encode()).hexdigest() for name, text in files.items()},
             'counts': counts, 'score': counts['killed'] / denominator if denominator else None, 'mutants': rows,
