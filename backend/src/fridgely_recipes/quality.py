@@ -5,6 +5,7 @@ Thermometer endpoints: https://www.fda.gov/food/buy-store-serve-safe-food/safe-f
 """
 import re
 import math
+import unicodedata
 
 
 class RecipeQualityError(ValueError):
@@ -145,11 +146,15 @@ def raw_words(name):
 
 def preparation_clauses(steps):
     for step in steps:
-        parts = INSTRUCTION_BREAK.split(step.casefold())
+        folded = unicodedata.normalize('NFKD', step.casefold())
+        text = ''.join(char for char in folded if not unicodedata.combining(char))
+        parts = INSTRUCTION_BREAK.split(text)
         for clause in (piece for part in parts for piece in re.split(r'\b(?:serve|serving)\b',part)):
             tokens = re.findall(r'[a-z]+',clause)
-            if tokens[:1] == ['preheat']:
-                tokens = tokens[tokens.index('and')+1:] if 'and' in tokens else []
+            if 'preheat' in tokens:
+                setup = tokens.index('preheat')
+                following = tokens[setup+1:]
+                tokens = tokens[:setup] + (following[following.index('and')+1:] if 'and' in following else [])
             yield tokens
 
 
@@ -158,7 +163,8 @@ def positive_action(tokens, actions):
         previous = tokens[max(0,index-3):index]
         negative = (previous[-1:] in [['not'],['never']] or previous[-2:] == ['don','t'] or
                     previous[-3:] == ['no','need','to'])
-        if word in actions and not negative:
+        equipment = index > 0 and tokens[index-1] in {'the', 'a', 'an', 'your'}
+        if word in actions and not negative and not equipment:
             return True
     return False
 
