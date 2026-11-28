@@ -5,12 +5,20 @@ measurements, code-quality evidence and review report for the integrated applica
 The current review copy is
 [`review-software-test-report.md`](review-software-test-report.md) and its
 [companion PDF](review-software-test-report.pdf). It identifies measured source
-`31f3b4a`, actual nine-job CI 46182723518, 1,142 backend passes without skips,
-57 browser cases, 41 backend modules, 57 criterion mappings and 36 killed
-seeded mutations. All 402 missing-PostgreSQL cases from the 740-pass local
-run have exact passed counterparts in that CI. Independent peer approval,
-protected-main merge and exact-source production verification remain pending.
+`ffbbc87`, actual nine-job CI 46187587994, 1,175 backend passes without skips,
+57 browser cases, 41 backend modules, 57 criterion mappings and 39 killed
+seeded mutations. All 402 missing-PostgreSQL cases from the 773-pass local
+run have exact passed counterparts in that CI. Ayşe independently approved
+that exact source in #105; protected-main merge `94e98ab` passed all nine main
+CI jobs and was observed on Render. End-to-end production verification failed:
+one normal generation returned HTTP502; the second returned 17 recipes but
+exposed a 360px wheel overflow. Both raw attempts are retained. Correction
+[#108](https://github.com/SarpCizer/CMPE331-Project/pull/108) passed 60 local
+browser tests; its independent review and rollout remain separate. The report
+contains 54 indexed evidence files and 13 visually verified PDF pages.
 This copy cannot be relabelled final without actual release evidence.
+The preceding [31f3b4a review snapshot](review-software-test-report-31f3b4a.md)
+and [its PDF](review-software-test-report-31f3b4a.pdf) retain their original labels.
 The earlier `final-software-test-report.md` and PDF identify the historical
 `93d60d0` candidate; `software-test-report.md` preserves the approved course
 baseline. Their measurements are not relabelled as current-source results.
