@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="5" skipped="0" tests="5" time="0.544" timestamp="2026-11-29T01:01:49.245642+03:00" hostname="Sarp"><testcase classname="tests.test_observed_recipe_completeness" name="test_observed_inconsistent_recipe_is_not_presented_as_complete[False-additional_oil_baked_chicken]" time="0.002"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:19: in test_observed_inconsistent_recipe_is_not_presented_as_complete
+    with pytest.raises(RecipeError) as failure:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_observed_inconsistent_recipe_is_not_presented_as_complete[False-additional_oil_grilled_chicken]" time="0.002"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:19: in test_observed_inconsistent_recipe_is_not_presented_as_complete
+    with pytest.raises(RecipeError) as failure:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_observed_inconsistent_recipe_is_not_presented_as_complete[True-additional_oil_baked_chicken]" time="0.002"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:19: in test_observed_inconsistent_recipe_is_not_presented_as_complete
+    with pytest.raises(RecipeError) as failure:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_observed_inconsistent_recipe_is_not_presented_as_complete[True-additional_oil_grilled_chicken]" time="0.002"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:19: in test_observed_inconsistent_recipe_is_not_presented_as_complete
+    with pytest.raises(RecipeError) as failure:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_observed_recipe_completeness" name="test_boiling_water_without_rice_does_not_prepare_later_assumed_cooked_rice" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_observed_recipe_completeness.py:51: in test_boiling_water_without_rice_does_not_prepare_later_assumed_cooked_rice
+    with pytest.raises(RecipeError):validate_batch([candidate],())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase></testsuite></testsuites>

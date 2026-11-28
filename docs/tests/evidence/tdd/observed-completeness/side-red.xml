@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="5" time="0.881" timestamp="2026-11-29T01:06:07.839206+03:00" hostname="Sarp"><testcase classname="work.content_side_regression" name="test_explicit_named_side_and_its_omission_are_distinguished[tomato-Serve the egg bake with sliced tomato.-True]" time="0.001" /><testcase classname="work.content_side_regression" name="test_explicit_named_side_and_its_omission_are_distinguished[tomatoes-Serve hot with sliced tomatoes.-True]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.">work\content_side_regression.py:20: in test_explicit_named_side_and_its_omission_are_distinguished
+    result,=validate_batch([candidate],())
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+work\fridgely-content-completeness\backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+work\fridgely-content-completeness\backend\src\fridgely_recipes\service.py:53: in reviewed_batch
+    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+E   fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.</failure></testcase><testcase classname="work.content_side_regression" name="test_explicit_named_side_and_its_omission_are_distinguished[onion-Do not serve the onion.-False]" time="0.001" /><testcase classname="work.content_side_regression" name="test_explicit_named_side_and_its_omission_are_distinguished[tomato-Serve without the tomato.-False]" time="0.001" /><testcase classname="work.content_side_regression" name="test_explicit_named_side_and_its_omission_are_distinguished[tomato-Serve the egg bake without tomato.-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">work\content_side_regression.py:18: in test_explicit_named_side_and_its_omission_are_distinguished
+    with pytest.raises(RecipeError):validate_batch([candidate],())
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase></testsuite></testsuites>

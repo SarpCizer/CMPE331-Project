@@ -96,3 +96,30 @@ def test_all_observed_bad_candidates_leave_storage_and_owned_collections_unchang
         assert {path:client.get(path,headers=headers).json() for path in paths}==before
         with app.state.sessions() as database:
             assert database.scalar(select(func.count()).select_from(Recipe))==0
+
+
+@pytest.mark.parametrize('blank',['','   ','\n\t'])
+def test_reported_blank_step_rejection_preserves_existing_saved_data_and_sanitizes_logs(cloudflare_host,caplog,blank):
+    cloudflare_host.respond=lambda:cloudflare_result({'recipes':[RECIPE]})
+    app=cloudflare_host.new_app()
+    with TestClient(app) as client:
+        headers=sign_in(client)
+        seed=client.post('/api/recipes/generate',headers=headers,json={}).json()[0]
+        assert client.get('/api/recipes/'+seed['id'],headers=headers).status_code==200
+        favorite=client.post('/api/favorites',headers=headers,json={'recipeId':seed['id']})
+        assert favorite.status_code==200
+        shopping=client.post('/api/shopping-items',headers=headers,json={'name':'cucumber','quantity':2,'unit':'pcs'})
+        assert shopping.status_code==201
+        paths=['/api/inventory','/api/history','/api/favorites','/api/shopping-items','/api/weekly-plan/recipes']
+        before={path:client.get(path,headers=headers).json() for path in paths}
+        invalid={**RECIPE,'title':'private-invalid-step-sentinel','steps':['Cook the rice.',blank]}
+        cloudflare_host.respond=lambda:cloudflare_result({'recipes':[RECIPE,invalid]})
+        response=client.post('/api/recipes/generate',headers=headers,json={})
+        assert response.status_code==502
+        assert response.json()=={'error':'The recipe service returned an invalid response.'}
+        after={path:client.get(path,headers=headers).json() for path in paths}
+        assert after==before
+        with app.state.sessions() as database:
+            assert database.scalar(select(func.count()).select_from(Recipe))==1
+        assert 'Recipe validation rejected field=steps code=string_too_short' in caplog.text
+        assert 'private-invalid-step-sentinel' not in caplog.text+response.text

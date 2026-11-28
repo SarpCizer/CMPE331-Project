@@ -212,15 +212,15 @@ def serves_named_food(steps, target):
     return False
 
 
-def review_observed_completeness(recipe, names):
-    """Bounded checks from the captured 94e98ab batch, not general food NLP."""
-    listed = set().union(*(food_words(name) for name in names))
+def review_title_herbs(recipe, listed):
     title = re.findall(r'[a-z]+', instruction_text(recipe.title))
     for index, word in enumerate(title):
         if (word in HERBS and title[index+1:index+2] != ['free'] and
                 required_extra(recipe.title, word) and not (CHECKED_EXTRAS[word] & listed)):
             raise RecipeQualityError('unlisted_title_herb')
 
+
+def review_assumed_rice(recipe, names):
     if any('rice' in raw_words(name) for name in names):
         prepared = mentioned = False
         for tokens, context in preparation_contexts(recipe, names):
@@ -232,10 +232,14 @@ def review_observed_completeness(recipe, names):
             if mentioned and context & {'rice'} and positive_action(tokens, {'cook','boil','steam','simmer'}):
                 prepared = True
 
+
+def review_measured_oil(recipe, listed):
     if 'oil' in listed and not any(required_extra(step, token)
             for step in recipe.steps for token in ('oil','grease','greased','oiled')):
         raise RecipeQualityError('unused_measured_oil')
 
+
+def review_egg_bake(recipe, names, listed):
     if 'egg' in listed and action_applies(recipe, names, {'egg'}, {'bake'}):
         assembly = COOK_ACTIONS | {'add','mix','combine','stir','layer','arrange','place','put','fold','pour'}
         preparation = recipe.model_copy(update={'steps': [
@@ -244,6 +248,15 @@ def review_observed_completeness(recipe, names):
             if (vegetable in listed and not action_applies(preparation, names, {vegetable}, assembly)
                     and not serves_named_food(recipe.steps, vegetable)):
                 raise RecipeQualityError('incomplete_egg_bake_assembly')
+
+
+def review_observed_completeness(recipe, names):
+    """Bounded checks from the captured 94e98ab batch, not general food NLP."""
+    listed = set().union(*(food_words(name) for name in names))
+    review_title_herbs(recipe, listed)
+    review_assumed_rice(recipe, names)
+    review_measured_oil(recipe, listed)
+    review_egg_bake(recipe, names, listed)
 
 
 def review_protein_preparation(recipe, names):
