@@ -30,6 +30,25 @@ already-working rejection is not presented as a new failing-first correction.
 [Forwarded sanitized log](observed-completeness/render-rejection-log.json) and
 [three passing atomicity cases](observed-completeness/blank-step-green.xml) are retained.
 
+The log follow-up also found a request-contract gap: Cloudflare's full and
+compact schemas allowed an empty steps array or blank step strings although
+the server rejects them. Test commit `69053ec` recorded **3 failures**, 0.55s,
+on preceding `990f138` across normal, parallel and requested-weekly requests.
+The Cloudflare-only schemas now request at least one step matching `\S`.
+The OpenAI response schema and the public DTO remain unchanged. The request
+schema and existing provider/atomicity regressions then recorded **67 passes**,
+5.88s. M44/M45 remove each new constraint separately; the configured campaign
+now contains 45 selected mutants. No extra retry or provider call was introduced.
+[Schema RED](observed-completeness/schema-red.xml) and
+[focused GREEN](observed-completeness/schema-green.xml) are retained.
+
+[Cloudflare's JSON Mode documentation](https://developers.cloudflare.com/workers-ai/features/json-mode/)
+supports the configured model and JSON-schema requests, while explicitly noting
+that model compliance cannot be guaranteed. Actual accepted-source live testing
+is still required. Noncompliant output must continue to fail closed before any
+recipe persistence; these mock-transport assertions do not certify real model
+compliance or eliminate future provider failures.
+
 ## Genuine history
 
 - On preceding main, test commit `b0e04b1`: **13 failed, 22 passed**, 1.41s.

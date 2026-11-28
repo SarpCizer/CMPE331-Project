@@ -33,6 +33,7 @@ SECURITY_TESTS = ['backend/tests/test_final_security.py']
 REHASH_TESTS = ['backend/tests/test_password_rehash_race.py']
 PREPARATION_TESTS = ['backend/tests/test_recipe_preparation.py']
 COMPLETENESS_TESTS = ['backend/tests/test_observed_recipe_completeness.py']
+STEP_SCHEMA_TESTS = ['backend/tests/test_nonblank_provider_steps.py']
 RESILIENCE_TESTS = ['backend/tests/test_generation_resilience.py']
 PARALLEL_TESTS = ['backend/tests/test_parallel_generation.py']
 METRIC_TESTS = ['backend/tests/test_metric_recipe_amounts.py', 'backend/tests/test_generation_output_reliability.py']
@@ -86,6 +87,8 @@ MUTANTS = [
     ('M41', QUALITY, 'if assumed and not prepared:', 'if False:', COMPLETENESS_TESTS),
     ('M42', QUALITY, "if 'oil' in listed and not any", 'if False and not any', COMPLETENESS_TESTS),
     ('M43', QUALITY, "if 'egg' in listed and action_applies", 'if False and action_applies', COMPLETENESS_TESTS),
+    ('M44', PROVIDER, r'"pattern": r"\S"', r'"pattern": r".*"', STEP_SCHEMA_TESTS),
+    ('M45', PROVIDER, '"minItems": 1', '"minItems": 0', STEP_SCHEMA_TESTS),
     ('M31', PROVIDER, '(httpx.TimeoutException, httpx.NetworkError, httpx.RemoteProtocolError)',
      '(httpx.TimeoutException, httpx.NetworkError)', RESILIENCE_TESTS),
 ]
