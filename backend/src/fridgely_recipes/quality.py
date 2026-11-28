@@ -17,6 +17,7 @@ class RecipeQualityError(ValueError):
 HERBS = {'herb', 'herbs', 'parsley', 'basil', 'oregano', 'cilantro', 'coriander',
          'dill', 'rosemary', 'thyme', 'mint', 'chives'}
 CHECKED_EXTRAS = {
+    'salt': {'salt'}, 'pepper': {'pepper'},
     'oil': {'oil'}, 'bread': {'bread', 'toast'}, 'lemon': {'lemon', 'lemons'},
     'lemons': {'lemon', 'lemons'}, 'herb': HERBS, 'herbs': HERBS,
     **{name: {name} for name in HERBS - {'herb', 'herbs'}},
@@ -91,9 +92,71 @@ def review_toast(recipe, names):
 
 
 
+PROTEINS = {'chicken','turkey','duck','poultry','fish','salmon','cod','trout','tilapia','haddock'}
+COOK_ACTIONS = {'cook','bake','roast','grill','fry','boil','steam','simmer','poach','broil','sear','saute','brown','microwave'}
+POTATO_PREP = {'cut','slice','dice','cube','halve','quarter','boil','parboil','microwave','precook'}
+ALIASES = {'potatoes':'potato','tomatoes':'tomato','eggs':'egg','olives':'olive','strawberries':'strawberry'}
+
+
+def food_words(text):
+    return {ALIASES.get(word,word) for word in re.findall(r'[a-z]+',text.casefold())}
+
+
+def raw_words(name):
+    if re.findall(r'[a-z]+',name)[:1] in [['cooked'],['precooked'],['canned'],['boiled']]:
+        return set()
+    return food_words(name)
+
+
+def preparation_clauses(steps):
+    for step in steps:
+        for clause in re.split(r'[.;,]|\b(?:then|but|serve|serving)\b',step.casefold()):
+            tokens = re.findall(r'[a-z]+',clause)
+            if tokens[:1] == ['preheat']:
+                tokens = tokens[tokens.index('and')+1:] if 'and' in tokens else []
+            yield tokens
+
+
+def positive_action(tokens, actions):
+    for index, word in enumerate(tokens):
+        previous = tokens[max(0,index-3):index]
+        negative = (previous[-1:] in [['not'],['never']] or previous[-2:] == ['don','t'] or
+                    previous[-3:] == ['no','need','to'])
+        if word in actions and not negative:
+            return True
+    return False
+
+
+def action_applies(recipe, names, target, actions):
+    others = set().union(*(food_words(name) for name in names)) - target
+    for tokens in preparation_clauses(recipe.steps):
+        words = {ALIASES.get(word,word) for word in tokens}
+        if positive_action(tokens, actions) and (words & target or not words & others):
+            return True
+    return False
+
+
+def review_protein_preparation(recipe, names):
+    for name in names:
+        target = raw_words(name) & PROTEINS
+        if target and not action_applies(recipe,names,target,COOK_ACTIONS):
+            raise RecipeQualityError('missing_protein_cooking')
+
+
+def review_potato_preparation(recipe, names):
+    # Conservative review bound for the observed short, unprepared oven/grill
+    # output, not a universal cooking-time or food-safety guarantee.
+    raw_potato = any('potato' in raw_words(name) for name in names)
+    if raw_potato and recipe.cookingMinutes < 20:
+        roasted = action_applies(recipe,names,{'potato'},{'bake','roast','grill'})
+        prepared = action_applies(recipe,names,{'potato'},POTATO_PREP)
+        if roasted and not prepared:
+            raise RecipeQualityError('incomplete_fast_potato_preparation')
+
+
 def protein_notes(names):
     notes = []
-    words = {word for name in names for word in re.findall(r'[a-z]+', name)}
+    words = set().union(*(raw_words(name) for name in names))
     if words & {'chicken', 'turkey', 'duck', 'poultry'}:
         notes.append('Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.')
     if words & {'fish', 'salmon', 'cod', 'trout', 'tilapia', 'haddock'}:
@@ -106,9 +169,11 @@ def review_recipe(recipe):
     review_seasoning(recipe, names)
     recipe = review_unlisted_extras(recipe, names)
     review_toast(recipe, names)
+    review_protein_preparation(recipe, names)
+    review_potato_preparation(recipe, names)
     # Preserve the generated instructions and attach an explicit endpoint before
     # any serving step. Colour alone is not a poultry/fish doneness check.
-    notes = protein_notes(names)
+    notes = [note for note in protein_notes(names) if note not in recipe.steps]
     if notes:
         steps = list(recipe.steps)
         index = next((i for i, step in enumerate(steps) if re.search(r'\bserv(e|ing)\b', step.casefold())), len(steps))
