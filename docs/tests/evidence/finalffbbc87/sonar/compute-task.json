@@ -1,0 +1,19 @@
+{
+  "id": "40b52c7e-55d6-4d08-a605-f6b4813adac5",
+  "type": "REPORT",
+  "componentId": "a7e9ab0f-2a56-45b2-a692-b1e5cf292f2a",
+  "componentKey": "fridgely",
+  "componentName": "Fridgely",
+  "componentQualifier": "TRK",
+  "analysisId": "3543cfac-bee4-496c-bf85-5e20df1fabfb",
+  "status": "SUCCESS",
+  "submittedAt": "2026-11-28T20:55:34+0000",
+  "submitterLogin": "admin",
+  "startedAt": "2026-11-28T20:55:36+0000",
+  "executedAt": "2026-11-28T20:55:40+0000",
+  "executionTimeMs": 4372,
+  "hasScannerContext": true,
+  "warningCount": 0,
+  "warnings": [],
+  "infoMessages": []
+}

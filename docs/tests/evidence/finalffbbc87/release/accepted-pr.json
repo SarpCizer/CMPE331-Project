@@ -1,0 +1,25 @@
+{
+  "number": 105,
+  "url": "https://github.com/SarpCizer/CMPE331-Project/pull/105",
+  "author": "berfingokgoz",
+  "implemented_by": "SarpCizer",
+  "head_sha": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "merge_commit_sha": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "merged": true,
+  "merge_method": "normal protected-main merge with expected head",
+  "independent_approval": {
+    "id": 6100016446,
+    "login": "aysedn",
+    "state": "APPROVED",
+    "commit_id": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+    "submitted_at": "2026-11-28T20:46:17Z",
+    "url": "https://github.com/SarpCizer/CMPE331-Project/pull/105#pullrequestreview-6100016446",
+    "body": "I independently re-reviewed exact head `ffbbc87`. The three reported regressions and the earlier captured bad/usable samples all pass in the local production-validation path. The current change distinguishes grill setup/equipment references from actual cooking and recognizes accented sauté without rewriting the recipe. The failing-first tests and three additional mutation cases are present. Approval is for this revision; current-head integrated CI and live verification remain separate. Codex assisted with reproduction and re-review. Refs #16 and #105."
+  },
+  "implementer_acceptance": {
+    "id": 6100059007,
+    "login": "SarpCizer",
+    "independent": false
+  },
+  "unresolved_review_threads_at_merge": 0
+}

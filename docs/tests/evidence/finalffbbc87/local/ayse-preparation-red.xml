@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="21" skipped="0" tests="33" time="0.625" timestamp="2026-11-28T23:36:57.368356+03:00" hostname="Sarp"><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Now preheat the grill.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Now preheat the grill.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[First preheat the grill.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[First preheat the grill.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Please preheat the grill.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Please preheat the grill.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Now preheat the oven to bake the fish.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Now preheat the oven to bake the fish.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Coat the grill with the oil.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Coat the grill with the oil.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Wipe your microwave with the oil.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Wipe your microwave with the oil.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Place the fish on the grill.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Place the fish on the grill.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Place the fish on grill.-False-False]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Place the fish on grill.-False-True]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:207: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=curate)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Saut\xe9 the fish in the oil.-True-False]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.">backend\tests\test_recipe_preparation.py:210: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    recipe,=validate_batch([candidate],(),curate=curate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:53: in reviewed_batch
+    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+E   fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Saut\xe9 the fish in the oil.-True-True]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">backend\tests\test_recipe_preparation.py:210: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    recipe,=validate_batch([candidate],(),curate=curate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:58: in reviewed_batch
+    raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E   fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Saute the fish in the oil.-True-False]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Saute the fish in the oil.-True-True]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[SAUT\xc9 the fish in the oil.-True-False]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.">backend\tests\test_recipe_preparation.py:210: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    recipe,=validate_batch([candidate],(),curate=curate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:53: in reviewed_batch
+    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+E   fridgely_recipes.service.RecipeError: The recipe service returned an invalid response.</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[SAUT\xc9 the fish in the oil.-True-True]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">backend\tests\test_recipe_preparation.py:210: in test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking
+    recipe,=validate_batch([candidate],(),curate=curate)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\src\fridgely_recipes\service.py:58: in reviewed_batch
+    raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E   fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Saute\u0301 the fish in the oil.-True-False]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Saute\u0301 the fish in the oil.-True-True]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Now grill the fish for 20 minutes.-True-False]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Now grill the fish for 20 minutes.-True-True]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Use a grill to grill the fish for 20 minutes.-True-False]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Use a grill to grill the fish for 20 minutes.-True-True]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Preheat the grill and gently cook the fish for 20 minutes.-True-False]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Preheat the grill and gently cook the fish for 20 minutes.-True-True]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Grill the fish for 20 minutes and preheat the oven.-True-False]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_equipment_setup_and_accents_do_not_replace_or_hide_actual_cooking[Grill the fish for 20 minutes and preheat the oven.-True-True]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_accented_new_action_ends_the_previous_seasoning_omission_scope" time="0.000"><failure message="Failed: DID NOT RAISE RecipeError">backend\tests\test_recipe_preparation.py:219: in test_accented_new_action_ends_the_previous_seasoning_omission_scope
+    with pytest.raises(RecipeError) as failure:validate_batch([candidate],(),curate=True)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE RecipeError</failure></testcase></testsuite></testsuites>

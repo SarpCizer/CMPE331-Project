@@ -33,8 +33,8 @@ def validate_live(live,source):
     if any(r['revision']!=source for r in live['requests']):
         raise ValueError('Production requests did not observe the approved source')
     generations=live['generations']
-    if len(generations)!=2 or live['external_generation_requests']!=2:
-        raise ValueError('Require the two bounded real normal/Quick experiments')
+    if len(generations)!=3 or live['external_generation_requests']!=3 or {g.get('kind') for g in generations}!={'normal','quick','weekly-requested'}:
+        raise ValueError('Require the three bounded real normal/Quick/requested-weekly experiments')
     ids=[]
     for g in generations:
         if g['status']!=200 or not 0<g['seconds']<30 or not g['inventory_unchanged'] or not g['preferences_unchanged'] or not g['recipes']:

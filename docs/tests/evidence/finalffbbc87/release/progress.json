@@ -1,0 +1,28 @@
+{
+  "runtime_pr": 105,
+  "runtime_head": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "merged_main": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "observed_public_revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "main_ci_run": 46189107503,
+  "all_nine_main_jobs_passed": true,
+  "production_verification_completed": false,
+  "attempts": [
+    "live/attempt-1-http502.json",
+    "live/attempt-2-mobile-overflow.json"
+  ],
+  "mobile_fix": {
+    "pr": 108,
+    "head": "4202628d18a6dd7a6ecb36e862609716343f9f18",
+    "local_browser_passed": 60,
+    "independent_approval_pending": true,
+    "deployed": false
+  },
+  "render_logs": "User signed in; Sarp workspace does not have access to the existing team service. Service-owner sanitized rejection logs requested.",
+  "pending": [
+    "Determine first HTTP502 category from owner diagnostics or a bounded retained error-category observation",
+    "Obtain independent review and passing current-head CI for mobile fix PR108",
+    "Deploy accepted mobile fix and complete actual normal, Quick and requested weekly flows plus recipe-content review",
+    "Publish and independently review final report and generate selected-source ZIP",
+    "Actual human Learn upload and receipt are separate"
+  ]
+}

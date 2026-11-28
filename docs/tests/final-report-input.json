@@ -1,12 +1,11 @@
 {
   "schema_version": 2,
   "publication_status": "review-candidate",
-  "source_revision": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
-  "ci_run_id": 46182723518,
-  "evidence_root": "evidence/final31f3b4a",
-  "report_date": "2026-11-28 Europe/Istanbul",
-  "mutation_count": 36,
+  "source_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "ci_run_id": 46187587994,
+  "evidence_root": "evidence/finalffbbc87",
+  "report_date": "29 November 2026 | Europe/Istanbul",
+  "mutation_count": 39,
   "pull_request_number": 105,
-  "deployment": null,
-  "artifact_revision": "0d3255926fc93988aee02bfeac7c1d8b7fe85d1f"
+  "deployment": null
 }

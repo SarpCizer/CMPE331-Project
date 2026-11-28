@@ -45,7 +45,13 @@ class FinalReportTests(unittest.TestCase):
         self.assertEqual(len(list((self.output/'final-release/figures').glob('*.svg'))),3)
         if config.get('publication_status')=='review-candidate':
             self.assertIn('Review copy - release gates pending',text)
-            self.assertIn('independent peer approval, protected-main merge and exact-source live verification remain pending',text)
+            root=self.base/config['evidence_root']
+            if (root/'release/progress.json').is_file():
+                self.assertIn('final publication and successful live verification remain pending',text)
+                self.assertIn('HTTP 502',text)
+                self.assertIn('360px width check failed',text)
+            else:
+                self.assertIn('independent peer approval, protected-main merge and exact-source live verification remain pending',text)
 
     def test_mismatched_revision_cannot_publish(self):
         config = report.read(self.base/'final-report-input.json');config['source_revision']='0'*40

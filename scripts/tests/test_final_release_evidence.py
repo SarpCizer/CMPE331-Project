@@ -20,12 +20,12 @@ class ReleaseEvidenceTests(unittest.TestCase):
             'expected_revision':DEPLOYED,'automated_checks_passed':True,
             'manual_recipe_review_pending':False,'credentials_exported':False,
             'production_load_or_attack_scan':False,'checks':[{'passed':True}],
-            'requests':[{'revision':DEPLOYED}],'external_generation_requests':2,
-            'generations':[{'status':200,'seconds':5,'inventory_unchanged':True,
+            'requests':[{'revision':DEPLOYED}],'external_generation_requests':3,
+            'generations':[{'kind':i,'status':200,'seconds':5,'inventory_unchanged':True,
                 'preferences_unchanged':True,'recipes':[{'id':i}],
                 'browser':{'successful':True,'target_kind':'actual_production','checks':[{'passed':True}]}}
-                for i in ('normal','quick')],
-            'manual_recipe_review':{'findings':[],'reviewed_recipe_ids':['normal','quick']}}
+                for i in ('normal','quick','weekly-requested')],
+            'manual_recipe_review':{'findings':[],'reviewed_recipe_ids':['normal','quick','weekly-requested']}}
 
     def test_actual_complete_live_evidence_is_accepted(self):
         validate_live(self.live(),DEPLOYED)
@@ -44,8 +44,12 @@ class ReleaseEvidenceTests(unittest.TestCase):
             with self.subTest(change=change),self.assertRaises(ValueError):validate_live(value,DEPLOYED)
 
     def test_extra_provider_request_is_not_hidden(self):
-        value=self.live();value['external_generation_requests']=3
-        with self.assertRaisesRegex(ValueError,'two bounded'):validate_live(value,DEPLOYED)
+        value=self.live();value['external_generation_requests']=4
+        with self.assertRaisesRegex(ValueError,'three bounded'):validate_live(value,DEPLOYED)
+
+    def test_a_repeated_normal_request_cannot_stand_in_for_requested_weekly_coverage(self):
+        value=self.live();value['generations'][-1]['kind']='normal'
+        with self.assertRaisesRegex(ValueError,'three bounded'):validate_live(value,DEPLOYED)
 
     def test_changed_runtime_blob_cannot_use_old_measurement(self):
         rows=[{'path':'backend/src/example.py','mode':'100644','oid':'c'*40}]

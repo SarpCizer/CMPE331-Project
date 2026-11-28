@@ -224,6 +224,11 @@ def export(base=BASE, output=None):
         release=final_release_evidence.load(base,config,root)
     pr=config.get('pull_request_number',103)
     candidate=config.get('publication_status')=='review-candidate'
+    progress=None
+    if candidate and 'release/progress.json' in index['files']:
+        progress=read(root/'release/progress.json')
+        accepted=read(root/'release/accepted-pr.json')
+        final_release_evidence.validate_acceptance(accepted,source,progress['merged_main'])
     page('Fridgely\nSoftware Testing Report')
     p(('Review copy - release gates pending' if candidate else 'Final verification edition')+' | '+config.get('report_date','28 November 2026')+' | CMPE331','small')
     p(f'Prepared by Sarp Çizer with Codex assistance, continuing the reviewed team work through PR #{pr}. Earlier measurements and unsuccessful attempts retain their original identities. No instructor acceptance or course-platform upload is inferred.')
@@ -231,6 +236,8 @@ def export(base=BASE, output=None):
     p(f'[Nine-job CI {run}]({REPO}/actions/runs/{run}) | [Measured source {short}]({REPO}/commit/{source}) | [Runtime PR #{pr}]({REPO}/pull/{pr})')
     if config.get('deployment'):
         p('Deployment verified: '+config['deployment']['revision']+'. Its application source tree matches the measured source; live checks are recorded separately.')
+    elif progress:
+        p('Runtime PR #'+str(pr)+' was independently approved by '+accepted['independent_approval']['login']+' and normally merged as '+progress['merged_main']+'. All nine merged-main CI jobs passed, and that revision was observed on Render. End-to-end live verification failed; final publication remains blocked. The subsequent mobile correction is PR #'+str(progress['mobile_fix']['pr'])+'.')
     else:
         p('Release candidate: isolated verification has passed. Protected-main review, merge and exact-source production verification remain pending. This edition does not claim that the candidate is live.')
     table(['Verification layer','Observed result'],[
@@ -285,11 +292,12 @@ def export(base=BASE, output=None):
             ['Configured CI backend',f'{backend["passed"]} passed; zero skips. SQLite and PostgreSQL execute applicable cases. The skip audit rejects any skipped applicable backend test.'],
             ['Local database availability',f'{release["local"]["passed"]} passed; {release["local"]["skipped"]} PostgreSQL cases skipped because TEST_DATABASE_URL is absent. Every exact case identity matches a passed execution in the same-source CI JUnit. No local PostgreSQL pass is claimed.'],
             ['Earlier three CI skips','They were PostgreSQL parameterizations of a SQLite-specific locking test. Its three actual SQLite cases already ran in that CI. The fixture now collects SQLite only; no applicable case was removed and no duplicate replay job was added.'],
-            ['Archive symlink privilege','The local Windows archive suite reports nine passes and one missing-privilege symlink skip. The Linux CI archive suite executes that case. This is separate from the backend skip audit.'],
+            ['Archive symlink privilege','Earlier PR103 Windows archive validation recorded nine passes and one missing-privilege symlink skip. The current Linux CI archive suite executes that case. This is separate from the backend skip audit and current full local backend result.'],
         ],[166,333])
         h('PR105: meaningful failures before corrections')
         p('At 9a2aa54, eight new regressions failed and five controls passed: explicit seasoning omissions were wrongly discarded, and generic cooking after naming one protein was credited to another. Test commit ecb7897 precedes fix 027170c. At 2d27d32, two contracted-omission cases failed while two required-seasoning controls passed; f523216 precedes fix 66e1ffe. Original instructions and ingredient amounts remain intact. M35/M36 detect removal of these safeguards.')
         p('The first full local run at 66e1ffe retained a real failure: 739 passes, 402 missing-PostgreSQL skips and one assertion about the last pantry entry. All fourteen entries reached the provider, but wall-clock ties made order nondeterministic. Commit 31f3b4a injects a deterministic clock through the existing test seam and preserves every ordering, quantity, preference and unchanged-stock assertion. Production ordering and clocks were not changed. The corrected full local result is reported separately above.','small')
+        p('Ayşe independently reviewed 31f3b4a and found setup/equipment text incorrectly credited as fish cooking, plus accented sauté incorrectly withheld. Before correction, test commit 09a8350 recorded 21 failures and 12 passing controls in 0.65 seconds across strict validation and curation. Fix ffbbc87 preserves instructions and quantities, normalizes matching consistently, and separates accented new actions from preceding seasoning omissions. All 95 focused preparation/curation/previous-live-output cases passed in 3.31 seconds. M37/M38/M39 cover loss of these three safeguards. Ayşe then independently re-reviewed and approved the exact ffbbc87 revision.','small')
 
     page('4. Coverage and mutation analysis')
     fig(figure_prefix+'-coverage.svg',bars('Measured source coverage | '+short,
@@ -369,21 +377,34 @@ def export(base=BASE, output=None):
         ['Exact live-source observation','GET /api/health and X-Fridgely-Revision. The production host only publishes a valid 40-character Render commit ID; a request header cannot spoof it. Source-tree comparison links publication/merge commits to the measured application.'],
     ],[164,335])
     p('The earlier a59556e course ZIP/PDF, delivery branch and v0.1.0 tag are preserved. This final verification edition does not silently replace their source labels. The new PDF is a companion to the exact selected source ZIP. Report regeneration requires the full checkout with retained evidence; the deliberately source-only ZIP is not a scanner-evidence mirror.','small')
-    p('A final packaging regression also found the manifest hard-coded to 0.1.0 despite current 0.6.0 components. Two tests failed before the correction. The packager now reads the selected commit, rejects mismatched component versions before writing, and ignores dirty working-version changes. Locally nine archive cases pass; one Windows symlink case is explicitly skipped and remains required on Linux CI. The historical 0.1.0 source retains its own version.','small')
-    h('Production verification status')
+    p('A packaging regression in the earlier PR103 work also found the manifest hard-coded to 0.1.0 despite 0.6.0 components. Two tests failed before the correction. The packager reads the selected commit, rejects mismatched component versions before writing, and ignores dirty working-version changes. That Windows validation recorded nine passes and one missing-privilege symlink skip; current Linux CI also verifies the symlink case. The historical 0.1.0 source retains its own version.','small')
+    if release and release['live'] or progress:
+        page('10. Production verification')
+    else:
+        h('Production verification status')
     if release and release['live']:
         live=release['live'];accepted=release['accepted'];review=accepted['independent_approval']
         p('The normal protected-main merge produced '+config['deployment']['revision']+'. Independent reviewer '+review['login']+' approved the exact measured head. Sarp implemented the final fixes; his own acceptance is not counted as independent review. All nine merged-main CI jobs passed. '+str(release['compared_blobs'])+' application/test source blobs were compared with the measured source and are identical.')
         p('Actual production verification used two disposable synthetic accounts on '+live['url']+'. Every recorded API response identified the expected deployed commit. Passwords and tokens remain in memory; the retained evidence contains none. No attack scan, load experiment, paid credit purchase or billing change targeted production.','small')
-        table(['Live experiment','Actual result'],[[g['scenario'],f'HTTP {g["status"]}; {g["seconds"]:.3f} s; {len(g["recipes"])} recipes. Real UI generation, detail, wheel, responsive controls and axe checks passed; inventory and saved preferences unchanged.'] for g in live['generations']],[186,313])
-        p('Live feature checks cover returning sign-in, password rotation and token revocation, owner isolation, inventory, saved preferences, normal/Quick recipes, details/history, favorite add/remove, missing-quantity shopping, ordinary Remove, purchase-to-fridge retry protection, confirmed cooking retry protection, weekly save/read/shopping/remove, all five mood controls, the current-batch wheel, 360/768/1440 px layouts and generated-page accessibility. The retained check list is authoritative; two real model calls are samples, not a production load or food-safety guarantee.','small')
+        table(['Live experiment','Actual result'],[[g['scenario'],f'HTTP {g["status"]}; {g["seconds"]:.3f} s; {len(g["recipes"])} recipes. Actual UI generation, details, responsive controls and axe checks passed; '+('requested dish, portions and weekly shopping verified' if g['kind']=='weekly-requested' else 'current-batch wheel verified')+'; inventory and preferences unchanged.'] for g in live['generations']],[186,313])
+        p('Live feature checks cover returning sign-in, password rotation and token revocation, owner isolation, inventory add/edit/zero/delete, saved preferences, normal/Quick recipes, details/history, favorite add/remove, shopping amount replacement, missing-quantity shopping, ordinary Remove, purchase-to-fridge retry protection, confirmed cooking retry protection, weekly save/read/requested-dish/portion-update/shopping/remove, all five mood controls, the current-batch wheel, 360/768/1440 px layouts and generated-page accessibility. The retained check list is authoritative. Three bounded public feature-generation requests may fan out to parallel provider calls; these samples do not establish production capacity or arbitrary food safety.','small')
         p('Every returned normal and Quick recipe was also read for its actual ingredient quantities and steps. Manual review covers exactly '+str(len(live['manual_recipe_review']['reviewed_recipe_ids']))+' observed recipe IDs, with no unresolved findings. Quick outputs were checked against the 20-minute bound and the saved fish/peanut exclusions. Other mood constraints retain the same-source deterministic test coverage; no unperformed live inference is claimed.','small')
     elif config.get('deployment'):
         p(json.dumps(config['deployment'],ensure_ascii=False),'small')
+    elif progress:
+        p('Actual deployed source: '+progress['merged_main']+'. The two bounded attempts below are retained as unsuccessful verification attempts. They are separate from isolated CI measurements and cannot support a final-readiness claim.')
+        table(['Actual production attempt','Observed result / disposition'],[
+            ['First normal generation','HTTP 502 in 23.083 seconds; zero recipes returned. Earlier auth, owner-isolation, manual quantity and shopping replacement checks passed. The public rejection category was not retained by the first runner; owner diagnostics remain pending.'],
+            ['Second normal generation','HTTP 200 in 26.380 seconds; 17 recipes. Cards, current-batch wheel, detail and completion-notice checks passed; the subsequent 360px width check failed. Inventory and preferences remained unchanged. Recipe content review and the remaining live flows are incomplete.'],
+            ['Mobile correction PR #108','At 17 wheel positions, intermediate rotated bounds caused 362px page width at a 360px viewport. A failing-first regression reproduced it. The focused fix passed all 60 local browser tests; independent review, current-head CI and production rollout remain separate.'],
+            ['Render diagnostic access',progress['render_logs']],
+        ],[164,335])
+        p('Retained raw attempts: '+', '.join('['+Path(path).name+']('+REPO+'/blob/'+artifact_ref+'/docs/tests/'+config['evidence_root']+'/'+path+')' for path in progress['attempts'])+'. No password, token or real-user record is included. No extra paid resources or billing settings were enabled.','small')
+        p('Pending: accepted mobile rollout; actual normal, Quick and requested-weekly UI/model checks; every returned recipe reviewed; final report peer review and matching source ZIP. No live success is inferred from the local rehearsal or from the 17-recipe HTTP200 alone.')
     else:
         p('Pending legitimate peer review and normal protected-main merge. After CI-triggered Render deployment, observe the new revision header and verify real normal/Quick recipes, details/history, favorites, missing-shopping and unchanged stock using a disposable test account. Isolated controlled-provider tests above are complete; these outstanding live checks are not marked passed.')
 
-    page('10. Instructor checklist and limits')
+    page(('11.' if release and release['live'] or progress else '10.')+' Instructor checklist and limits')
     table(['Instructor request','Evidence in this edition'],[
         ['Rebuild without build/; accurate file inventory','Clean nested-directory export regression; JUnit/Git-blob browser inventory in section 3 and companion JSON.'],
         ['Local versus CI versions','Full source labels, environments and retained failed Windows benchmark; historical comparison in section 6.'],
@@ -392,7 +413,7 @@ def export(base=BASE, output=None):
         ['Standard penetration / brute force / generation load','Authenticated ZAP, four custom probes, sign-in throttle; 10-user generation load and five simultaneous cancelled deadlines.'],
         ['Real Sonar gate and false-positive interpretation','Five evaluated conditions plus zero-hotspot policy; retained issue exports and actual dashboard. S2970 helper false positives identified accurately.'],
         ['Graphs and embedded report images','Coverage, current/historical performance plots and actual Sonar dashboard embedded directly in PDF.'],
-        ['Review discipline',f'Runtime PR #{pr}; '+('independent peer approval, protected-main merge and exact-source live verification remain pending.' if candidate else 'review and merge provenance are explicit. Peer review does not imply instructor approval.')],
+        ['Review discipline',f'Runtime PR #{pr}; '+('independent peer approval and protected-main merge are recorded; final publication and successful live verification remain pending.' if progress else 'independent peer approval, protected-main merge and exact-source live verification remain pending.' if candidate else 'review and merge provenance are explicit. Peer review does not imply instructor approval.')],
     ],[176,323])
     p('Known limits: isolated performance is not a Render capacity promise; ZAP/probes are bounded automated assessment, not exhaustive independent penetration testing; estimated nutrition and arbitrary generated food safety are not certified. Automated keyboard/axe coverage complements, but does not replace, human usability review. Remaining branch exits are disclosed rather than presented as executed.')
     p('Course submission and team presentation require actual human completion. No Learn receipt, instructor acceptance, teammate review, future reliability or grade is invented. Final production completion is reported only after exact-source deployment and bounded live evidence exist.','small')

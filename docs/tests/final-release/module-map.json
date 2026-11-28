@@ -1,5 +1,5 @@
 {
-  "source_revision": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+  "source_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
   "modules": [
     {
       "path": "backend/tests/test_accounts_database.py",
@@ -267,9 +267,9 @@
       "group": "Recipe/provider contracts",
       "requirements": "US-07/08/09/15; NFR-04/08",
       "purpose": "Provider input/output validation, declared exclusions, wire variants, concurrency, bounded parsing and content curation.",
-      "passed": 35,
+      "passed": 68,
       "skipped": 0,
-      "git_blob_sha": "3f5b67149630c25bc656087273a36a157cde0f7e"
+      "git_blob_sha": "5c88606e402187919c12314b17ea50c5c848c6d7"
     },
     {
       "path": "backend/tests/test_recipe_shopping_amounts.py",

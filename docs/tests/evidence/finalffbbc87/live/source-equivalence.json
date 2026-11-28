@@ -1,0 +1,1958 @@
+{
+  "measured_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "deployment_revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "purpose": "immutable source equivalence; actual deployment observation is separately required",
+  "compared_roots": [
+    "backend/",
+    "frontend/",
+    "src/",
+    "tests/",
+    "scripts/cloud/",
+    "scripts/quality/",
+    "scripts/release/",
+    ".github/workflows/"
+  ],
+  "compared_files": [
+    ".coveragerc",
+    ".dockerignore",
+    "Dockerfile",
+    "package.json",
+    "render.yaml",
+    "scripts/tests/audit_skips.py",
+    "scripts/tests/test_audit_skips.py"
+  ],
+  "measured_tree": [
+    {
+      "path": ".coveragerc",
+      "mode": "100644",
+      "oid": "ffc9860704b8e9b0c96e92980c476479051fd1b3"
+    },
+    {
+      "path": ".dockerignore",
+      "mode": "100644",
+      "oid": "1df67521c85d91f809cddb87d1bd1bbd5f5932d9"
+    },
+    {
+      "path": ".github/workflows/fridgely-integrated.yml",
+      "mode": "100644",
+      "oid": "4cfe01f695953a34941e7e4c2453180586a1e3e4"
+    },
+    {
+      "path": ".github/workflows/sarp-collections.yml",
+      "mode": "100644",
+      "oid": "7d91c8852b30437b0e818bd12eb2afca3d700f22"
+    },
+    {
+      "path": "Dockerfile",
+      "mode": "100644",
+      "oid": "5756ea7828cb361920043f1316957d5784e2e633"
+    },
+    {
+      "path": "backend/.gitignore",
+      "mode": "100644",
+      "oid": "43e8a18967c1dcfe3c365e64cd364c1c5231c96a"
+    },
+    {
+      "path": "backend/README-accounts.md",
+      "mode": "100644",
+      "oid": "94da74084ef7e07c0b50e265c187f372dd300c1e"
+    },
+    {
+      "path": "backend/README-host.md",
+      "mode": "100644",
+      "oid": "1da09be994ec9b8a4af5f81d68338354c7db5540"
+    },
+    {
+      "path": "backend/README-recipes.md",
+      "mode": "100644",
+      "oid": "400f6dac230f6e13541d2a0a38320e0fa2c042cd"
+    },
+    {
+      "path": "backend/README.md",
+      "mode": "100644",
+      "oid": "5720a6c4fb14630d12de542b3ef4fc056fc5c759"
+    },
+    {
+      "path": "backend/docs/ai-traceability.md",
+      "mode": "100644",
+      "oid": "a0c9ec6a6ce373326f6a90700d14d30311d36bc8"
+    },
+    {
+      "path": "backend/docs/main-protection.md",
+      "mode": "100644",
+      "oid": "0a20b6da38945d81085bd6278ef6e39fc57e7e1d"
+    },
+    {
+      "path": "backend/docs/sarp-handoff.md",
+      "mode": "100644",
+      "oid": "d58b58169c67d424d1190ca8dd0193e0a52de66a"
+    },
+    {
+      "path": "backend/docs/verification.json",
+      "mode": "100644",
+      "oid": "6448a4a63f6273926467c25ca0402853ef668a14"
+    },
+    {
+      "path": "backend/integration_tests/test_sarp_collections_contract.py",
+      "mode": "100644",
+      "oid": "e0a71e627940647c09c577e469ae6408f401348d"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "mode": "100644",
+      "oid": "81862ff027d1039bdb61f2503d382a94aecaecb0"
+    },
+    {
+      "path": "backend/requirements-app.lock",
+      "mode": "100644",
+      "oid": "8f310692fe53c101c28d7cc8005e672d388f80c5"
+    },
+    {
+      "path": "backend/requirements-runtime.lock",
+      "mode": "100644",
+      "oid": "e354e90e4fcad3a0b6a12724251fcf51d6409181"
+    },
+    {
+      "path": "backend/requirements-test.lock",
+      "mode": "100644",
+      "oid": "ff5e8f6abbecd18d3c4f6d13114b26f7c2980f27"
+    },
+    {
+      "path": "backend/scripts/verify_team_compatibility.py",
+      "mode": "100644",
+      "oid": "5ec2e4f58f1767a5844ebd18e460d2ae434100f4"
+    },
+    {
+      "path": "backend/src/fridgely_app/__init__.py",
+      "mode": "100644",
+      "oid": "6337fcf8d45af839ae20a50f4e4ed2668ccec1c8"
+    },
+    {
+      "path": "backend/src/fridgely_app/__main__.py",
+      "mode": "100644",
+      "oid": "18dab7b04595b95dcb81006590e6897007b3d561"
+    },
+    {
+      "path": "backend/src/fridgely_app/acceptance.py",
+      "mode": "100644",
+      "oid": "f0d2e23e1b4e6bd62ea7b73d604660938981d157"
+    },
+    {
+      "path": "backend/src/fridgely_app/availability.py",
+      "mode": "100644",
+      "oid": "114b9a806fbb6cf04f454d56d9699f9956d4b10b"
+    },
+    {
+      "path": "backend/src/fridgely_app/cooking.py",
+      "mode": "100644",
+      "oid": "2e6192ba4f93074f9e78479c6f3a7b462d5a151f"
+    },
+    {
+      "path": "backend/src/fridgely_app/core.py",
+      "mode": "100644",
+      "oid": "84195886c60452310720d69db577e0f350a77b36"
+    },
+    {
+      "path": "backend/src/fridgely_app/database.py",
+      "mode": "100644",
+      "oid": "da504acdececf37dfb877da3e6d940f528e8cb14"
+    },
+    {
+      "path": "backend/src/fridgely_app/documentation.py",
+      "mode": "100644",
+      "oid": "e8360c61d51e285100d455ac51e3bb58a4d4301f"
+    },
+    {
+      "path": "backend/src/fridgely_app/host.py",
+      "mode": "100644",
+      "oid": "a5b0f30fc88e5230cda742fa5993f19212f56e0f"
+    },
+    {
+      "path": "backend/src/fridgely_app/login_throttle.py",
+      "mode": "100644",
+      "oid": "be2e6904bb22e8022816fd654f6f45477c0145ae"
+    },
+    {
+      "path": "backend/src/fridgely_app/meal_planner.py",
+      "mode": "100644",
+      "oid": "926c5ec2cd903859936e4deb1b1628fadbc2ad51"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/env.py",
+      "mode": "100644",
+      "oid": "401f264e45e6207069b3f3512dc5efa8acf8afa1"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0001_owned_schema.py",
+      "mode": "100644",
+      "oid": "ab2385d0b4144863ab0f25e5425d6aa37ba76749"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0002_ordered_preferences.py",
+      "mode": "100644",
+      "oid": "6b837fee2b3c2485aa58905c6321b1aee5456564"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0003_inventory_quantities.py",
+      "mode": "100644",
+      "oid": "2569b0710a9ed48136e5376183702b7e4c2c80bf"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0004_recipe_ingredient_amounts.py",
+      "mode": "100644",
+      "oid": "ff9d6ff5179d71060b2325de90236f6f6556f9a4"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0005_cooking_confirmations.py",
+      "mode": "100644",
+      "oid": "6443f36d0729317ada0a4558dc32337559ea09b6"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0006_shopping_quantities.py",
+      "mode": "100644",
+      "oid": "30fa71e3ffa9b87a02eb737c5fda61ed639904e4"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0007_weekly_meal_plans.py",
+      "mode": "100644",
+      "oid": "c5b3a303e01e5ef488f04ad03d03473014120b12"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0008_account_security.py",
+      "mode": "100644",
+      "oid": "933b8d4e88f395616b8ff9c8326081f4812a9ce2"
+    },
+    {
+      "path": "backend/src/fridgely_app/models.py",
+      "mode": "100644",
+      "oid": "9a1c955fedb79bad1cf92729b38bf9861fe08048"
+    },
+    {
+      "path": "backend/src/fridgely_app/purchases.py",
+      "mode": "100644",
+      "oid": "9c1c1c8351d911d2dd513709a596ba05e2f728cb"
+    },
+    {
+      "path": "backend/src/fridgely_app/security.py",
+      "mode": "100644",
+      "oid": "b175679dab5af26d98dbe44a2a305419b23449d0"
+    },
+    {
+      "path": "backend/src/fridgely_collections/__init__.py",
+      "mode": "100644",
+      "oid": "e04c405694f21764d1fa24de9c49ac227faabe98"
+    },
+    {
+      "path": "backend/src/fridgely_collections/adapters.py",
+      "mode": "100644",
+      "oid": "bbdb6bf4eff0a4983456646cf8199da37c6fc359"
+    },
+    {
+      "path": "backend/src/fridgely_collections/api.py",
+      "mode": "100644",
+      "oid": "01ca4cd82de512698d03569235e4076b8b86f6f7"
+    },
+    {
+      "path": "backend/src/fridgely_collections/errors.py",
+      "mode": "100644",
+      "oid": "bd140ec77f7f339a733f31300d2bc3270ffb95fe"
+    },
+    {
+      "path": "backend/src/fridgely_collections/models.py",
+      "mode": "100644",
+      "oid": "ea95d0855a1b92d8b91fbc7377c0f43038820ee2"
+    },
+    {
+      "path": "backend/src/fridgely_collections/ports.py",
+      "mode": "100644",
+      "oid": "9410a7f8c742cd1eb7e6c480b9a537d40a054150"
+    },
+    {
+      "path": "backend/src/fridgely_collections/repository.py",
+      "mode": "100644",
+      "oid": "8bb5438cc946b163b37dcfd75374aa729a736b1d"
+    },
+    {
+      "path": "backend/src/fridgely_collections/schemas.py",
+      "mode": "100644",
+      "oid": "c4169b87ff1d1483964bd33b3d46698b1e43d903"
+    },
+    {
+      "path": "backend/src/fridgely_collections/service.py",
+      "mode": "100644",
+      "oid": "e5b9faae73e12f08c05cf5656d3dae9e8adabc83"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/__init__.py",
+      "mode": "100644",
+      "oid": "604d946ad48f8edcd006e75133be49a6d877f2d2"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/api.py",
+      "mode": "100644",
+      "oid": "3b660b6931220d93662b0f5f85b5e9cca7323829"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/moods.py",
+      "mode": "100644",
+      "oid": "e96e3c46cdcb05e1c8f62694192540577d9645f9"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/provider.py",
+      "mode": "100644",
+      "oid": "94631c383f097207140cc8bbb2465bd5b706e2b2"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/quality.py",
+      "mode": "100644",
+      "oid": "e11f55b1e31e8b534e6b3cf611def10937e8b55d"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/service.py",
+      "mode": "100644",
+      "oid": "b052705f8fe2d694e416126c392285e2600700cf"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/storage.py",
+      "mode": "100644",
+      "oid": "f59cbdf49a40f5f30747ca75eafb2221c6ffc989"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/wire.py",
+      "mode": "100644",
+      "oid": "e1f81fa1f743c9926a2fa97889ed51b1b6168ba8"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "mode": "100644",
+      "oid": "5fb1e6778f664053de6911e60fad63bbbed6835f"
+    },
+    {
+      "path": "backend/tests/fixtures/live-preparation-6ba6abc.json",
+      "mode": "100644",
+      "oid": "647f71574e36fe79e8628d690fa9a1a86727d939"
+    },
+    {
+      "path": "backend/tests/persistence_probe.py",
+      "mode": "100644",
+      "oid": "0da43107c422b7bf11a1905f691a829f74ad73b3"
+    },
+    {
+      "path": "backend/tests/serve_web_test.py",
+      "mode": "100644",
+      "oid": "a98cf29d95c7aaf4626591f3030035ce97372c1b"
+    },
+    {
+      "path": "backend/tests/test_accounts_database.py",
+      "mode": "100644",
+      "oid": "783c8849bbd0cc8b5005bff1fe59dd8e0a872d09"
+    },
+    {
+      "path": "backend/tests/test_api_documentation.py",
+      "mode": "100644",
+      "oid": "0861350beb5ca299fba1008c7895085fdb9f4dad"
+    },
+    {
+      "path": "backend/tests/test_cloudflare_recipe_provider.py",
+      "mode": "100644",
+      "oid": "8da256503f84693a08863e81baafed7bd2cf5292"
+    },
+    {
+      "path": "backend/tests/test_cloudflare_wire_variants.py",
+      "mode": "100644",
+      "oid": "c79bd06adf98670ce568a44049975fdda1cd0414"
+    },
+    {
+      "path": "backend/tests/test_collections_api.py",
+      "mode": "100644",
+      "oid": "b6eca41a00da51b461f8f86146c16c8b305aafb8"
+    },
+    {
+      "path": "backend/tests/test_default_timeout.py",
+      "mode": "100644",
+      "oid": "e71dbc54708122b410a84d495c65d6d5a9b7e36d"
+    },
+    {
+      "path": "backend/tests/test_final_security.py",
+      "mode": "100644",
+      "oid": "7cc23cf3111387292c3b932d6418103a1aa50b3c"
+    },
+    {
+      "path": "backend/tests/test_flexible_plan_slots.py",
+      "mode": "100644",
+      "oid": "bae601b2aa0bd02b8312b32ab237f2c203ff99b8"
+    },
+    {
+      "path": "backend/tests/test_generation_output_reliability.py",
+      "mode": "100644",
+      "oid": "a6157fae71b162064bb94a383accd71374eb1374"
+    },
+    {
+      "path": "backend/tests/test_generation_resilience.py",
+      "mode": "100644",
+      "oid": "e80a75f978b55d9c754fec33c521244bd7210c8f"
+    },
+    {
+      "path": "backend/tests/test_history_dependency_failures.py",
+      "mode": "100644",
+      "oid": "877017e8f12543b03ba532d8445717decb354489"
+    },
+    {
+      "path": "backend/tests/test_host_integration.py",
+      "mode": "100644",
+      "oid": "777c9500d5a3acc42872ffbad6814ca2b09ea3a8"
+    },
+    {
+      "path": "backend/tests/test_inventory_quantities.py",
+      "mode": "100644",
+      "oid": "8292886ea5224f49bd86379b9e4753162fc95a50"
+    },
+    {
+      "path": "backend/tests/test_live_generation_followup.py",
+      "mode": "100644",
+      "oid": "7b872991003686070c11c8593f30b94d811787cd"
+    },
+    {
+      "path": "backend/tests/test_login_throttle.py",
+      "mode": "100644",
+      "oid": "c24b3492532fcd2eb199ffac7ac60f9d61ebea08"
+    },
+    {
+      "path": "backend/tests/test_metric_recipe_amounts.py",
+      "mode": "100644",
+      "oid": "6deb8af1062d11c32f9bed303866a48795e97f59"
+    },
+    {
+      "path": "backend/tests/test_parallel_generation.py",
+      "mode": "100644",
+      "oid": "69a0ec6d89c43922995f25188ed63fdc40e3f588"
+    },
+    {
+      "path": "backend/tests/test_password_rehash_race.py",
+      "mode": "100644",
+      "oid": "45f5e7c480bc9bffc49fd3a5f3e77266b697098a"
+    },
+    {
+      "path": "backend/tests/test_planner_legacy_units.py",
+      "mode": "100644",
+      "oid": "74dcd38fbeb064cc9a33f5117cf45d2b3c601ab9"
+    },
+    {
+      "path": "backend/tests/test_planner_requested_recipes.py",
+      "mode": "100644",
+      "oid": "bea14a7132d6b468778675013d29eda37d51dc03"
+    },
+    {
+      "path": "backend/tests/test_planner_sqlite_race.py",
+      "mode": "100644",
+      "oid": "f58eb9bd2769aaf500a3782ed7df6d0a647d7336"
+    },
+    {
+      "path": "backend/tests/test_preference_snapshot.py",
+      "mode": "100644",
+      "oid": "887956da4389e6e8837db5e66e4f78676056caf3"
+    },
+    {
+      "path": "backend/tests/test_process_persistence.py",
+      "mode": "100644",
+      "oid": "14f93dc74220671209e849f9040fe35c624e1b20"
+    },
+    {
+      "path": "backend/tests/test_quantity_migration.py",
+      "mode": "100644",
+      "oid": "d575beea0b202f0a272f89bcd31991250fae2455"
+    },
+    {
+      "path": "backend/tests/test_recipe_candidate_curation.py",
+      "mode": "100644",
+      "oid": "56ce3bbee19896dd67bbd5923ea691451f187e79"
+    },
+    {
+      "path": "backend/tests/test_recipe_consumption.py",
+      "mode": "100644",
+      "oid": "c8b7bf4a65b9c43bf3ef0f177bdead4b1a3371a3"
+    },
+    {
+      "path": "backend/tests/test_recipe_ingredient_contract.py",
+      "mode": "100644",
+      "oid": "0764fee68cfd7f3b0aa9ee0634c1f44ab22b18ff"
+    },
+    {
+      "path": "backend/tests/test_recipe_integration.py",
+      "mode": "100644",
+      "oid": "3fa25a0de335fda7d19d685f592a38f88511bd2d"
+    },
+    {
+      "path": "backend/tests/test_recipe_moods.py",
+      "mode": "100644",
+      "oid": "b1fa0b14abf178a086df711010ce31c174c57491"
+    },
+    {
+      "path": "backend/tests/test_recipe_preparation.py",
+      "mode": "100644",
+      "oid": "5c88606e402187919c12314b17ea50c5c848c6d7"
+    },
+    {
+      "path": "backend/tests/test_recipe_shopping_amounts.py",
+      "mode": "100644",
+      "oid": "3030dffce911533dd01fff98f70d7ad69811e339"
+    },
+    {
+      "path": "backend/tests/test_recipe_shortages.py",
+      "mode": "100644",
+      "oid": "954dd32c62dd4ad8f90462438577c7c1e689e44f"
+    },
+    {
+      "path": "backend/tests/test_recipe_variety.py",
+      "mode": "100644",
+      "oid": "4893abe8a441580b458c7662081853dd97256e8f"
+    },
+    {
+      "path": "backend/tests/test_relational_preferences.py",
+      "mode": "100644",
+      "oid": "68cd0a23ab3ebb36f25195e90bd2a5c04e053608"
+    },
+    {
+      "path": "backend/tests/test_release_identity.py",
+      "mode": "100644",
+      "oid": "ab9a2a9f52d322f0b10a6000c35ede3502acfdfd"
+    },
+    {
+      "path": "backend/tests/test_security_matrix.py",
+      "mode": "100644",
+      "oid": "e9f1bcba17c19488b9a13f14cbf68a37217954c2"
+    },
+    {
+      "path": "backend/tests/test_shopping_purchase_overlap.py",
+      "mode": "100644",
+      "oid": "63a2bb56737f72229a3cfb774e912d37c898dadb"
+    },
+    {
+      "path": "backend/tests/test_shopping_quantities.py",
+      "mode": "100644",
+      "oid": "7914cbb30e151dd4cdf0a9f5d2cfa97a38fa323d"
+    },
+    {
+      "path": "backend/tests/test_surprise.py",
+      "mode": "100644",
+      "oid": "ceeb71eefc88c091ea9ce009289745d9731c4d59"
+    },
+    {
+      "path": "backend/tests/test_transactions_and_integration.py",
+      "mode": "100644",
+      "oid": "3491ebd6533f038880e5c61b064c23e123896e68"
+    },
+    {
+      "path": "backend/tests/test_weekly_planner.py",
+      "mode": "100644",
+      "oid": "558e26039a3d69c185bd3fcc5bc9e3b4083b1b71"
+    },
+    {
+      "path": "frontend/README.md",
+      "mode": "100644",
+      "oid": "02afdbc2b80c923e29905586b4f754641cd2611b"
+    },
+    {
+      "path": "frontend/index.html",
+      "mode": "100644",
+      "oid": "a10163f262a0e755e57c5cc83c9368cd00133a62"
+    },
+    {
+      "path": "frontend/package.json",
+      "mode": "100644",
+      "oid": "a43a6cc5ecc78f847bff72880aac5acd217d58cd"
+    },
+    {
+      "path": "frontend/playwright.config.js",
+      "mode": "100644",
+      "oid": "f5fa041cf2f114ff7eefdebfe6e6164cfcc00b2e"
+    },
+    {
+      "path": "frontend/pnpm-lock.yaml",
+      "mode": "100644",
+      "oid": "ab0b2cd1dc90cdb38e5bc8da519c4752dff5ebd4"
+    },
+    {
+      "path": "frontend/pnpm-workspace.yaml",
+      "mode": "100644",
+      "oid": "5a7c7b7fc68a0ca39403a521285db739d174257a"
+    },
+    {
+      "path": "frontend/scripts/copy-api-docs.mjs",
+      "mode": "100644",
+      "oid": "5e455c6ed834406b2fbf47d3a8cf7ee7d9bbaae7"
+    },
+    {
+      "path": "frontend/scripts/coverage.mjs",
+      "mode": "100644",
+      "oid": "aada34823f096801248bcd47b15ce89135cac478"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "mode": "100644",
+      "oid": "7293804849b6358fa347f3a402e023b768b7fc54"
+    },
+    {
+      "path": "frontend/src/api.js",
+      "mode": "100644",
+      "oid": "c64239d2731354cd097423ae772bae029d062b4e"
+    },
+    {
+      "path": "frontend/src/components/Brand.jsx",
+      "mode": "100644",
+      "oid": "f3b27640b80fd8994fec1c7959e624a6315cd1e8"
+    },
+    {
+      "path": "frontend/src/components/ChangePassword.jsx",
+      "mode": "100644",
+      "oid": "941717100d1316ed2984bd112b2c8c28029ad46c"
+    },
+    {
+      "path": "frontend/src/components/CookRecipe.jsx",
+      "mode": "100644",
+      "oid": "700ebeaa698ed4f66e706f57870fd20987f81cb7"
+    },
+    {
+      "path": "frontend/src/components/Empty.jsx",
+      "mode": "100644",
+      "oid": "97f09b470d19507a9d005f3ec971f1428f5af144"
+    },
+    {
+      "path": "frontend/src/components/FieldError.jsx",
+      "mode": "100644",
+      "oid": "3b3cfbf14c7df52cb8fbcd0f3596c6d922ea6838"
+    },
+    {
+      "path": "frontend/src/components/Icon.jsx",
+      "mode": "100644",
+      "oid": "34d97a8cbd3bd08c31a9c391439b725a9a15bca9"
+    },
+    {
+      "path": "frontend/src/components/Layout.jsx",
+      "mode": "100644",
+      "oid": "932451a9340e85217137b8e0332c7c5ddaba3d88"
+    },
+    {
+      "path": "frontend/src/components/PlannerMeal.jsx",
+      "mode": "100644",
+      "oid": "59858254aa14d07367a81d1e93b3319381999eed"
+    },
+    {
+      "path": "frontend/src/components/ProduceArt.jsx",
+      "mode": "100644",
+      "oid": "ee83266a60c382c14af0edc07e8dfe8351f962a2"
+    },
+    {
+      "path": "frontend/src/components/ProtectedRoute.jsx",
+      "mode": "100644",
+      "oid": "0d35e26bf5a24960e65bc4ea92104e67ce50a8c5"
+    },
+    {
+      "path": "frontend/src/components/PurchaseItem.jsx",
+      "mode": "100644",
+      "oid": "bed901f4600b4d5cb911d45b6e9f90f8387aa46f"
+    },
+    {
+      "path": "frontend/src/components/RecipeCard.jsx",
+      "mode": "100644",
+      "oid": "53b18846323b9aa7e622e4d8cb91a17ec3f68d54"
+    },
+    {
+      "path": "frontend/src/components/RecipeDialog.jsx",
+      "mode": "100644",
+      "oid": "96f3e532ab262fa1bb1b878ef98af86e3033f5b1"
+    },
+    {
+      "path": "frontend/src/components/RecipeMoodPicker.jsx",
+      "mode": "100644",
+      "oid": "9a9e027f6bb5c0cd7557139b71a10228bbf1a605"
+    },
+    {
+      "path": "frontend/src/components/ResourceError.jsx",
+      "mode": "100644",
+      "oid": "88dfe1b58a7cd56211ad006a2463487043ea8c2d"
+    },
+    {
+      "path": "frontend/src/components/ShoppingAmount.jsx",
+      "mode": "100644",
+      "oid": "2826f1960302142f32cddcc3f66724a663f7b0d8"
+    },
+    {
+      "path": "frontend/src/components/SurpriseWheel.jsx",
+      "mode": "100644",
+      "oid": "b7ec8c5f57f877c6f2b97746c91734e600ab7e4e"
+    },
+    {
+      "path": "frontend/src/components/listStyles.js",
+      "mode": "100644",
+      "oid": "e30b4dcbf806aac12bd5fbe7aa0bb5e67e9fa861"
+    },
+    {
+      "path": "frontend/src/constants.js",
+      "mode": "100644",
+      "oid": "478b4bd4833ba15294f6ece60f06914e4ee4126b"
+    },
+    {
+      "path": "frontend/src/hooks/useKitchen.js",
+      "mode": "100644",
+      "oid": "34f18a7d8d074c653a2d9daf4aa8bf146a3affb8"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "mode": "100644",
+      "oid": "9d18e607e88770ff508df1a850269f65bc4dff30"
+    },
+    {
+      "path": "frontend/src/pages/Auth.jsx",
+      "mode": "100644",
+      "oid": "d2d576fad0f6ac058c403f7318992d67dea0c731"
+    },
+    {
+      "path": "frontend/src/pages/Favorites.jsx",
+      "mode": "100644",
+      "oid": "09568b02499a2a21827c0a0c8a64257f170c5191"
+    },
+    {
+      "path": "frontend/src/pages/Fridge.jsx",
+      "mode": "100644",
+      "oid": "de7af7a1d56e23daa947512fcad3c803a5bf67a2"
+    },
+    {
+      "path": "frontend/src/pages/History.jsx",
+      "mode": "100644",
+      "oid": "5efb7222c2f9139016487b38d043eb097ab15d2c"
+    },
+    {
+      "path": "frontend/src/pages/Preferences.jsx",
+      "mode": "100644",
+      "oid": "4131dcc035dd3ba1004c1789c70c225da1651e0f"
+    },
+    {
+      "path": "frontend/src/pages/Recipes.jsx",
+      "mode": "100644",
+      "oid": "14ce8b2a4753ff130b660ed3adb36abd3d8a1398"
+    },
+    {
+      "path": "frontend/src/pages/Shopping.jsx",
+      "mode": "100644",
+      "oid": "5bcfa33d48d9e67bb46485909bce7ea0be9cb26a"
+    },
+    {
+      "path": "frontend/src/pages/WeeklyPlan.jsx",
+      "mode": "100644",
+      "oid": "dff615a6c7bca56c95a696346661910f5652d3f7"
+    },
+    {
+      "path": "frontend/src/preferences.js",
+      "mode": "100644",
+      "oid": "32127c8201285ed61a494e931ab80fcd11e46e4e"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "mode": "100644",
+      "oid": "e83ae3833f705c9744c0b67830575b92394f0370"
+    },
+    {
+      "path": "frontend/src/utils/cooking.js",
+      "mode": "100644",
+      "oid": "6fd050ccce9695d8b91f2d15f194f88321e71d55"
+    },
+    {
+      "path": "frontend/src/utils/forms.js",
+      "mode": "100644",
+      "oid": "ff7610688a114cb7a350df2a2a03b32785dce82f"
+    },
+    {
+      "path": "frontend/src/utils/session.js",
+      "mode": "100644",
+      "oid": "5466ef2c1a097dc643befc60af59aeddd10c2d9b"
+    },
+    {
+      "path": "frontend/src/utils/units.js",
+      "mode": "100644",
+      "oid": "7c79ebd5bea061dd2176e9c607c992332e72e734"
+    },
+    {
+      "path": "frontend/tests/completion.spec.js",
+      "mode": "100644",
+      "oid": "a6354553bea8d380aacfa1a65967fef7c62392ed"
+    },
+    {
+      "path": "frontend/tests/cooking.spec.js",
+      "mode": "100644",
+      "oid": "d1eeb3d7a0da5ec93d9c9e1c2326633e66d5ec10"
+    },
+    {
+      "path": "frontend/tests/entry-units.spec.js",
+      "mode": "100644",
+      "oid": "9eb56cae2507b847107909b7897e1e3f4960a704"
+    },
+    {
+      "path": "frontend/tests/fixtures.js",
+      "mode": "100644",
+      "oid": "d22f16019296e51348911c39e1379473eeb41a57"
+    },
+    {
+      "path": "frontend/tests/generation-resilience.spec.js",
+      "mode": "100644",
+      "oid": "d031de600082578b0a49c83c400caebe3806a705"
+    },
+    {
+      "path": "frontend/tests/global-setup.js",
+      "mode": "100644",
+      "oid": "80ddf92b1501903e94c95a242eb8774ac919bdcf"
+    },
+    {
+      "path": "frontend/tests/kitchen.spec.js",
+      "mode": "100644",
+      "oid": "4b6c63dbd404c243518cae43b408c238ecfb15de"
+    },
+    {
+      "path": "frontend/tests/moods.spec.js",
+      "mode": "100644",
+      "oid": "63dda17b252f7abcc13e3f40bee4fe914738828b"
+    },
+    {
+      "path": "frontend/tests/password.spec.js",
+      "mode": "100644",
+      "oid": "47576119cee4a28b8c2716fad1615497ad0ddc3e"
+    },
+    {
+      "path": "frontend/tests/preferences-fidelity.spec.js",
+      "mode": "100644",
+      "oid": "9c07393f8d8cd4a780beaab95caeeb7224cdd633"
+    },
+    {
+      "path": "frontend/tests/quantities.spec.js",
+      "mode": "100644",
+      "oid": "0689baeb17e12e162542854dae1f8e6bab3a0966"
+    },
+    {
+      "path": "frontend/tests/shopping-quantity.spec.js",
+      "mode": "100644",
+      "oid": "36829171342fb093aaea3f06819b405c0d8c11ee"
+    },
+    {
+      "path": "frontend/tests/shortage.spec.js",
+      "mode": "100644",
+      "oid": "1aba5c6413f104521c01bc259ee5794d0179e9fc"
+    },
+    {
+      "path": "frontend/tests/surprise.spec.js",
+      "mode": "100644",
+      "oid": "f6d61bbedc70d87146c46fd4a0d9b96ff89bff65"
+    },
+    {
+      "path": "frontend/tests/text-format.spec.js",
+      "mode": "100644",
+      "oid": "c453f8a56819f9ea2ea11b7d4058d92fe9e7398c"
+    },
+    {
+      "path": "frontend/tests/weekly-plan.spec.js",
+      "mode": "100644",
+      "oid": "209b3338a78bb90f99f4fb75eb0bb3abf2448370"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "mode": "100644",
+      "oid": "0feee0e3055ebbe403ceb7a0979270408365130c"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "oid": "7af2d149120b6e334ce637ec87914aa8ac26c34c"
+    },
+    {
+      "path": "render.yaml",
+      "mode": "100644",
+      "oid": "1cf3a25dba745e83d1eb84d5b9b47db3d71fdcdd"
+    },
+    {
+      "path": "scripts/cloud/start.sh",
+      "mode": "100644",
+      "oid": "2833ec78c4151218b14d7468b04c9ebf07890773"
+    },
+    {
+      "path": "scripts/quality/capture_dashboard.mjs",
+      "mode": "100644",
+      "oid": "6640d9ce8a503ce7e5004dbf9fa8e101102804c3"
+    },
+    {
+      "path": "scripts/quality/mutation.py",
+      "mode": "100644",
+      "oid": "b7cb740c91a834bb9ac2bc40b4ee49b0f711e97f"
+    },
+    {
+      "path": "scripts/quality/sonarqube.py",
+      "mode": "100644",
+      "oid": "e2a5793c73aab3dbdb9615f5f7103c230e702944"
+    },
+    {
+      "path": "scripts/quality/test_sonarqube.py",
+      "mode": "100644",
+      "oid": "b7596ee1c3893500b8951f865f09ebc1000c3ee3"
+    },
+    {
+      "path": "scripts/release/package_source.py",
+      "mode": "100644",
+      "oid": "407f06eec28ac81502f244e33d06b009f228bd76"
+    },
+    {
+      "path": "scripts/release/test_package_source.py",
+      "mode": "100644",
+      "oid": "957b1478a5d8e868ecd9fd74febedb30290f8a69"
+    },
+    {
+      "path": "scripts/tests/audit_skips.py",
+      "mode": "100644",
+      "oid": "ab28d6596fac282caf57f21149fc081d27b81e76"
+    },
+    {
+      "path": "scripts/tests/test_audit_skips.py",
+      "mode": "100644",
+      "oid": "0d8376e8a9a4c12181c3381c163a6c61df0157fc"
+    },
+    {
+      "path": "src/acceptance-app.mjs",
+      "mode": "100644",
+      "oid": "18809027d169c635a6740ff55c619bccc95a8487"
+    },
+    {
+      "path": "tests/README.md",
+      "mode": "100644",
+      "oid": "5112f27c4e7c646af2d382e1d4cf21c802cb681b"
+    },
+    {
+      "path": "tests/STATUS.md",
+      "mode": "100644",
+      "oid": "34a2efb63ce8b8c084b52f5572b71b94ad1317c3"
+    },
+    {
+      "path": "tests/cloud/smoke.py",
+      "mode": "100644",
+      "oid": "8faf8f7427d89eadf554b0dc31dd6512d595c0b9"
+    },
+    {
+      "path": "tests/fixtures/recipes.mjs",
+      "mode": "100644",
+      "oid": "7ae167c7ae0e27afece2e2e47a41b2e0ad1b53a1"
+    },
+    {
+      "path": "tests/fullstack/accounts-isolation.http.test.mjs",
+      "mode": "100644",
+      "oid": "da706e2e22a3dd1f775083bd3210b9000d81adad"
+    },
+    {
+      "path": "tests/functional/requirements.test.mjs",
+      "mode": "100644",
+      "oid": "52cec43058d97338f0b3b01c4b162986f2f3dc8c"
+    },
+    {
+      "path": "tests/helpers/context.mjs",
+      "mode": "100644",
+      "oid": "89d15e680322378dc0c26ffb9c4ede1f43c00799"
+    },
+    {
+      "path": "tests/helpers/measured_source.py",
+      "mode": "100644",
+      "oid": "9ac488ffdf1cb47ad48e10b7dbf11c41d33c3a3a"
+    },
+    {
+      "path": "tests/non-functional/cases.md",
+      "mode": "100644",
+      "oid": "ca29711b13658d13bab41596ff8da2652627bd40"
+    },
+    {
+      "path": "tests/performance/non_ai_http.py",
+      "mode": "100644",
+      "oid": "acbe017a2d643c5bb113b372a482d170386f4928"
+    },
+    {
+      "path": "tests/performance/recipe_generation.py",
+      "mode": "100644",
+      "oid": "e613324c4f5c17cdb94cfb383a3ef46e393d0180"
+    },
+    {
+      "path": "tests/security/penetration.mjs",
+      "mode": "100644",
+      "oid": "1afc4250c238cb1e9247c22d6450b0cf3b8fb9c0"
+    },
+    {
+      "path": "tests/security/serve_zap_host.py",
+      "mode": "100644",
+      "oid": "96f2e131eef0e8535e7aa17972830a05e4ff99b2"
+    },
+    {
+      "path": "tests/security/zap_scan.py",
+      "mode": "100644",
+      "oid": "eed66bbbe897c48c06c4e074eb2e3f448126c959"
+    }
+  ],
+  "deployed_tree": [
+    {
+      "path": ".coveragerc",
+      "mode": "100644",
+      "oid": "ffc9860704b8e9b0c96e92980c476479051fd1b3"
+    },
+    {
+      "path": ".dockerignore",
+      "mode": "100644",
+      "oid": "1df67521c85d91f809cddb87d1bd1bbd5f5932d9"
+    },
+    {
+      "path": ".github/workflows/fridgely-integrated.yml",
+      "mode": "100644",
+      "oid": "4cfe01f695953a34941e7e4c2453180586a1e3e4"
+    },
+    {
+      "path": ".github/workflows/sarp-collections.yml",
+      "mode": "100644",
+      "oid": "7d91c8852b30437b0e818bd12eb2afca3d700f22"
+    },
+    {
+      "path": "Dockerfile",
+      "mode": "100644",
+      "oid": "5756ea7828cb361920043f1316957d5784e2e633"
+    },
+    {
+      "path": "backend/.gitignore",
+      "mode": "100644",
+      "oid": "43e8a18967c1dcfe3c365e64cd364c1c5231c96a"
+    },
+    {
+      "path": "backend/README-accounts.md",
+      "mode": "100644",
+      "oid": "94da74084ef7e07c0b50e265c187f372dd300c1e"
+    },
+    {
+      "path": "backend/README-host.md",
+      "mode": "100644",
+      "oid": "1da09be994ec9b8a4af5f81d68338354c7db5540"
+    },
+    {
+      "path": "backend/README-recipes.md",
+      "mode": "100644",
+      "oid": "400f6dac230f6e13541d2a0a38320e0fa2c042cd"
+    },
+    {
+      "path": "backend/README.md",
+      "mode": "100644",
+      "oid": "5720a6c4fb14630d12de542b3ef4fc056fc5c759"
+    },
+    {
+      "path": "backend/docs/ai-traceability.md",
+      "mode": "100644",
+      "oid": "a0c9ec6a6ce373326f6a90700d14d30311d36bc8"
+    },
+    {
+      "path": "backend/docs/main-protection.md",
+      "mode": "100644",
+      "oid": "0a20b6da38945d81085bd6278ef6e39fc57e7e1d"
+    },
+    {
+      "path": "backend/docs/sarp-handoff.md",
+      "mode": "100644",
+      "oid": "d58b58169c67d424d1190ca8dd0193e0a52de66a"
+    },
+    {
+      "path": "backend/docs/verification.json",
+      "mode": "100644",
+      "oid": "6448a4a63f6273926467c25ca0402853ef668a14"
+    },
+    {
+      "path": "backend/integration_tests/test_sarp_collections_contract.py",
+      "mode": "100644",
+      "oid": "e0a71e627940647c09c577e469ae6408f401348d"
+    },
+    {
+      "path": "backend/pyproject.toml",
+      "mode": "100644",
+      "oid": "81862ff027d1039bdb61f2503d382a94aecaecb0"
+    },
+    {
+      "path": "backend/requirements-app.lock",
+      "mode": "100644",
+      "oid": "8f310692fe53c101c28d7cc8005e672d388f80c5"
+    },
+    {
+      "path": "backend/requirements-runtime.lock",
+      "mode": "100644",
+      "oid": "e354e90e4fcad3a0b6a12724251fcf51d6409181"
+    },
+    {
+      "path": "backend/requirements-test.lock",
+      "mode": "100644",
+      "oid": "ff5e8f6abbecd18d3c4f6d13114b26f7c2980f27"
+    },
+    {
+      "path": "backend/scripts/verify_team_compatibility.py",
+      "mode": "100644",
+      "oid": "5ec2e4f58f1767a5844ebd18e460d2ae434100f4"
+    },
+    {
+      "path": "backend/src/fridgely_app/__init__.py",
+      "mode": "100644",
+      "oid": "6337fcf8d45af839ae20a50f4e4ed2668ccec1c8"
+    },
+    {
+      "path": "backend/src/fridgely_app/__main__.py",
+      "mode": "100644",
+      "oid": "18dab7b04595b95dcb81006590e6897007b3d561"
+    },
+    {
+      "path": "backend/src/fridgely_app/acceptance.py",
+      "mode": "100644",
+      "oid": "f0d2e23e1b4e6bd62ea7b73d604660938981d157"
+    },
+    {
+      "path": "backend/src/fridgely_app/availability.py",
+      "mode": "100644",
+      "oid": "114b9a806fbb6cf04f454d56d9699f9956d4b10b"
+    },
+    {
+      "path": "backend/src/fridgely_app/cooking.py",
+      "mode": "100644",
+      "oid": "2e6192ba4f93074f9e78479c6f3a7b462d5a151f"
+    },
+    {
+      "path": "backend/src/fridgely_app/core.py",
+      "mode": "100644",
+      "oid": "84195886c60452310720d69db577e0f350a77b36"
+    },
+    {
+      "path": "backend/src/fridgely_app/database.py",
+      "mode": "100644",
+      "oid": "da504acdececf37dfb877da3e6d940f528e8cb14"
+    },
+    {
+      "path": "backend/src/fridgely_app/documentation.py",
+      "mode": "100644",
+      "oid": "e8360c61d51e285100d455ac51e3bb58a4d4301f"
+    },
+    {
+      "path": "backend/src/fridgely_app/host.py",
+      "mode": "100644",
+      "oid": "a5b0f30fc88e5230cda742fa5993f19212f56e0f"
+    },
+    {
+      "path": "backend/src/fridgely_app/login_throttle.py",
+      "mode": "100644",
+      "oid": "be2e6904bb22e8022816fd654f6f45477c0145ae"
+    },
+    {
+      "path": "backend/src/fridgely_app/meal_planner.py",
+      "mode": "100644",
+      "oid": "926c5ec2cd903859936e4deb1b1628fadbc2ad51"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/env.py",
+      "mode": "100644",
+      "oid": "401f264e45e6207069b3f3512dc5efa8acf8afa1"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0001_owned_schema.py",
+      "mode": "100644",
+      "oid": "ab2385d0b4144863ab0f25e5425d6aa37ba76749"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0002_ordered_preferences.py",
+      "mode": "100644",
+      "oid": "6b837fee2b3c2485aa58905c6321b1aee5456564"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0003_inventory_quantities.py",
+      "mode": "100644",
+      "oid": "2569b0710a9ed48136e5376183702b7e4c2c80bf"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0004_recipe_ingredient_amounts.py",
+      "mode": "100644",
+      "oid": "ff9d6ff5179d71060b2325de90236f6f6556f9a4"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0005_cooking_confirmations.py",
+      "mode": "100644",
+      "oid": "6443f36d0729317ada0a4558dc32337559ea09b6"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0006_shopping_quantities.py",
+      "mode": "100644",
+      "oid": "30fa71e3ffa9b87a02eb737c5fda61ed639904e4"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0007_weekly_meal_plans.py",
+      "mode": "100644",
+      "oid": "c5b3a303e01e5ef488f04ad03d03473014120b12"
+    },
+    {
+      "path": "backend/src/fridgely_app/migrations/versions/0008_account_security.py",
+      "mode": "100644",
+      "oid": "933b8d4e88f395616b8ff9c8326081f4812a9ce2"
+    },
+    {
+      "path": "backend/src/fridgely_app/models.py",
+      "mode": "100644",
+      "oid": "9a1c955fedb79bad1cf92729b38bf9861fe08048"
+    },
+    {
+      "path": "backend/src/fridgely_app/purchases.py",
+      "mode": "100644",
+      "oid": "9c1c1c8351d911d2dd513709a596ba05e2f728cb"
+    },
+    {
+      "path": "backend/src/fridgely_app/security.py",
+      "mode": "100644",
+      "oid": "b175679dab5af26d98dbe44a2a305419b23449d0"
+    },
+    {
+      "path": "backend/src/fridgely_collections/__init__.py",
+      "mode": "100644",
+      "oid": "e04c405694f21764d1fa24de9c49ac227faabe98"
+    },
+    {
+      "path": "backend/src/fridgely_collections/adapters.py",
+      "mode": "100644",
+      "oid": "bbdb6bf4eff0a4983456646cf8199da37c6fc359"
+    },
+    {
+      "path": "backend/src/fridgely_collections/api.py",
+      "mode": "100644",
+      "oid": "01ca4cd82de512698d03569235e4076b8b86f6f7"
+    },
+    {
+      "path": "backend/src/fridgely_collections/errors.py",
+      "mode": "100644",
+      "oid": "bd140ec77f7f339a733f31300d2bc3270ffb95fe"
+    },
+    {
+      "path": "backend/src/fridgely_collections/models.py",
+      "mode": "100644",
+      "oid": "ea95d0855a1b92d8b91fbc7377c0f43038820ee2"
+    },
+    {
+      "path": "backend/src/fridgely_collections/ports.py",
+      "mode": "100644",
+      "oid": "9410a7f8c742cd1eb7e6c480b9a537d40a054150"
+    },
+    {
+      "path": "backend/src/fridgely_collections/repository.py",
+      "mode": "100644",
+      "oid": "8bb5438cc946b163b37dcfd75374aa729a736b1d"
+    },
+    {
+      "path": "backend/src/fridgely_collections/schemas.py",
+      "mode": "100644",
+      "oid": "c4169b87ff1d1483964bd33b3d46698b1e43d903"
+    },
+    {
+      "path": "backend/src/fridgely_collections/service.py",
+      "mode": "100644",
+      "oid": "e5b9faae73e12f08c05cf5656d3dae9e8adabc83"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/__init__.py",
+      "mode": "100644",
+      "oid": "604d946ad48f8edcd006e75133be49a6d877f2d2"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/api.py",
+      "mode": "100644",
+      "oid": "3b660b6931220d93662b0f5f85b5e9cca7323829"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/moods.py",
+      "mode": "100644",
+      "oid": "e96e3c46cdcb05e1c8f62694192540577d9645f9"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/provider.py",
+      "mode": "100644",
+      "oid": "94631c383f097207140cc8bbb2465bd5b706e2b2"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/quality.py",
+      "mode": "100644",
+      "oid": "e11f55b1e31e8b534e6b3cf611def10937e8b55d"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/service.py",
+      "mode": "100644",
+      "oid": "b052705f8fe2d694e416126c392285e2600700cf"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/storage.py",
+      "mode": "100644",
+      "oid": "f59cbdf49a40f5f30747ca75eafb2221c6ffc989"
+    },
+    {
+      "path": "backend/src/fridgely_recipes/wire.py",
+      "mode": "100644",
+      "oid": "e1f81fa1f743c9926a2fa97889ed51b1b6168ba8"
+    },
+    {
+      "path": "backend/tests/conftest.py",
+      "mode": "100644",
+      "oid": "5fb1e6778f664053de6911e60fad63bbbed6835f"
+    },
+    {
+      "path": "backend/tests/fixtures/live-preparation-6ba6abc.json",
+      "mode": "100644",
+      "oid": "647f71574e36fe79e8628d690fa9a1a86727d939"
+    },
+    {
+      "path": "backend/tests/persistence_probe.py",
+      "mode": "100644",
+      "oid": "0da43107c422b7bf11a1905f691a829f74ad73b3"
+    },
+    {
+      "path": "backend/tests/serve_web_test.py",
+      "mode": "100644",
+      "oid": "a98cf29d95c7aaf4626591f3030035ce97372c1b"
+    },
+    {
+      "path": "backend/tests/test_accounts_database.py",
+      "mode": "100644",
+      "oid": "783c8849bbd0cc8b5005bff1fe59dd8e0a872d09"
+    },
+    {
+      "path": "backend/tests/test_api_documentation.py",
+      "mode": "100644",
+      "oid": "0861350beb5ca299fba1008c7895085fdb9f4dad"
+    },
+    {
+      "path": "backend/tests/test_cloudflare_recipe_provider.py",
+      "mode": "100644",
+      "oid": "8da256503f84693a08863e81baafed7bd2cf5292"
+    },
+    {
+      "path": "backend/tests/test_cloudflare_wire_variants.py",
+      "mode": "100644",
+      "oid": "c79bd06adf98670ce568a44049975fdda1cd0414"
+    },
+    {
+      "path": "backend/tests/test_collections_api.py",
+      "mode": "100644",
+      "oid": "b6eca41a00da51b461f8f86146c16c8b305aafb8"
+    },
+    {
+      "path": "backend/tests/test_default_timeout.py",
+      "mode": "100644",
+      "oid": "e71dbc54708122b410a84d495c65d6d5a9b7e36d"
+    },
+    {
+      "path": "backend/tests/test_final_security.py",
+      "mode": "100644",
+      "oid": "7cc23cf3111387292c3b932d6418103a1aa50b3c"
+    },
+    {
+      "path": "backend/tests/test_flexible_plan_slots.py",
+      "mode": "100644",
+      "oid": "bae601b2aa0bd02b8312b32ab237f2c203ff99b8"
+    },
+    {
+      "path": "backend/tests/test_generation_output_reliability.py",
+      "mode": "100644",
+      "oid": "a6157fae71b162064bb94a383accd71374eb1374"
+    },
+    {
+      "path": "backend/tests/test_generation_resilience.py",
+      "mode": "100644",
+      "oid": "e80a75f978b55d9c754fec33c521244bd7210c8f"
+    },
+    {
+      "path": "backend/tests/test_history_dependency_failures.py",
+      "mode": "100644",
+      "oid": "877017e8f12543b03ba532d8445717decb354489"
+    },
+    {
+      "path": "backend/tests/test_host_integration.py",
+      "mode": "100644",
+      "oid": "777c9500d5a3acc42872ffbad6814ca2b09ea3a8"
+    },
+    {
+      "path": "backend/tests/test_inventory_quantities.py",
+      "mode": "100644",
+      "oid": "8292886ea5224f49bd86379b9e4753162fc95a50"
+    },
+    {
+      "path": "backend/tests/test_live_generation_followup.py",
+      "mode": "100644",
+      "oid": "7b872991003686070c11c8593f30b94d811787cd"
+    },
+    {
+      "path": "backend/tests/test_login_throttle.py",
+      "mode": "100644",
+      "oid": "c24b3492532fcd2eb199ffac7ac60f9d61ebea08"
+    },
+    {
+      "path": "backend/tests/test_metric_recipe_amounts.py",
+      "mode": "100644",
+      "oid": "6deb8af1062d11c32f9bed303866a48795e97f59"
+    },
+    {
+      "path": "backend/tests/test_parallel_generation.py",
+      "mode": "100644",
+      "oid": "69a0ec6d89c43922995f25188ed63fdc40e3f588"
+    },
+    {
+      "path": "backend/tests/test_password_rehash_race.py",
+      "mode": "100644",
+      "oid": "45f5e7c480bc9bffc49fd3a5f3e77266b697098a"
+    },
+    {
+      "path": "backend/tests/test_planner_legacy_units.py",
+      "mode": "100644",
+      "oid": "74dcd38fbeb064cc9a33f5117cf45d2b3c601ab9"
+    },
+    {
+      "path": "backend/tests/test_planner_requested_recipes.py",
+      "mode": "100644",
+      "oid": "bea14a7132d6b468778675013d29eda37d51dc03"
+    },
+    {
+      "path": "backend/tests/test_planner_sqlite_race.py",
+      "mode": "100644",
+      "oid": "f58eb9bd2769aaf500a3782ed7df6d0a647d7336"
+    },
+    {
+      "path": "backend/tests/test_preference_snapshot.py",
+      "mode": "100644",
+      "oid": "887956da4389e6e8837db5e66e4f78676056caf3"
+    },
+    {
+      "path": "backend/tests/test_process_persistence.py",
+      "mode": "100644",
+      "oid": "14f93dc74220671209e849f9040fe35c624e1b20"
+    },
+    {
+      "path": "backend/tests/test_quantity_migration.py",
+      "mode": "100644",
+      "oid": "d575beea0b202f0a272f89bcd31991250fae2455"
+    },
+    {
+      "path": "backend/tests/test_recipe_candidate_curation.py",
+      "mode": "100644",
+      "oid": "56ce3bbee19896dd67bbd5923ea691451f187e79"
+    },
+    {
+      "path": "backend/tests/test_recipe_consumption.py",
+      "mode": "100644",
+      "oid": "c8b7bf4a65b9c43bf3ef0f177bdead4b1a3371a3"
+    },
+    {
+      "path": "backend/tests/test_recipe_ingredient_contract.py",
+      "mode": "100644",
+      "oid": "0764fee68cfd7f3b0aa9ee0634c1f44ab22b18ff"
+    },
+    {
+      "path": "backend/tests/test_recipe_integration.py",
+      "mode": "100644",
+      "oid": "3fa25a0de335fda7d19d685f592a38f88511bd2d"
+    },
+    {
+      "path": "backend/tests/test_recipe_moods.py",
+      "mode": "100644",
+      "oid": "b1fa0b14abf178a086df711010ce31c174c57491"
+    },
+    {
+      "path": "backend/tests/test_recipe_preparation.py",
+      "mode": "100644",
+      "oid": "5c88606e402187919c12314b17ea50c5c848c6d7"
+    },
+    {
+      "path": "backend/tests/test_recipe_shopping_amounts.py",
+      "mode": "100644",
+      "oid": "3030dffce911533dd01fff98f70d7ad69811e339"
+    },
+    {
+      "path": "backend/tests/test_recipe_shortages.py",
+      "mode": "100644",
+      "oid": "954dd32c62dd4ad8f90462438577c7c1e689e44f"
+    },
+    {
+      "path": "backend/tests/test_recipe_variety.py",
+      "mode": "100644",
+      "oid": "4893abe8a441580b458c7662081853dd97256e8f"
+    },
+    {
+      "path": "backend/tests/test_relational_preferences.py",
+      "mode": "100644",
+      "oid": "68cd0a23ab3ebb36f25195e90bd2a5c04e053608"
+    },
+    {
+      "path": "backend/tests/test_release_identity.py",
+      "mode": "100644",
+      "oid": "ab9a2a9f52d322f0b10a6000c35ede3502acfdfd"
+    },
+    {
+      "path": "backend/tests/test_security_matrix.py",
+      "mode": "100644",
+      "oid": "e9f1bcba17c19488b9a13f14cbf68a37217954c2"
+    },
+    {
+      "path": "backend/tests/test_shopping_purchase_overlap.py",
+      "mode": "100644",
+      "oid": "63a2bb56737f72229a3cfb774e912d37c898dadb"
+    },
+    {
+      "path": "backend/tests/test_shopping_quantities.py",
+      "mode": "100644",
+      "oid": "7914cbb30e151dd4cdf0a9f5d2cfa97a38fa323d"
+    },
+    {
+      "path": "backend/tests/test_surprise.py",
+      "mode": "100644",
+      "oid": "ceeb71eefc88c091ea9ce009289745d9731c4d59"
+    },
+    {
+      "path": "backend/tests/test_transactions_and_integration.py",
+      "mode": "100644",
+      "oid": "3491ebd6533f038880e5c61b064c23e123896e68"
+    },
+    {
+      "path": "backend/tests/test_weekly_planner.py",
+      "mode": "100644",
+      "oid": "558e26039a3d69c185bd3fcc5bc9e3b4083b1b71"
+    },
+    {
+      "path": "frontend/README.md",
+      "mode": "100644",
+      "oid": "02afdbc2b80c923e29905586b4f754641cd2611b"
+    },
+    {
+      "path": "frontend/index.html",
+      "mode": "100644",
+      "oid": "a10163f262a0e755e57c5cc83c9368cd00133a62"
+    },
+    {
+      "path": "frontend/package.json",
+      "mode": "100644",
+      "oid": "a43a6cc5ecc78f847bff72880aac5acd217d58cd"
+    },
+    {
+      "path": "frontend/playwright.config.js",
+      "mode": "100644",
+      "oid": "f5fa041cf2f114ff7eefdebfe6e6164cfcc00b2e"
+    },
+    {
+      "path": "frontend/pnpm-lock.yaml",
+      "mode": "100644",
+      "oid": "ab0b2cd1dc90cdb38e5bc8da519c4752dff5ebd4"
+    },
+    {
+      "path": "frontend/pnpm-workspace.yaml",
+      "mode": "100644",
+      "oid": "5a7c7b7fc68a0ca39403a521285db739d174257a"
+    },
+    {
+      "path": "frontend/scripts/copy-api-docs.mjs",
+      "mode": "100644",
+      "oid": "5e455c6ed834406b2fbf47d3a8cf7ee7d9bbaae7"
+    },
+    {
+      "path": "frontend/scripts/coverage.mjs",
+      "mode": "100644",
+      "oid": "aada34823f096801248bcd47b15ce89135cac478"
+    },
+    {
+      "path": "frontend/src/App.jsx",
+      "mode": "100644",
+      "oid": "7293804849b6358fa347f3a402e023b768b7fc54"
+    },
+    {
+      "path": "frontend/src/api.js",
+      "mode": "100644",
+      "oid": "c64239d2731354cd097423ae772bae029d062b4e"
+    },
+    {
+      "path": "frontend/src/components/Brand.jsx",
+      "mode": "100644",
+      "oid": "f3b27640b80fd8994fec1c7959e624a6315cd1e8"
+    },
+    {
+      "path": "frontend/src/components/ChangePassword.jsx",
+      "mode": "100644",
+      "oid": "941717100d1316ed2984bd112b2c8c28029ad46c"
+    },
+    {
+      "path": "frontend/src/components/CookRecipe.jsx",
+      "mode": "100644",
+      "oid": "700ebeaa698ed4f66e706f57870fd20987f81cb7"
+    },
+    {
+      "path": "frontend/src/components/Empty.jsx",
+      "mode": "100644",
+      "oid": "97f09b470d19507a9d005f3ec971f1428f5af144"
+    },
+    {
+      "path": "frontend/src/components/FieldError.jsx",
+      "mode": "100644",
+      "oid": "3b3cfbf14c7df52cb8fbcd0f3596c6d922ea6838"
+    },
+    {
+      "path": "frontend/src/components/Icon.jsx",
+      "mode": "100644",
+      "oid": "34d97a8cbd3bd08c31a9c391439b725a9a15bca9"
+    },
+    {
+      "path": "frontend/src/components/Layout.jsx",
+      "mode": "100644",
+      "oid": "932451a9340e85217137b8e0332c7c5ddaba3d88"
+    },
+    {
+      "path": "frontend/src/components/PlannerMeal.jsx",
+      "mode": "100644",
+      "oid": "59858254aa14d07367a81d1e93b3319381999eed"
+    },
+    {
+      "path": "frontend/src/components/ProduceArt.jsx",
+      "mode": "100644",
+      "oid": "ee83266a60c382c14af0edc07e8dfe8351f962a2"
+    },
+    {
+      "path": "frontend/src/components/ProtectedRoute.jsx",
+      "mode": "100644",
+      "oid": "0d35e26bf5a24960e65bc4ea92104e67ce50a8c5"
+    },
+    {
+      "path": "frontend/src/components/PurchaseItem.jsx",
+      "mode": "100644",
+      "oid": "bed901f4600b4d5cb911d45b6e9f90f8387aa46f"
+    },
+    {
+      "path": "frontend/src/components/RecipeCard.jsx",
+      "mode": "100644",
+      "oid": "53b18846323b9aa7e622e4d8cb91a17ec3f68d54"
+    },
+    {
+      "path": "frontend/src/components/RecipeDialog.jsx",
+      "mode": "100644",
+      "oid": "96f3e532ab262fa1bb1b878ef98af86e3033f5b1"
+    },
+    {
+      "path": "frontend/src/components/RecipeMoodPicker.jsx",
+      "mode": "100644",
+      "oid": "9a9e027f6bb5c0cd7557139b71a10228bbf1a605"
+    },
+    {
+      "path": "frontend/src/components/ResourceError.jsx",
+      "mode": "100644",
+      "oid": "88dfe1b58a7cd56211ad006a2463487043ea8c2d"
+    },
+    {
+      "path": "frontend/src/components/ShoppingAmount.jsx",
+      "mode": "100644",
+      "oid": "2826f1960302142f32cddcc3f66724a663f7b0d8"
+    },
+    {
+      "path": "frontend/src/components/SurpriseWheel.jsx",
+      "mode": "100644",
+      "oid": "b7ec8c5f57f877c6f2b97746c91734e600ab7e4e"
+    },
+    {
+      "path": "frontend/src/components/listStyles.js",
+      "mode": "100644",
+      "oid": "e30b4dcbf806aac12bd5fbe7aa0bb5e67e9fa861"
+    },
+    {
+      "path": "frontend/src/constants.js",
+      "mode": "100644",
+      "oid": "478b4bd4833ba15294f6ece60f06914e4ee4126b"
+    },
+    {
+      "path": "frontend/src/hooks/useKitchen.js",
+      "mode": "100644",
+      "oid": "34f18a7d8d074c653a2d9daf4aa8bf146a3affb8"
+    },
+    {
+      "path": "frontend/src/main.jsx",
+      "mode": "100644",
+      "oid": "9d18e607e88770ff508df1a850269f65bc4dff30"
+    },
+    {
+      "path": "frontend/src/pages/Auth.jsx",
+      "mode": "100644",
+      "oid": "d2d576fad0f6ac058c403f7318992d67dea0c731"
+    },
+    {
+      "path": "frontend/src/pages/Favorites.jsx",
+      "mode": "100644",
+      "oid": "09568b02499a2a21827c0a0c8a64257f170c5191"
+    },
+    {
+      "path": "frontend/src/pages/Fridge.jsx",
+      "mode": "100644",
+      "oid": "de7af7a1d56e23daa947512fcad3c803a5bf67a2"
+    },
+    {
+      "path": "frontend/src/pages/History.jsx",
+      "mode": "100644",
+      "oid": "5efb7222c2f9139016487b38d043eb097ab15d2c"
+    },
+    {
+      "path": "frontend/src/pages/Preferences.jsx",
+      "mode": "100644",
+      "oid": "4131dcc035dd3ba1004c1789c70c225da1651e0f"
+    },
+    {
+      "path": "frontend/src/pages/Recipes.jsx",
+      "mode": "100644",
+      "oid": "14ce8b2a4753ff130b660ed3adb36abd3d8a1398"
+    },
+    {
+      "path": "frontend/src/pages/Shopping.jsx",
+      "mode": "100644",
+      "oid": "5bcfa33d48d9e67bb46485909bce7ea0be9cb26a"
+    },
+    {
+      "path": "frontend/src/pages/WeeklyPlan.jsx",
+      "mode": "100644",
+      "oid": "dff615a6c7bca56c95a696346661910f5652d3f7"
+    },
+    {
+      "path": "frontend/src/preferences.js",
+      "mode": "100644",
+      "oid": "32127c8201285ed61a494e931ab80fcd11e46e4e"
+    },
+    {
+      "path": "frontend/src/styles.css",
+      "mode": "100644",
+      "oid": "e83ae3833f705c9744c0b67830575b92394f0370"
+    },
+    {
+      "path": "frontend/src/utils/cooking.js",
+      "mode": "100644",
+      "oid": "6fd050ccce9695d8b91f2d15f194f88321e71d55"
+    },
+    {
+      "path": "frontend/src/utils/forms.js",
+      "mode": "100644",
+      "oid": "ff7610688a114cb7a350df2a2a03b32785dce82f"
+    },
+    {
+      "path": "frontend/src/utils/session.js",
+      "mode": "100644",
+      "oid": "5466ef2c1a097dc643befc60af59aeddd10c2d9b"
+    },
+    {
+      "path": "frontend/src/utils/units.js",
+      "mode": "100644",
+      "oid": "7c79ebd5bea061dd2176e9c607c992332e72e734"
+    },
+    {
+      "path": "frontend/tests/completion.spec.js",
+      "mode": "100644",
+      "oid": "a6354553bea8d380aacfa1a65967fef7c62392ed"
+    },
+    {
+      "path": "frontend/tests/cooking.spec.js",
+      "mode": "100644",
+      "oid": "d1eeb3d7a0da5ec93d9c9e1c2326633e66d5ec10"
+    },
+    {
+      "path": "frontend/tests/entry-units.spec.js",
+      "mode": "100644",
+      "oid": "9eb56cae2507b847107909b7897e1e3f4960a704"
+    },
+    {
+      "path": "frontend/tests/fixtures.js",
+      "mode": "100644",
+      "oid": "d22f16019296e51348911c39e1379473eeb41a57"
+    },
+    {
+      "path": "frontend/tests/generation-resilience.spec.js",
+      "mode": "100644",
+      "oid": "d031de600082578b0a49c83c400caebe3806a705"
+    },
+    {
+      "path": "frontend/tests/global-setup.js",
+      "mode": "100644",
+      "oid": "80ddf92b1501903e94c95a242eb8774ac919bdcf"
+    },
+    {
+      "path": "frontend/tests/kitchen.spec.js",
+      "mode": "100644",
+      "oid": "4b6c63dbd404c243518cae43b408c238ecfb15de"
+    },
+    {
+      "path": "frontend/tests/moods.spec.js",
+      "mode": "100644",
+      "oid": "63dda17b252f7abcc13e3f40bee4fe914738828b"
+    },
+    {
+      "path": "frontend/tests/password.spec.js",
+      "mode": "100644",
+      "oid": "47576119cee4a28b8c2716fad1615497ad0ddc3e"
+    },
+    {
+      "path": "frontend/tests/preferences-fidelity.spec.js",
+      "mode": "100644",
+      "oid": "9c07393f8d8cd4a780beaab95caeeb7224cdd633"
+    },
+    {
+      "path": "frontend/tests/quantities.spec.js",
+      "mode": "100644",
+      "oid": "0689baeb17e12e162542854dae1f8e6bab3a0966"
+    },
+    {
+      "path": "frontend/tests/shopping-quantity.spec.js",
+      "mode": "100644",
+      "oid": "36829171342fb093aaea3f06819b405c0d8c11ee"
+    },
+    {
+      "path": "frontend/tests/shortage.spec.js",
+      "mode": "100644",
+      "oid": "1aba5c6413f104521c01bc259ee5794d0179e9fc"
+    },
+    {
+      "path": "frontend/tests/surprise.spec.js",
+      "mode": "100644",
+      "oid": "f6d61bbedc70d87146c46fd4a0d9b96ff89bff65"
+    },
+    {
+      "path": "frontend/tests/text-format.spec.js",
+      "mode": "100644",
+      "oid": "c453f8a56819f9ea2ea11b7d4058d92fe9e7398c"
+    },
+    {
+      "path": "frontend/tests/weekly-plan.spec.js",
+      "mode": "100644",
+      "oid": "209b3338a78bb90f99f4fb75eb0bb3abf2448370"
+    },
+    {
+      "path": "frontend/vite.config.js",
+      "mode": "100644",
+      "oid": "0feee0e3055ebbe403ceb7a0979270408365130c"
+    },
+    {
+      "path": "package.json",
+      "mode": "100644",
+      "oid": "7af2d149120b6e334ce637ec87914aa8ac26c34c"
+    },
+    {
+      "path": "render.yaml",
+      "mode": "100644",
+      "oid": "1cf3a25dba745e83d1eb84d5b9b47db3d71fdcdd"
+    },
+    {
+      "path": "scripts/cloud/start.sh",
+      "mode": "100644",
+      "oid": "2833ec78c4151218b14d7468b04c9ebf07890773"
+    },
+    {
+      "path": "scripts/quality/capture_dashboard.mjs",
+      "mode": "100644",
+      "oid": "6640d9ce8a503ce7e5004dbf9fa8e101102804c3"
+    },
+    {
+      "path": "scripts/quality/mutation.py",
+      "mode": "100644",
+      "oid": "b7cb740c91a834bb9ac2bc40b4ee49b0f711e97f"
+    },
+    {
+      "path": "scripts/quality/sonarqube.py",
+      "mode": "100644",
+      "oid": "e2a5793c73aab3dbdb9615f5f7103c230e702944"
+    },
+    {
+      "path": "scripts/quality/test_sonarqube.py",
+      "mode": "100644",
+      "oid": "b7596ee1c3893500b8951f865f09ebc1000c3ee3"
+    },
+    {
+      "path": "scripts/release/package_source.py",
+      "mode": "100644",
+      "oid": "407f06eec28ac81502f244e33d06b009f228bd76"
+    },
+    {
+      "path": "scripts/release/test_package_source.py",
+      "mode": "100644",
+      "oid": "957b1478a5d8e868ecd9fd74febedb30290f8a69"
+    },
+    {
+      "path": "scripts/tests/audit_skips.py",
+      "mode": "100644",
+      "oid": "ab28d6596fac282caf57f21149fc081d27b81e76"
+    },
+    {
+      "path": "scripts/tests/test_audit_skips.py",
+      "mode": "100644",
+      "oid": "0d8376e8a9a4c12181c3381c163a6c61df0157fc"
+    },
+    {
+      "path": "src/acceptance-app.mjs",
+      "mode": "100644",
+      "oid": "18809027d169c635a6740ff55c619bccc95a8487"
+    },
+    {
+      "path": "tests/README.md",
+      "mode": "100644",
+      "oid": "5112f27c4e7c646af2d382e1d4cf21c802cb681b"
+    },
+    {
+      "path": "tests/STATUS.md",
+      "mode": "100644",
+      "oid": "34a2efb63ce8b8c084b52f5572b71b94ad1317c3"
+    },
+    {
+      "path": "tests/cloud/smoke.py",
+      "mode": "100644",
+      "oid": "8faf8f7427d89eadf554b0dc31dd6512d595c0b9"
+    },
+    {
+      "path": "tests/fixtures/recipes.mjs",
+      "mode": "100644",
+      "oid": "7ae167c7ae0e27afece2e2e47a41b2e0ad1b53a1"
+    },
+    {
+      "path": "tests/fullstack/accounts-isolation.http.test.mjs",
+      "mode": "100644",
+      "oid": "da706e2e22a3dd1f775083bd3210b9000d81adad"
+    },
+    {
+      "path": "tests/functional/requirements.test.mjs",
+      "mode": "100644",
+      "oid": "52cec43058d97338f0b3b01c4b162986f2f3dc8c"
+    },
+    {
+      "path": "tests/helpers/context.mjs",
+      "mode": "100644",
+      "oid": "89d15e680322378dc0c26ffb9c4ede1f43c00799"
+    },
+    {
+      "path": "tests/helpers/measured_source.py",
+      "mode": "100644",
+      "oid": "9ac488ffdf1cb47ad48e10b7dbf11c41d33c3a3a"
+    },
+    {
+      "path": "tests/non-functional/cases.md",
+      "mode": "100644",
+      "oid": "ca29711b13658d13bab41596ff8da2652627bd40"
+    },
+    {
+      "path": "tests/performance/non_ai_http.py",
+      "mode": "100644",
+      "oid": "acbe017a2d643c5bb113b372a482d170386f4928"
+    },
+    {
+      "path": "tests/performance/recipe_generation.py",
+      "mode": "100644",
+      "oid": "e613324c4f5c17cdb94cfb383a3ef46e393d0180"
+    },
+    {
+      "path": "tests/security/penetration.mjs",
+      "mode": "100644",
+      "oid": "1afc4250c238cb1e9247c22d6450b0cf3b8fb9c0"
+    },
+    {
+      "path": "tests/security/serve_zap_host.py",
+      "mode": "100644",
+      "oid": "96f2e131eef0e8535e7aa17972830a05e4ff99b2"
+    },
+    {
+      "path": "tests/security/zap_scan.py",
+      "mode": "100644",
+      "oid": "eed66bbbe897c48c06c4e074eb2e3f448126c959"
+    }
+  ]
+}

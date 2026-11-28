@@ -1,5 +1,5 @@
 {
-  "source_revision": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+  "source_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
   "files": [
     {
       "path": "frontend/tests/completion.spec.js",

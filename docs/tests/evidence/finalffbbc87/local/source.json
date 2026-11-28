@@ -1,0 +1,6 @@
+{
+  "source_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "environment": "Windows Python 3.12 SQLite; TEST_DATABASE_URL absent",
+  "junit": "backend-junit.xml",
+  "historical_failed_full_run": "66e1ffe397adcead08656450635e353d7e4fecfc"
+}

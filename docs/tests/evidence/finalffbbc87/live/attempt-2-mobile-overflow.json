@@ -1,0 +1,1581 @@
+{
+  "url": "https://fridgely-web.onrender.com",
+  "target_kind": "actual_production",
+  "observed_at_utc": "2026-11-28T21:37:39.935453+00:00",
+  "expected_revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "account_kind": "two disposable synthetic accounts",
+  "credentials_exported": false,
+  "production_load_or_attack_scan": false,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "seconds": 32.375,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "seconds": 0.297,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/docs",
+      "status": 200,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/docs/assets/swagger-ui-bundle.js",
+      "status": 200,
+      "seconds": 0.516,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/openapi.json",
+      "status": 200,
+      "seconds": 0.812,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts",
+      "status": 201,
+      "seconds": 1.688,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.703,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts",
+      "status": 201,
+      "seconds": 1.609,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.594,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.141,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shopping-items",
+      "status": 201,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.078,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/{owned-id}",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/{owned-id}",
+      "status": 200,
+      "seconds": 0.187,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/{owned-id}",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/inventory/{owned-id}",
+      "status": 204,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "seconds": 0.141,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.531,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/profile/password",
+      "status": 204,
+      "seconds": 3.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 401,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 401,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 401,
+      "seconds": 1.562,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.5,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/inventory/{owned-id}",
+      "status": 404,
+      "seconds": 0.078,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.157,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.203,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/favorites",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/history",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/weekly-plan/recipes",
+      "status": 200,
+      "seconds": 0.078,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/weekly-plan?weekStart=2026-11-23",
+      "status": 200,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/favorites",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/history",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/recipes/generate",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/recipes/{owned-id}",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/history",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.079,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    }
+  ],
+  "checks": [
+    {
+      "name": "public source identity and API schema",
+      "passed": true
+    },
+    {
+      "name": "manual quantity edit preserves item identity and persists",
+      "passed": true
+    },
+    {
+      "name": "manual quantity restore preserves all inventory records",
+      "passed": true
+    },
+    {
+      "name": "explicit zero edit is retained accurately",
+      "passed": true
+    },
+    {
+      "name": "shopping amount replacement updates one owned row",
+      "passed": true
+    },
+    {
+      "name": "returning sign-in preserves measured inventory",
+      "passed": true
+    },
+    {
+      "name": "password rotation revokes old tokens and preserves records",
+      "passed": true
+    },
+    {
+      "name": "second account has no foreign stock",
+      "passed": true
+    },
+    {
+      "name": "foreign removal leaves owner stock unchanged",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: all five mood controls are available",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: actual UI generation observes expected source",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: actual UI generation returns complete recipes",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: wheel choices equal every displayed recipe",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: completion notice survives navigation with its batch",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: wheel chooses a member of current results",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: selected recipe detail opens with estimates and closes",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: recipe controls fit 360px",
+      "passed": false
+    },
+    {
+      "name": "Normal with 14 measured pantry entries browser flow completes on the intended target",
+      "passed": false
+    }
+  ],
+  "generations": [
+    {
+      "scenario": "Normal with 14 measured pantry entries",
+      "kind": "normal",
+      "status": 200,
+      "seconds": 26.38,
+      "recipes": [
+        {
+          "id": "a2b593a1f7e44c0592b8c4550c4227b0",
+          "title": "Baked Salmon with Tomato",
+          "ingredients": [
+            "salmon",
+            "tomato",
+            "olive oil",
+            "salt"
+          ],
+          "ingredientAmounts": [
+            "200 g",
+            "2 pcs",
+            "20 ml",
+            "5 g"
+          ],
+          "steps": [
+            "Preheat oven to 200°C",
+            "Season salmon with salt",
+            "Drizzle olive oil over salmon and tomato",
+            "Bake for 12 minutes or until salmon reaches 63°C",
+            "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+            "Serve hot"
+          ],
+          "cookingMinutes": 15,
+          "caloriesPerServing": 240,
+          "servings": 2
+        },
+        {
+          "id": "7c8c1d21165d4c2b8b158eaa30639989",
+          "title": "Yogurt and Strawberry Parfait",
+          "ingredients": [
+            "yogurt",
+            "strawberry",
+            "oats"
+          ],
+          "ingredientAmounts": [
+            "150 g",
+            "100 g",
+            "20 g"
+          ],
+          "steps": [
+            "Layer yogurt, strawberry, and oats in a bowl",
+            "Repeat layers two more times",
+            "Serve chilled"
+          ],
+          "cookingMinutes": 5,
+          "caloriesPerServing": 150,
+          "servings": 1
+        },
+        {
+          "id": "bce8644391be4c9aa04dd620936eb236",
+          "title": "Grilled Chicken and Spinach",
+          "ingredients": [
+            "chicken breast",
+            "spinach",
+            "olive oil",
+            "salt"
+          ],
+          "ingredientAmounts": [
+            "200 g",
+            "100 g",
+            "15 ml",
+            "5 g"
+          ],
+          "steps": [
+            "Preheat grill to medium-high heat",
+            "Season chicken with salt",
+            "Drizzle olive oil over chicken and spinach",
+            "Grill for 6 minutes per side or until chicken reaches 74°C",
+            "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+            "Serve hot"
+          ],
+          "cookingMinutes": 15,
+          "caloriesPerServing": 260,
+          "servings": 2
+        },
+        {
+          "id": "4ba779904c67471a981133d5e4b4fe25",
+          "title": "Tomato and Onion Fried Rice",
+          "ingredients": [
+            "rice",
+            "tomato",
+            "onion",
+            "olive oil",
+            "salt"
+          ],
+          "ingredientAmounts": [
+            "200 g",
+            "1 pcs",
+            "1 pcs",
+            "15 ml",
+            "5 g"
+          ],
+          "steps": [
+            "Heat olive oil in a pan over medium heat",
+            "Add diced onion and cook until softened",
+            "Add diced tomato and cook for 2 minutes",
+            "Add cooked rice and stir-fry for 2 minutes",
+            "Season with salt to taste"
+          ],
+          "cookingMinutes": 10,
+          "caloriesPerServing": 320,
+          "servings": 2
+        },
+        {
+          "id": "cf6634d7617c4adaa11d965b607580b5",
+          "title": "Baked Potato with Yogurt and Chives",
+          "ingredients": [
+            "potato",
+            "yogurt",
+            "onion",
+            "olive oil",
+            "salt"
+          ],
+          "ingredientAmounts": [
+            "200 g",
+            "50 g",
+            "1 pcs",
+            "10 ml",
+            "5 g"
+          ],
+          "steps": [
+            "Preheat oven to 200°C",
+            "Poke holes in potato and bake for 45 minutes or until tender",
+            "Mix yogurt with diced onion and a pinch of salt",
+            "Serve yogurt mixture over baked potato",
+            "Drizzle with olive oil"
+          ],
+          "cookingMinutes": 50,
+          "caloriesPerServing": 220,
+          "servings": 1
+        },
+        {
+          "id": "4180ddc364fc4393b3862ae0130b688c",
+          "title": "Baked Chicken and Potato",
+          "ingredients": [
+            "chicken breast",
+            "potato",
+            "onion",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "400 g",
+            "300 g",
+            "1 pcs",
+            "5 g",
+            "20 ml"
+          ],
+          "steps": [
+            "Preheat oven to 200°C",
+            "Cut potato into wedges",
+            "Season chicken with salt",
+            "Bake chicken and potato for 30 minutes",
+            "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+            "Serve with onion"
+          ],
+          "cookingMinutes": 40,
+          "caloriesPerServing": 420,
+          "servings": 4
+        },
+        {
+          "id": "43aa087e796f40fdbdc8a41c5685e4d1",
+          "title": "Grilled Salmon with Spinach",
+          "ingredients": [
+            "salmon",
+            "spinach",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "200 g",
+            "100 g",
+            "5 g",
+            "15 ml"
+          ],
+          "steps": [
+            "Preheat grill to 180°C",
+            "Season salmon with salt",
+            "Grill salmon for 10 minutes",
+            "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+            "Serve with spinach",
+            "Drizzle with olive oil"
+          ],
+          "cookingMinutes": 20,
+          "caloriesPerServing": 240,
+          "servings": 2
+        },
+        {
+          "id": "30a3589479ca4008b082232290a2afdd",
+          "title": "Egg and Onion Frittata",
+          "ingredients": [
+            "egg",
+            "onion",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "4 pcs",
+            "1 pcs",
+            "5 g",
+            "10 ml"
+          ],
+          "steps": [
+            "Preheat oven to 180°C",
+            "Chop onion",
+            "Whisk eggs with salt",
+            "Pour egg mixture into a greased pan",
+            "Bake for 20 minutes"
+          ],
+          "cookingMinutes": 30,
+          "caloriesPerServing": 200,
+          "servings": 4
+        },
+        {
+          "id": "0de62bf90da14fab8d4d5eb86e9a2f95",
+          "title": "Oatmeal with Strawberry and Yogurt",
+          "ingredients": [
+            "oats",
+            "strawberry",
+            "yogurt",
+            "milk"
+          ],
+          "ingredientAmounts": [
+            "100 g",
+            "100 g",
+            "100 g",
+            "200 ml"
+          ],
+          "steps": [
+            "Cook oats with milk",
+            "Add strawberry and yogurt",
+            "Stir well",
+            "Serve warm",
+            "Enjoy"
+          ],
+          "cookingMinutes": 15,
+          "caloriesPerServing": 250,
+          "servings": 2
+        },
+        {
+          "id": "fa17ee0d8c7d4665809a80ee6340f1e3",
+          "title": "Chicken and Rice Bowl",
+          "ingredients": [
+            "chicken breast",
+            "rice",
+            "onion",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "200 g",
+            "150 g",
+            "1 pcs",
+            "5 g",
+            "15 ml"
+          ],
+          "steps": [
+            "Cook rice",
+            "Grill chicken with salt",
+            "Chop onion",
+            "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+            "Serve chicken with rice and onion",
+            "Drizzle with olive oil"
+          ],
+          "cookingMinutes": 30,
+          "caloriesPerServing": 380,
+          "servings": 2
+        },
+        {
+          "id": "10383e08d0474886acecbb956c5bcd3f",
+          "title": "Baked Egg and Tomato",
+          "ingredients": [
+            "egg",
+            "tomato",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "2 pcs",
+            "1 pcs",
+            "5 g",
+            "10 ml"
+          ],
+          "steps": [
+            "Preheat oven to 180°C",
+            "Cut tomato into slices",
+            "Whisk eggs with salt",
+            "Pour egg mixture into a greased pan",
+            "Bake for 20 minutes"
+          ],
+          "cookingMinutes": 30,
+          "caloriesPerServing": 180,
+          "servings": 2
+        },
+        {
+          "id": "a6f5dff78f1944afaf58bda19121a2e0",
+          "title": "Grilled Chicken and Spinach",
+          "ingredients": [
+            "chicken breast",
+            "spinach",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "200 g",
+            "100 g",
+            "5 g",
+            "20 ml"
+          ],
+          "steps": [
+            "Preheat grill to 200°C",
+            "Season chicken with salt",
+            "Grill chicken for 6 minutes per side",
+            "Add spinach to grill for 1 minute",
+            "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+            "Serve chicken with spinach"
+          ],
+          "cookingMinutes": 15,
+          "caloriesPerServing": 320,
+          "servings": 2
+        },
+        {
+          "id": "eec627560c1a40f585ecbe2fdf46be55",
+          "title": "Baked Salmon and Potato",
+          "ingredients": [
+            "salmon",
+            "potato",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "150 g",
+            "200 g",
+            "5 g",
+            "20 ml"
+          ],
+          "steps": [
+            "Preheat oven to 200°C",
+            "Slice potato into 1cm thick rounds",
+            "Bake potato for 15 minutes",
+            "Season salmon with salt",
+            "Bake salmon for 10 minutes",
+            "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F)."
+          ],
+          "cookingMinutes": 25,
+          "caloriesPerServing": 400,
+          "servings": 2
+        },
+        {
+          "id": "99473425fd8f49a6bcb4c8183e5b8e11",
+          "title": "Spinach and Strawberry Salad",
+          "ingredients": [
+            "spinach",
+            "strawberry",
+            "yogurt",
+            "salt"
+          ],
+          "ingredientAmounts": [
+            "100 g",
+            "100 g",
+            "50 g",
+            "2 g"
+          ],
+          "steps": [
+            "Wash and chop spinach",
+            "Hull and slice strawberries",
+            "Mix yogurt with salt",
+            "Combine spinach, strawberries, and yogurt"
+          ],
+          "cookingMinutes": 10,
+          "caloriesPerServing": 120,
+          "servings": 2
+        },
+        {
+          "id": "3af29b406bc6485ea96081741a430e76",
+          "title": "Chicken and Rice Bowl",
+          "ingredients": [
+            "chicken breast",
+            "rice",
+            "onion",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "150 g",
+            "150 g",
+            "1 pcs",
+            "20 ml"
+          ],
+          "steps": [
+            "Cook rice according to package",
+            "Dice onion and sauté in olive oil",
+            "Grill chicken for 6 minutes per side",
+            "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+            "Serve chicken on top of rice and onion"
+          ],
+          "cookingMinutes": 20,
+          "caloriesPerServing": 420,
+          "servings": 2
+        },
+        {
+          "id": "a1176b5451154c69b9d2aec4d5412118",
+          "title": "Strawberry Oat Parfait",
+          "ingredients": [
+            "strawberry",
+            "oats",
+            "yogurt",
+            "milk"
+          ],
+          "ingredientAmounts": [
+            "100 g",
+            "50 g",
+            "50 g",
+            "50 ml"
+          ],
+          "steps": [
+            "Layer oats, strawberries, and yogurt in a bowl",
+            "Drizzle with milk",
+            "Repeat layers one more time",
+            "Serve chilled"
+          ],
+          "cookingMinutes": 10,
+          "caloriesPerServing": 200,
+          "servings": 1
+        },
+        {
+          "id": "d5721d9a298844b2bce74644bf516930",
+          "title": "Egg and Spinach Scramble",
+          "ingredients": [
+            "egg",
+            "spinach",
+            "salt",
+            "olive oil"
+          ],
+          "ingredientAmounts": [
+            "2 pcs",
+            "50 g",
+            "2 g",
+            "10 ml"
+          ],
+          "steps": [
+            "Beat eggs with salt",
+            "Heat olive oil in a pan",
+            "Add spinach to pan and cook until wilted",
+            "Pour in eggs and scramble"
+          ],
+          "cookingMinutes": 10,
+          "caloriesPerServing": 180,
+          "servings": 1
+        }
+      ],
+      "browser": {
+        "target_kind": "actual_production",
+        "status": 200,
+        "seconds": 26.380240999999998,
+        "recipes": [
+          {
+            "id": "a2b593a1f7e44c0592b8c4550c4227b0",
+            "title": "Baked Salmon with Tomato",
+            "ingredients": [
+              "salmon",
+              "tomato",
+              "olive oil",
+              "salt"
+            ],
+            "ingredientAmounts": [
+              "200 g",
+              "2 pcs",
+              "20 ml",
+              "5 g"
+            ],
+            "steps": [
+              "Preheat oven to 200°C",
+              "Season salmon with salt",
+              "Drizzle olive oil over salmon and tomato",
+              "Bake for 12 minutes or until salmon reaches 63°C",
+              "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+              "Serve hot"
+            ],
+            "cookingMinutes": 15,
+            "caloriesPerServing": 240,
+            "servings": 2
+          },
+          {
+            "id": "7c8c1d21165d4c2b8b158eaa30639989",
+            "title": "Yogurt and Strawberry Parfait",
+            "ingredients": [
+              "yogurt",
+              "strawberry",
+              "oats"
+            ],
+            "ingredientAmounts": [
+              "150 g",
+              "100 g",
+              "20 g"
+            ],
+            "steps": [
+              "Layer yogurt, strawberry, and oats in a bowl",
+              "Repeat layers two more times",
+              "Serve chilled"
+            ],
+            "cookingMinutes": 5,
+            "caloriesPerServing": 150,
+            "servings": 1
+          },
+          {
+            "id": "bce8644391be4c9aa04dd620936eb236",
+            "title": "Grilled Chicken and Spinach",
+            "ingredients": [
+              "chicken breast",
+              "spinach",
+              "olive oil",
+              "salt"
+            ],
+            "ingredientAmounts": [
+              "200 g",
+              "100 g",
+              "15 ml",
+              "5 g"
+            ],
+            "steps": [
+              "Preheat grill to medium-high heat",
+              "Season chicken with salt",
+              "Drizzle olive oil over chicken and spinach",
+              "Grill for 6 minutes per side or until chicken reaches 74°C",
+              "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+              "Serve hot"
+            ],
+            "cookingMinutes": 15,
+            "caloriesPerServing": 260,
+            "servings": 2
+          },
+          {
+            "id": "4ba779904c67471a981133d5e4b4fe25",
+            "title": "Tomato and Onion Fried Rice",
+            "ingredients": [
+              "rice",
+              "tomato",
+              "onion",
+              "olive oil",
+              "salt"
+            ],
+            "ingredientAmounts": [
+              "200 g",
+              "1 pcs",
+              "1 pcs",
+              "15 ml",
+              "5 g"
+            ],
+            "steps": [
+              "Heat olive oil in a pan over medium heat",
+              "Add diced onion and cook until softened",
+              "Add diced tomato and cook for 2 minutes",
+              "Add cooked rice and stir-fry for 2 minutes",
+              "Season with salt to taste"
+            ],
+            "cookingMinutes": 10,
+            "caloriesPerServing": 320,
+            "servings": 2
+          },
+          {
+            "id": "cf6634d7617c4adaa11d965b607580b5",
+            "title": "Baked Potato with Yogurt and Chives",
+            "ingredients": [
+              "potato",
+              "yogurt",
+              "onion",
+              "olive oil",
+              "salt"
+            ],
+            "ingredientAmounts": [
+              "200 g",
+              "50 g",
+              "1 pcs",
+              "10 ml",
+              "5 g"
+            ],
+            "steps": [
+              "Preheat oven to 200°C",
+              "Poke holes in potato and bake for 45 minutes or until tender",
+              "Mix yogurt with diced onion and a pinch of salt",
+              "Serve yogurt mixture over baked potato",
+              "Drizzle with olive oil"
+            ],
+            "cookingMinutes": 50,
+            "caloriesPerServing": 220,
+            "servings": 1
+          },
+          {
+            "id": "4180ddc364fc4393b3862ae0130b688c",
+            "title": "Baked Chicken and Potato",
+            "ingredients": [
+              "chicken breast",
+              "potato",
+              "onion",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "400 g",
+              "300 g",
+              "1 pcs",
+              "5 g",
+              "20 ml"
+            ],
+            "steps": [
+              "Preheat oven to 200°C",
+              "Cut potato into wedges",
+              "Season chicken with salt",
+              "Bake chicken and potato for 30 minutes",
+              "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+              "Serve with onion"
+            ],
+            "cookingMinutes": 40,
+            "caloriesPerServing": 420,
+            "servings": 4
+          },
+          {
+            "id": "43aa087e796f40fdbdc8a41c5685e4d1",
+            "title": "Grilled Salmon with Spinach",
+            "ingredients": [
+              "salmon",
+              "spinach",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "200 g",
+              "100 g",
+              "5 g",
+              "15 ml"
+            ],
+            "steps": [
+              "Preheat grill to 180°C",
+              "Season salmon with salt",
+              "Grill salmon for 10 minutes",
+              "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F).",
+              "Serve with spinach",
+              "Drizzle with olive oil"
+            ],
+            "cookingMinutes": 20,
+            "caloriesPerServing": 240,
+            "servings": 2
+          },
+          {
+            "id": "30a3589479ca4008b082232290a2afdd",
+            "title": "Egg and Onion Frittata",
+            "ingredients": [
+              "egg",
+              "onion",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "4 pcs",
+              "1 pcs",
+              "5 g",
+              "10 ml"
+            ],
+            "steps": [
+              "Preheat oven to 180°C",
+              "Chop onion",
+              "Whisk eggs with salt",
+              "Pour egg mixture into a greased pan",
+              "Bake for 20 minutes"
+            ],
+            "cookingMinutes": 30,
+            "caloriesPerServing": 200,
+            "servings": 4
+          },
+          {
+            "id": "0de62bf90da14fab8d4d5eb86e9a2f95",
+            "title": "Oatmeal with Strawberry and Yogurt",
+            "ingredients": [
+              "oats",
+              "strawberry",
+              "yogurt",
+              "milk"
+            ],
+            "ingredientAmounts": [
+              "100 g",
+              "100 g",
+              "100 g",
+              "200 ml"
+            ],
+            "steps": [
+              "Cook oats with milk",
+              "Add strawberry and yogurt",
+              "Stir well",
+              "Serve warm",
+              "Enjoy"
+            ],
+            "cookingMinutes": 15,
+            "caloriesPerServing": 250,
+            "servings": 2
+          },
+          {
+            "id": "fa17ee0d8c7d4665809a80ee6340f1e3",
+            "title": "Chicken and Rice Bowl",
+            "ingredients": [
+              "chicken breast",
+              "rice",
+              "onion",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "200 g",
+              "150 g",
+              "1 pcs",
+              "5 g",
+              "15 ml"
+            ],
+            "steps": [
+              "Cook rice",
+              "Grill chicken with salt",
+              "Chop onion",
+              "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+              "Serve chicken with rice and onion",
+              "Drizzle with olive oil"
+            ],
+            "cookingMinutes": 30,
+            "caloriesPerServing": 380,
+            "servings": 2
+          },
+          {
+            "id": "10383e08d0474886acecbb956c5bcd3f",
+            "title": "Baked Egg and Tomato",
+            "ingredients": [
+              "egg",
+              "tomato",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "2 pcs",
+              "1 pcs",
+              "5 g",
+              "10 ml"
+            ],
+            "steps": [
+              "Preheat oven to 180°C",
+              "Cut tomato into slices",
+              "Whisk eggs with salt",
+              "Pour egg mixture into a greased pan",
+              "Bake for 20 minutes"
+            ],
+            "cookingMinutes": 30,
+            "caloriesPerServing": 180,
+            "servings": 2
+          },
+          {
+            "id": "a6f5dff78f1944afaf58bda19121a2e0",
+            "title": "Grilled Chicken and Spinach",
+            "ingredients": [
+              "chicken breast",
+              "spinach",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "200 g",
+              "100 g",
+              "5 g",
+              "20 ml"
+            ],
+            "steps": [
+              "Preheat grill to 200°C",
+              "Season chicken with salt",
+              "Grill chicken for 6 minutes per side",
+              "Add spinach to grill for 1 minute",
+              "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+              "Serve chicken with spinach"
+            ],
+            "cookingMinutes": 15,
+            "caloriesPerServing": 320,
+            "servings": 2
+          },
+          {
+            "id": "eec627560c1a40f585ecbe2fdf46be55",
+            "title": "Baked Salmon and Potato",
+            "ingredients": [
+              "salmon",
+              "potato",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "150 g",
+              "200 g",
+              "5 g",
+              "20 ml"
+            ],
+            "steps": [
+              "Preheat oven to 200°C",
+              "Slice potato into 1cm thick rounds",
+              "Bake potato for 15 minutes",
+              "Season salmon with salt",
+              "Bake salmon for 10 minutes",
+              "Before serving fish, use a food thermometer to verify an internal temperature of at least 63 C (145 F)."
+            ],
+            "cookingMinutes": 25,
+            "caloriesPerServing": 400,
+            "servings": 2
+          },
+          {
+            "id": "99473425fd8f49a6bcb4c8183e5b8e11",
+            "title": "Spinach and Strawberry Salad",
+            "ingredients": [
+              "spinach",
+              "strawberry",
+              "yogurt",
+              "salt"
+            ],
+            "ingredientAmounts": [
+              "100 g",
+              "100 g",
+              "50 g",
+              "2 g"
+            ],
+            "steps": [
+              "Wash and chop spinach",
+              "Hull and slice strawberries",
+              "Mix yogurt with salt",
+              "Combine spinach, strawberries, and yogurt"
+            ],
+            "cookingMinutes": 10,
+            "caloriesPerServing": 120,
+            "servings": 2
+          },
+          {
+            "id": "3af29b406bc6485ea96081741a430e76",
+            "title": "Chicken and Rice Bowl",
+            "ingredients": [
+              "chicken breast",
+              "rice",
+              "onion",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "150 g",
+              "150 g",
+              "1 pcs",
+              "20 ml"
+            ],
+            "steps": [
+              "Cook rice according to package",
+              "Dice onion and sauté in olive oil",
+              "Grill chicken for 6 minutes per side",
+              "Before serving poultry, use a food thermometer in the thickest part to verify at least 74 C (165 F); browning alone does not establish doneness.",
+              "Serve chicken on top of rice and onion"
+            ],
+            "cookingMinutes": 20,
+            "caloriesPerServing": 420,
+            "servings": 2
+          },
+          {
+            "id": "a1176b5451154c69b9d2aec4d5412118",
+            "title": "Strawberry Oat Parfait",
+            "ingredients": [
+              "strawberry",
+              "oats",
+              "yogurt",
+              "milk"
+            ],
+            "ingredientAmounts": [
+              "100 g",
+              "50 g",
+              "50 g",
+              "50 ml"
+            ],
+            "steps": [
+              "Layer oats, strawberries, and yogurt in a bowl",
+              "Drizzle with milk",
+              "Repeat layers one more time",
+              "Serve chilled"
+            ],
+            "cookingMinutes": 10,
+            "caloriesPerServing": 200,
+            "servings": 1
+          },
+          {
+            "id": "d5721d9a298844b2bce74644bf516930",
+            "title": "Egg and Spinach Scramble",
+            "ingredients": [
+              "egg",
+              "spinach",
+              "salt",
+              "olive oil"
+            ],
+            "ingredientAmounts": [
+              "2 pcs",
+              "50 g",
+              "2 g",
+              "10 ml"
+            ],
+            "steps": [
+              "Beat eggs with salt",
+              "Heat olive oil in a pan",
+              "Add spinach to pan and cook until wilted",
+              "Pour in eggs and scramble"
+            ],
+            "cookingMinutes": 10,
+            "caloriesPerServing": 180,
+            "servings": 1
+          }
+        ],
+        "incomplete": true,
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/sessions",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/profile/preferences",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/shopping-items",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/inventory",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/favorites",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/history",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "POST",
+            "path": "/api/recipes/generate",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/recipes/{owned-id}",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/history",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          }
+        ],
+        "checks": [
+          {
+            "name": "all five mood controls are available",
+            "passed": true
+          },
+          {
+            "name": "actual UI generation observes expected source",
+            "passed": true
+          },
+          {
+            "name": "actual UI generation returns complete recipes",
+            "passed": true
+          },
+          {
+            "name": "wheel choices equal every displayed recipe",
+            "passed": true
+          },
+          {
+            "name": "completion notice survives navigation with its batch",
+            "passed": true
+          },
+          {
+            "name": "wheel chooses a member of current results",
+            "passed": true
+          },
+          {
+            "name": "selected recipe detail opens with estimates and closes",
+            "passed": true
+          },
+          {
+            "name": "recipe controls fit 360px",
+            "passed": false
+          }
+        ],
+        "viewed_recipe_ids": [
+          "bce8644391be4c9aa04dd620936eb236"
+        ],
+        "successful": false,
+        "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+        "error": {
+          "stage": "responsive-accessibility",
+          "type": "Error",
+          "message": "Production browser check failed; authentication values were not exported."
+        }
+      },
+      "inventory_unchanged": true,
+      "preferences_unchanged": true
+    }
+  ],
+  "external_generation_requests": 1,
+  "generation_request_unit": "Public feature API invocations; a normal/Quick invocation may fan out to parallel provider calls",
+  "manual_recipe_review_pending": true,
+  "automated_checks_passed": false,
+  "failure": {
+    "type": "AssertionError",
+    "message": "Failed live check: Normal with 14 measured pantry entries browser flow completes on the intended target"
+  },
+  "completed_at_utc": "2026-11-28T21:39:03.825513+00:00"
+}
