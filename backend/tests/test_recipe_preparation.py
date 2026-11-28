@@ -1,0 +1,116 @@
+"""Real 6ba6abc recipe-content regressions; no live provider/food-safety certification."""
+import json
+from pathlib import Path
+
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import func, select
+
+from fridgely_recipes.service import RecipeError, validate_batch
+from fridgely_recipes.storage import Recipe
+from test_cloudflare_recipe_provider import RECIPE, cloudflare_host, cloudflare_result, sign_in
+
+SAMPLES = json.loads((Path(__file__).parent/'fixtures/live-preparation-6ba6abc.json').read_text())
+
+
+@pytest.mark.parametrize('name', list(SAMPLES['bad']))
+def test_actual_incomplete_preparation_is_not_presented_as_a_complete_recipe(name):
+    with pytest.raises(RecipeError) as failure:
+        validate_batch([SAMPLES['bad'][name]], ())
+    assert failure.value.status == 502
+
+
+def test_curation_retains_every_complete_choice_without_inventing_salt_or_a_cooking_step():
+    good = [{**RECIPE, 'title': f'Complete rice choice {i}'} for i in range(9)]
+    result = validate_batch([*good, *SAMPLES['bad'].values()], (), curate=True)
+    assert [r.title for r in result] == [r['title'] for r in good]
+    for recipe in result:
+        assert recipe.ingredients == RECIPE['ingredients']
+        assert recipe.ingredientAmounts == RECIPE['ingredientAmounts']
+        assert recipe.steps == RECIPE['steps']
+
+
+def test_all_incomplete_preparations_fail_without_storing_or_changing_stock(cloudflare_host):
+    cloudflare_host.respond = lambda: cloudflare_result({'recipes': list(SAMPLES['bad'].values())})
+    app = cloudflare_host.new_app()
+    with TestClient(app) as client:
+        headers = sign_in(client)
+        stock = client.get('/api/inventory', headers=headers).json()
+        response = client.post('/api/recipes/generate', headers=headers, json={})
+        assert response.status_code == 502
+        assert client.get('/api/inventory', headers=headers).json() == stock
+        assert client.get('/api/history', headers=headers).json() == []
+        with app.state.sessions() as session:
+            assert session.scalar(select(func.count()).select_from(Recipe)) == 0
+
+
+@pytest.mark.parametrize('name', list(SAMPLES['valid']))
+def test_actual_explicit_cooking_and_cut_preparation_remain_usable(name):
+    candidate = SAMPLES['valid'][name]
+    recipe, = validate_batch([candidate], ())
+    assert recipe.ingredients == candidate['ingredients']
+    assert recipe.ingredientAmounts == candidate['ingredientAmounts']
+    assert all(step in recipe.steps for step in candidate['steps'])
+
+
+def test_heating_only_one_of_two_raw_proteins_is_not_enough():
+    candidate = {**RECIPE, 'ingredients': ['chicken','fish','salt'],
+        'ingredientAmounts': ['200 g','1 pcs','2 g'],
+        'steps': ['Grill the chicken for 20 minutes.', 'Season the fish.', 'Serve.']}
+    with pytest.raises(RecipeError):
+        validate_batch([candidate], ())
+
+
+def test_generic_bake_step_after_placing_fish_remains_a_valid_preparation():
+    candidate = {**RECIPE, 'ingredients': ['fish','salt'], 'ingredientAmounts': ['1 pcs','2 g'],
+        'steps': ['Place the fish in a baking dish.','Bake for 20 minutes.','Serve.']}
+    recipe, = validate_batch([candidate], ())
+    assert all(step in recipe.steps for step in candidate['steps'])
+    assert any('thermometer' in step for step in recipe.steps)
+
+
+def test_cutting_a_different_ingredient_does_not_prepare_the_potatoes():
+    candidate = {**RECIPE, 'ingredients': ['potatoes','tomatoes'], 'ingredientAmounts': ['200 g','100 g'],
+        'cookingMinutes': 12, 'steps': ['Slice the tomatoes.', 'Bake the potatoes for 10 minutes.', 'Serve together.']}
+    with pytest.raises(RecipeError):
+        validate_batch([candidate], ())
+
+
+@pytest.mark.parametrize('steps', [
+    ['Slice the potatoes thinly.','Bake for 10 minutes.'],
+    ['Microwave the potatoes until tender.','Let stand for 2 minutes.'],
+])
+def test_explicit_fast_potato_preparation_is_not_discarded(steps):
+    candidate = {**RECIPE, 'ingredients': ['potatoes'], 'ingredientAmounts': ['200 g'],
+        'cookingMinutes': 15, 'steps': steps}
+    recipe, = validate_batch([candidate], ())
+    assert recipe.steps == steps
+
+
+def test_raw_stock_cannot_be_relabelled_precooked_in_a_step_to_hide_preparation_time():
+    candidate = {**RECIPE, 'ingredients': ['potatoes'], 'ingredientAmounts': ['200 g'],
+        'cookingMinutes': 12, 'steps': ['Use cooked potatoes.','Bake for 10 minutes.']}
+    with pytest.raises(RecipeError):
+        validate_batch([candidate], ())
+
+
+@pytest.mark.parametrize('ingredient', ['cooked chicken','canned fish'])
+def test_explicit_ready_to_eat_protein_does_not_need_an_invented_heating_step(ingredient):
+    candidate = {**RECIPE, 'ingredients': [ingredient,'tomato'], 'ingredientAmounts': ['100 g','1 pcs'],
+        'steps': ['Slice the tomato.','Combine ingredients and serve chilled.']}
+    recipe, = validate_batch([candidate], ())
+    assert recipe.steps == candidate['steps']
+
+
+def test_temperature_check_or_a_negated_cooking_instruction_is_not_a_heating_step():
+    candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['1 pcs'],
+        'steps': ['Never cook the fish.','Check 63 C with a thermometer.','Serve.']}
+    with pytest.raises(RecipeError):
+        validate_batch([candidate], ())
+
+
+def test_preheating_an_empty_grill_is_not_cooking_the_fish():
+    candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['1 pcs'],
+        'steps': ['Preheat the grill.','Season the fish.','Check 63 C with a thermometer.','Serve.']}
+    with pytest.raises(RecipeError):
+        validate_batch([candidate], ())
