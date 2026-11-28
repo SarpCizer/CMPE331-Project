@@ -163,3 +163,19 @@ def test_a_shared_generic_cooking_step_can_apply_to_both_named_proteins():
                   'Bake for 25 minutes.', 'Serve.']}
     recipe, = validate_batch([candidate], (), curate=True)
     assert all(step in recipe.steps for step in candidate['steps'])
+
+
+@pytest.mark.parametrize('instruction,omitted', [
+    ("Don't add salt.",True),
+    ("Salt isn't needed.",True),
+    ("Don't forget to add salt.",False),
+    ("Salt isn't optional.",False),
+])
+def test_contracted_omissions_and_positive_controls(instruction,omitted):
+    candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+        'steps': ['Bake the fish for 20 minutes.', instruction]}
+    if omitted:
+        recipe, = validate_batch([candidate], (), curate=True)
+        assert instruction in recipe.steps
+    else:
+        with pytest.raises(RecipeError):validate_batch([candidate], (), curate=True)
