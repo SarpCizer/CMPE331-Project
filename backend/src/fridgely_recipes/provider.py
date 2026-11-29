@@ -279,6 +279,23 @@ async def cancel_group_tasks(tasks):
     await asyncio.gather(*tasks, return_exceptions=True)
 
 
+def cloudflare_rejection_diagnostic(response):
+    """Retain a bounded numeric error code, never a body, URL or message."""
+    if len(response.content) > 16384:
+        return 'unknown', 'unknown'
+    try:
+        payload = response.json()
+    except (ValueError, RecursionError):
+        return 'unknown', 'unknown'
+    errors = payload.get('errors') if isinstance(payload, dict) else None
+    if not isinstance(errors, list) or not errors or not isinstance(errors[0], dict):
+        return 'unknown', 'unknown'
+    code = errors[0].get('code')
+    if type(code) is not int or not 1000 <= code <= 99999:
+        return 'unknown', 'unknown'
+    return code, {3036: 'daily_quota', 3040: 'capacity'}.get(code, 'other')
+
+
 class CloudflareRecipeProvider:
     def __init__(self, client: httpx.AsyncClient, *, account_id: str, api_token: str):
         self.client = client
@@ -339,7 +356,10 @@ class CloudflareRecipeProvider:
                 if error.response.status_code == 429:
                     # A quota/rate-limit response must not trigger an immediate
                     # retry burst against the same account.
-                    logging.getLogger(__name__).warning('Recipe group unavailable code=rate_limit')
+                    upstream_code, reason = cloudflare_rejection_diagnostic(error.response)
+                    logging.getLogger(__name__).warning(
+                        'Recipe group unavailable code=rate_limit upstream_code=%s reason=%s',
+                        upstream_code, reason)
                     return UNAVAILABLE_GROUP
                 if error.response.status_code < 500:
                     raise
