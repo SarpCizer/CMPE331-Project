@@ -17,9 +17,10 @@ MAX_PROVIDER_SECONDS = 28
 
 class RecipeCandidates(list):
     """Complete recipe records, plus a transport-completion flag (never a dose guess)."""
-    def __init__(self, recipes, *, incomplete=False):
+    def __init__(self, recipes, *, incomplete=False, distinct=False):
         super().__init__(recipes)
         self.incomplete = incomplete
+        self.distinct = distinct
 
 
 class RecipeError(Exception):
@@ -119,6 +120,9 @@ class RecipeGenerationService:
         limit = MOOD_MAX_MINUTES.get(data.mood)
         if limit is not None and any(recipe.cookingMinutes > limit for recipe in recipes):
             raise RecipeError(502, 'The recipe suggestions exceed your selected time limit. Please try again.')
+        if getattr(candidates, 'distinct', False):
+            from .distinct import distinct_recipes
+            recipes = distinct_recipes(recipes)
         await run_in_threadpool(self.insert_batch, owner_id, recipes)
         return RecipeCandidates(recipes, incomplete=getattr(candidates, "incomplete", False))
 

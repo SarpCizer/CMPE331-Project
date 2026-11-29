@@ -147,3 +147,21 @@ def test_title_only_padding_is_not_counted_as_distinct_recipes(gemini_host):
         response=client.post('/api/recipes/generate',headers=sign_in(client),json={})
         assert response.status_code==200,response.text
         assert len(response.json())==1
+
+
+@pytest.mark.parametrize('value',[[], {'t':'not a batch'}, {'recipes':None}])
+def test_compact_transport_does_not_relax_the_required_batch_root(gemini_host,value):
+    gemini_host.respond=lambda:answer(value)
+    with TestClient(gemini_host.new_app()) as client:
+        headers=sign_in(client)
+        response=client.post('/api/recipes/generate',headers=headers,json={})
+        assert response.status_code==502
+        assert client.get('/api/weekly-plan/recipes',headers=headers).json()==[]
+
+
+@pytest.mark.parametrize('groups',[None,[],[[]],['kiwi'],[[None]],[['']]])
+def test_malformed_dish_contract_stops_before_recipe_generation(gemini_host,groups):
+    gemini_host.respond=lambda:answer({'dishContract':{'title':'Kiwi Cake','essentialIngredientGroups':groups}})
+    with TestClient(gemini_host.new_app()) as client:
+        assert generate(client,sign_in(client)).status_code==502
+    assert len(gemini_host.requests)==1
