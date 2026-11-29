@@ -55,6 +55,23 @@ Render's free service sleeps after 15 minutes without traffic and can take about
 
 ## Recipe provider settings
 
+### Optional Gemini Free alternative
+
+After explicit owner acceptance of Google's unpaid-service data policy, use
+`RECIPE_PROVIDER=gemini` and the server-only `GEMINI_API_KEY`. The adapter uses
+`gemini-3.5-flash-lite`, one full-pantry JSON request and the existing recipe
+validation/persistence rules. Food constraints are sent without an account
+identity; personal/medical narratives must not be entered into food fields.
+
+Keep the Google project on Free and do not link billing or purchase credits.
+Create and enter the key privately, then store it directly in the existing Render
+service's Environment. Never place a key in chat, source, reports or frontend
+code. Preserve DATABASE_URL, JWT_SECRET and existing provider variables. Use
+**Save only** while preparing activation, then apply the accepted reviewed code
+and selected provider through the authorized deployment. Verify the actual
+deployed revision and real Normal/Quick generation before claiming completion.
+[Tests, real API checks and limitations](tests/gemini-provider.md).
+
 For a free deployment, use a Cloudflare Workers Free account. Open **Workers AI → Use REST API** to get the account ID and create a Workers AI API token limited to the selected account. In Render, set `RECIPE_PROVIDER=cloudflare`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN`. The adapter uses Llama 3.3 70B with JSON Mode. Workers Free includes 10,000 Neurons per day. Requests beyond the free allowance fail. Stay on Workers Free for this setup. [Token setup](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · [Free allowance](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Model](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/)
 
 ### Activate and verify Cloudflare
