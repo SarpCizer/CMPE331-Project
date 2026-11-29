@@ -103,12 +103,20 @@ def test_missing_gemini_key_never_uses_the_configured_other_provider_keys(gemini
 
 def test_gemini_preserves_requested_dish_and_per_recipe_weekly_portions(gemini_host):
     async def scenario():
-        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request:
-                (gemini_host.requests.append(request), completion([RECIPE]))[1])) as client:
+        def respond(request):
+            gemini_host.requests.append(request)
+            schema=json.loads(request.content)['generationConfig']['responseJsonSchema']
+            if 'dishContract' in schema['required']:
+                value={'dishContract':{'title':'Tomato rice','essentialIngredientGroups':[['rice'],['tomato']]}}
+                return httpx.Response(200,json={'candidates':[{'finishReason':'STOP',
+                    'content':{'parts':[{'text':json.dumps(value)}]}}]})
+            return completion([{**RECIPE,'servings':4}])
+        async with httpx.AsyncClient(transport=httpx.MockTransport(respond)) as client:
             rows = await configured_recipe_provider(client).generate(GenerationInput(
                 ('rice','tomato'), ('vegan',), ('peanut',), requested_dish='Tomato rice', requested_servings=4))
         assert rows
-        body = json.loads(gemini_host.requests[0].content)
+        assert len(gemini_host.requests)==2
+        body = json.loads(gemini_host.requests[1].content)
         data = json.loads(body['contents'][0]['parts'][0]['text'])
         assert data['requestedDish'] == 'Tomato rice' and data['requestedServings'] == 4
         assert body['generationConfig']['maxOutputTokens'] == 2400
@@ -116,7 +124,9 @@ def test_gemini_preserves_requested_dish_and_per_recipe_weekly_portions(gemini_h
 
 
 def test_gemini_keeps_more_than_six_valid_recipes_without_reasoning_text(gemini_host):
-    gemini_host.respond = lambda: completion([{**RECIPE,'title':f'Tomato rice variation {i}'} for i in range(9)],
+    preparations=['steam','bake','fry','grill','poach','roast','simmer','stew','broil']
+    gemini_host.respond = lambda: completion([{**RECIPE,'title':method+' tomato rice',
+        'steps':['Cook the rice.',f'Add tomato and {method} the rice.']} for method in preparations],
         extra_parts=[{'thought':True,'text':'private model reasoning, not JSON'}])
     with TestClient(gemini_host.new_app()) as client:
         headers = sign_in(client)
