@@ -20,6 +20,24 @@ def food_input(data):
     return json.dumps(body, ensure_ascii=False)
 
 
+def candidate_text(candidate):
+    if not isinstance(candidate, dict) or candidate.get('finishReason') != 'STOP':
+        return None
+    content = candidate.get('content')
+    if not isinstance(content, dict) or not isinstance(content.get('parts'), list):
+        return None
+    texts = []
+    for part in content['parts']:
+        if not isinstance(part, dict):
+            return None
+        if part.get('thought') is True:
+            continue
+        if not isinstance(part.get('text'), str):
+            return None
+        texts.append(part['text'])
+    return ''.join(texts)
+
+
 def gemini_candidates(response):
     if len(response.content) > 262144:
         return None
@@ -30,22 +48,8 @@ def gemini_candidates(response):
         candidates = payload.get('candidates')
         if not isinstance(candidates, list) or len(candidates) != 1:
             return None
-        candidate = candidates[0]
-        if not isinstance(candidate, dict) or candidate.get('finishReason') != 'STOP':
-            return None
-        content = candidate.get('content')
-        if not isinstance(content, dict) or not isinstance(content.get('parts'), list):
-            return None
-        texts = []
-        for part in content['parts']:
-            if not isinstance(part, dict):
-                return None
-            if part.get('thought') is True:
-                continue
-            if not isinstance(part.get('text'), str):
-                return None
-            texts.append(part['text'])
-        return recipe_batch(''.join(texts))
+        text = candidate_text(candidates[0])
+        return recipe_batch(text) if text is not None else None
     except (ValueError, AttributeError, RecursionError):
         return None
 

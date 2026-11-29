@@ -59,6 +59,7 @@ The new adapter was then exercised against real Gemini using a synthetic
 | --- | --- | --- | --- | --- |
 | Normal | One HTTP200 | 4 | 3.293s | Full pantry, known quantities, no fixed count |
 | Quick & Easy | One HTTP200 | 3 | 8.747s | Fish/peanut excluded; all accepted recipes <=20min |
+| Requested weekly dish | One HTTP200 | 1 | 5.053s | Tomato pasta, exactly four portions |
 
 Adapter SHA256 for both checks:
 `9e9d1e6f23f0effa6d514cd5c9905766db5d1d2d375f754f7777f65bc63c4cbc`.
@@ -67,6 +68,12 @@ preparation, raw-rice preparation/time, poultry/fish thermometer instructions,
 pantry compatibility and the Quick exclusions/time constraint. No blocking
 finding was identified in this bounded review; nutrition/time remain estimates.
 The observed counts are not an exhaustive enumeration of every possible dish.
+
+After these checks, response-envelope decoding was split into a small helper
+for maintainability. The outbound model, prompt, schema and request code are
+unchanged; the affected 20 Gemini cases were rerun on that refactor. The
+pre-deployment measurements keep their original file hash rather than being
+relabelled as a measurement of later source.
 
 These are real-provider **pre-deployment** checks without database writes, not
 proof that the Render site uses the new provider. Required CI, independent peer

@@ -67,3 +67,7 @@ e0f74ca469231b3a98320967ccc0daab79af25bc:docs/tests/evidence/review94-fafd3fd/me
 
 # Synthetic header-test signing value in the retained red commit; no external account/privilege.
 ab3e80c154e312dc831a6a824ca89633c69cdaf0:backend/tests/test_final_security.py:generic-api-key:67
+
+# Synthetic SQLite/MockTransport JWT fixture in the unmerged Groq RED commit.
+# Exact historical fingerprint only; see docs/tests/evidence/gemini-secret-triage.json.
+751586bc08f39a16e5f3576e2203b35d7a909633:backend/tests/test_groq_recipe_provider.py:generic-api-key:41
