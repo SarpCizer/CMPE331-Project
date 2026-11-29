@@ -1,4 +1,5 @@
 """Optional real-provider wire, exercised with synthetic transport only."""
+import asyncio
 import json
 from copy import deepcopy
 from types import SimpleNamespace
@@ -9,6 +10,8 @@ from fastapi.testclient import TestClient
 
 from fridgely_app import host
 from fridgely_app.database import make_engine, migrate
+from fridgely_recipes.provider import configured_recipe_provider
+from fridgely_recipes.service import GenerationInput
 from test_cloudflare_recipe_provider import RECIPE, PREFERENCES, sign_in
 
 
@@ -37,8 +40,9 @@ def groq_host(tmp_path, monkeypatch):
     engine = make_engine(database_url)
     migrate(engine)
     engine.dispose()
-    state.app = host.create_app(database_url=database_url,
+    state.new_app = lambda: host.create_app(database_url=database_url,
         jwt_secret='synthetic-groq-test-signing-secret-32bytes', frontend_dir=tmp_path)
+    state.app = state.new_app()
     return state
 
 
@@ -80,6 +84,11 @@ def test_groq_generates_persists_and_sends_full_measured_inventory_without_stock
     (lambda: httpx.Response(401, text='synthetic-groq-secret private auth'), 503),
     (lambda: httpx.Response(200, text='not json'), 502),
     (lambda: httpx.Response(200, json={'choices': []}), 502),
+    (lambda: httpx.Response(200, json={'choices': [None]}), 502),
+    (lambda: httpx.Response(200, json={'choices': [{'finish_reason': 'stop', 'message': None}]}), 502),
+    (lambda: httpx.Response(200, json={'choices': [{'finish_reason': 'stop', 'message': {'refusal': 'No'}}]}), 502),
+    (lambda: httpx.Response(200, json={'choices': [{'finish_reason': 'stop', 'message': {'content': {}}}]}), 502),
+    (lambda: httpx.Response(200, content=b' ' * 262145), 502),
     (lambda: completion([RECIPE], finish='length'), 502),
     (lambda: completion([RECIPE], finish='content_filter'), 502),
     (lambda: completion([{**RECIPE, 'steps': []}]), 502),
@@ -101,7 +110,32 @@ def test_groq_errors_are_atomic_private_and_never_trigger_another_provider(groq_
 
 def test_missing_groq_key_does_not_fall_back_to_paid_openai(groq_host, monkeypatch):
     monkeypatch.delenv('GROQ_API_KEY')
-    with TestClient(groq_host.app) as client:
+    with TestClient(groq_host.new_app()) as client:
         headers = sign_in(client)
         assert client.post('/api/recipes/generate', headers=headers, json={}).status_code == 503
     assert groq_host.requests == []
+
+
+def test_groq_preserves_requested_weekly_dish_and_individual_portions(groq_host):
+    async def scenario():
+        async with httpx.AsyncClient(transport=httpx.MockTransport(lambda request:
+                (groq_host.requests.append(request), completion([RECIPE]))[1])) as client:
+            data = GenerationInput(('rice', 'tomato'), ('vegan',), ('peanut',),
+                requested_dish='Tomato rice', requested_servings=4)
+            rows = await configured_recipe_provider(client).generate(data)
+        assert rows
+        body = json.loads(groq_host.requests[0].content)
+        prompt = json.loads(body['messages'][1]['content'])
+        assert prompt['requestedDish'] == 'Tomato rice' and prompt['requestedServings'] == 4
+        assert body['max_completion_tokens'] == 2400
+        assert 'exactly requestedServings' in body['messages'][0]['content']
+    asyncio.run(scenario())
+
+
+def test_groq_does_not_trim_large_valid_recipe_batches(groq_host):
+    groq_host.respond = lambda: completion([{**RECIPE, 'title': f'Tomato rice variation {i}'} for i in range(9)])
+    with TestClient(groq_host.app) as client:
+        headers = sign_in(client)
+        response = client.post('/api/recipes/generate', headers=headers, json={})
+        assert response.status_code == 200
+        assert len(response.json()) == 9

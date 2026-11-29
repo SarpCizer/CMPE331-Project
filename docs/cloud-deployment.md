@@ -55,6 +55,19 @@ Render's free service sleeps after 15 minutes without traffic and can take about
 
 ## Recipe provider settings
 
+### Optional Groq Free alternative
+
+An explicitly authorized alternative uses `RECIPE_PROVIDER=groq` and the
+server-only `GROQ_API_KEY`. It calls Groq's `openai/gpt-oss-120b` through one
+full-pantry request and keeps the existing recipe validation and persistence
+rules. No account identifiers, email or credentials are included in prompts.
+Keep the account on Free, add no payment method, enable Zero Data Retention in
+Groq's data controls, and enter the API key directly into Render Environment.
+Never paste a key into chat or source. Existing database/JWT/Cloudflare settings
+must be preserved. Activate only after independent code review and passing CI;
+then verify actual Normal and Quick & Easy recipes on the deployed revision.
+[Limits, tests and release boundaries](tests/groq-provider.md).
+
 For a free deployment, use a Cloudflare Workers Free account. Open **Workers AI → Use REST API** to get the account ID and create a Workers AI API token limited to the selected account. In Render, set `RECIPE_PROVIDER=cloudflare`, `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_AI_TOKEN`. The adapter uses Llama 3.3 70B with JSON Mode. Workers Free includes 10,000 Neurons per day. Requests beyond the free allowance fail. Stay on Workers Free for this setup. [Token setup](https://developers.cloudflare.com/workers-ai/get-started/rest-api/) · [Free allowance](https://developers.cloudflare.com/workers-ai/platform/pricing/) · [Model](https://developers.cloudflare.com/workers-ai/models/llama-3.3-70b-instruct-fp8-fast/)
 
 ### Activate and verify Cloudflare

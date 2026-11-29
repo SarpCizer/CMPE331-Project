@@ -451,6 +451,11 @@ def configured_recipe_provider(client: httpx.AsyncClient) -> RecipeProvider:
         token = os.getenv("CLOUDFLARE_AI_TOKEN", "").strip()
         if account_id and token:
             return CloudflareRecipeProvider(client, account_id=account_id, api_token=token)
+    elif provider == "groq":
+        from .groq import GroqRecipeProvider
+        key = os.getenv("GROQ_API_KEY", "").strip()
+        if key:
+            return GroqRecipeProvider(client, api_key=key)
     elif provider == "openai":
         key = os.getenv("OPENAI_API_KEY", "").strip()
         if key:

@@ -51,7 +51,7 @@ python -m uvicorn fridgely_app.host:create_app --factory --port 8000
 ```
 
 Open `http://127.0.0.1:8000`. Configure a server-side recipe provider for live
-generation. The setup supports [Cloudflare Workers AI Free or OpenAI](docs/cloud-deployment.md#recipe-provider-settings).
+generation. The setup supports [Cloudflare Workers AI Free, opt-in Groq Free or OpenAI](docs/cloud-deployment.md#recipe-provider-settings).
 Personal lists continue to work when recipe generation is unavailable.
 
 ## Verify
