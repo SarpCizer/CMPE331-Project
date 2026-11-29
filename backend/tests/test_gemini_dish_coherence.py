@@ -165,3 +165,43 @@ def test_malformed_dish_contract_stops_before_recipe_generation(gemini_host,grou
     with TestClient(gemini_host.new_app()) as client:
         assert generate(client,sign_in(client)).status_code==502
     assert len(gemini_host.requests)==1
+
+
+@pytest.mark.parametrize('accompaniment', [
+    'Serve with kiwi.', 'Serve warm with kiwi.', 'Serve the cake with kiwi.',
+    'Finally, serve warm with kiwi.',
+])
+def test_standalone_accompaniment_does_not_supply_requested_food_core(gemini_host, accompaniment):
+    row=dish()
+    row['steps']=['Mix flour, water and sugar into a batter.',
+        'Bake the batter in a cake pan for 30 minutes until set.',accompaniment]
+    install_replies(gemini_host,row)
+    with TestClient(gemini_host.new_app()) as client:
+        headers=sign_in(client)
+        response=generate(client,headers)
+        assert response.status_code==502,response.text
+        assert client.get('/api/weekly-plan',headers=headers,params={'weekStart':WEEK}).json()['entries']==[]
+        assert client.get('/api/weekly-plan/recipes',headers=headers).json()==[]
+
+
+@pytest.mark.parametrize('numeric_kind', ['duration','temperature'])
+def test_distinct_preparations_keep_meaningful_numeric_cooking_instructions(gemini_host,numeric_kind):
+    if numeric_kind=='duration':
+        names,amounts=['egg'],['1 pcs']
+        instructions=['Boil the egg in water for 6 minutes.','Boil the egg in water for 12 minutes.']
+    else:
+        names,amounts=['potatoes','butter','salt'],['250 g','10 g','1 g']
+        instructions=['Dice potatoes, mix with butter and salt and bake at 160 C until tender.',
+            'Dice potatoes, mix with butter and salt and bake at 200 C until tender.']
+    rows=[{'t':'Preparation '+str(i),'i':names,'a':amounts,'s':[step],'m':20,'k':200,'p':1}
+        for i,step in enumerate(instructions)]
+    gemini_host.respond=lambda:answer({'recipes':rows})
+    with TestClient(gemini_host.new_app()) as client:
+        headers=sign_in(client)
+        for name,q,u in [('egg',4,'pcs'),('potatoes',1,'kg'),('butter',100,'g'),('salt',10,'g')]:
+            assert client.post('/api/inventory',headers=headers,json={'name':name,'quantity':q,'unit':u}).status_code==201
+        before=client.get('/api/inventory',headers=headers).json()
+        response=client.post('/api/recipes/generate',headers=headers,json={})
+        assert response.status_code==200,response.text
+        assert [row['steps'][0] for row in response.json()]==instructions
+        assert client.get('/api/inventory',headers=headers).json()==before
