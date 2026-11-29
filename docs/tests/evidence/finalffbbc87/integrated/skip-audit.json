@@ -1,0 +1,10 @@
+{
+  "source_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "passed": 1175,
+  "skipped": 0,
+  "skipped_cases": {},
+  "require_no_skips": true,
+  "covered_by_other_run": [],
+  "uncovered_skips": 0,
+  "policy_passed": true
+}

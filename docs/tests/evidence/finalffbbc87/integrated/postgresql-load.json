@@ -1,0 +1,83 @@
+{
+  "started_utc": "2026-11-28T20:46:21.183785+00:00",
+  "revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "environment": "GitHub-Actions-Ubuntu-PostgreSQL17-one-worker",
+  "client": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "cpu_count": 4
+  },
+  "scenario": {
+    "users": 50,
+    "inventory_per_user": 100,
+    "configured_seconds": 300,
+    "measured_seconds": 300.865870619,
+    "think_seconds": 1,
+    "shopping_and_favorites": "empty owned collections",
+    "provider": "not called in measured loop"
+  },
+  "thresholds": {
+    "p95_ms_max": 500,
+    "error_rate_exclusive_max": 0.01
+  },
+  "overall": {
+    "requests": 52552,
+    "errors": 0,
+    "error_rate": 0.0,
+    "p95_ms": 117.9683999999952,
+    "max_ms": 563.5129390000202,
+    "mean_ms": 35.72519254370913,
+    "statuses": {
+      "200": 52552
+    }
+  },
+  "routes": {
+    "inventory": {
+      "requests": 13138,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p95_ms": 127.51448899996376,
+      "max_ms": 563.5129390000202,
+      "mean_ms": 38.33908241459907,
+      "statuses": {
+        "200": 13138
+      }
+    },
+    "profile": {
+      "requests": 13138,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p95_ms": 117.01732299991363,
+      "max_ms": 475.53555699994376,
+      "mean_ms": 36.45700267460784,
+      "statuses": {
+        "200": 13138
+      }
+    },
+    "shopping": {
+      "requests": 13138,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p95_ms": 121.15002600000935,
+      "max_ms": 349.70803399994566,
+      "mean_ms": 36.948486121708264,
+      "statuses": {
+        "200": 13138
+      }
+    },
+    "favorites": {
+      "requests": 13138,
+      "errors": 0,
+      "error_rate": 0.0,
+      "p95_ms": 102.97571500007052,
+      "max_ms": 353.5306720000335,
+      "mean_ms": 31.156198963921312,
+      "statuses": {
+        "200": 13138
+      }
+    }
+  },
+  "passed": true,
+  "interpretation": "Evidence for this named environment only; not a production or live-provider benchmark."
+}

@@ -1,0 +1,76 @@
+{
+  "revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "started_utc": "2026-11-28T20:51:40.059622+00:00",
+  "completed_utc": "2026-11-28T20:53:13.950538+00:00",
+  "client": {
+    "system": "Linux",
+    "architecture": "x86_64",
+    "python": "3.12.16",
+    "cpu_count": 4
+  },
+  "environment": "GitHub-Actions-Ubuntu-PostgreSQL17-one-worker-controlled-provider",
+  "database": "PostgreSQL",
+  "scenario": {
+    "users": 10,
+    "configured_seconds": 60,
+    "measured_seconds": 61.19202211700008,
+    "think_seconds": 1,
+    "provider": "controlled 200 ms response; no external inference",
+    "requests_use_real_http_host": true
+  },
+  "steady": {
+    "requests": 500,
+    "errors": 0,
+    "error_rate": 0.0,
+    "p95_ms": 242.11250000007567,
+    "max_ms": 276.399174000062,
+    "mean_ms": 221.63602150599695,
+    "statuses": {
+      "200": 500
+    }
+  },
+  "steady_thresholds": {
+    "p95_ms_max": 2000,
+    "error_rate_exclusive_max": 0.01
+  },
+  "concurrent_timeouts": {
+    "users": 5,
+    "deadline_seconds": 28,
+    "maximum_seconds": 30,
+    "results": [
+      {
+        "status": 503,
+        "seconds": 28.023517197999922,
+        "retryable": true
+      },
+      {
+        "status": 503,
+        "seconds": 28.02343776500004,
+        "retryable": true
+      },
+      {
+        "status": 503,
+        "seconds": 28.023257104000095,
+        "retryable": true
+      },
+      {
+        "status": 503,
+        "seconds": 28.023107513000014,
+        "retryable": true
+      },
+      {
+        "status": 503,
+        "seconds": 28.062120319000087,
+        "retryable": true
+      }
+    ],
+    "provider_cancellations": 5,
+    "passed": true
+  },
+  "inventory_unchanged": true,
+  "successful_recipes_persisted": 500,
+  "no_partial_recipe_on_timeout": true,
+  "malformed_success_responses": 0,
+  "external_model_calls": 0,
+  "passed": true
+}

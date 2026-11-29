@@ -1,0 +1,578 @@
+{
+  "url": "https://fridgely-web.onrender.com",
+  "target_kind": "actual_production",
+  "observed_at_utc": "2026-11-28T21:19:23.046258+00:00",
+  "expected_revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+  "account_kind": "two disposable synthetic accounts",
+  "credentials_exported": false,
+  "production_load_or_attack_scan": false,
+  "requests": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "status": 200,
+      "seconds": 0.172,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/docs",
+      "status": 200,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/docs/assets/swagger-ui-bundle.js",
+      "status": 200,
+      "seconds": 0.438,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/openapi.json",
+      "status": 200,
+      "seconds": 0.656,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts",
+      "status": 201,
+      "seconds": 1.578,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.5,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/accounts",
+      "status": 201,
+      "seconds": 1.61,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.593,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.078,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.14,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shopping-items",
+      "status": 201,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.141,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/{owned-id}",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/{owned-id}",
+      "status": 200,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/inventory",
+      "status": 201,
+      "seconds": 0.079,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/inventory/{owned-id}",
+      "status": 200,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/inventory/{owned-id}",
+      "status": 204,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.5,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.157,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/profile/password",
+      "status": 204,
+      "seconds": 3.046,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 401,
+      "seconds": 0.11,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 401,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 401,
+      "seconds": 1.578,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "seconds": 1.594,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.125,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/inventory/{owned-id}",
+      "status": 404,
+      "seconds": 0.093,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.094,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.188,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/sessions",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/favorites",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/history",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/shopping-items",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "POST",
+      "path": "/api/recipes/generate",
+      "status": 502,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/inventory",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    },
+    {
+      "method": "GET",
+      "path": "/api/profile/preferences",
+      "status": 200,
+      "seconds": 0.109,
+      "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+    }
+  ],
+  "checks": [
+    {
+      "name": "public source identity and API schema",
+      "passed": true
+    },
+    {
+      "name": "manual quantity edit preserves item identity and persists",
+      "passed": true
+    },
+    {
+      "name": "manual quantity restore preserves all inventory records",
+      "passed": true
+    },
+    {
+      "name": "explicit zero edit is retained accurately",
+      "passed": true
+    },
+    {
+      "name": "shopping amount replacement updates one owned row",
+      "passed": true
+    },
+    {
+      "name": "returning sign-in preserves measured inventory",
+      "passed": true
+    },
+    {
+      "name": "password rotation revokes old tokens and preserves records",
+      "passed": true
+    },
+    {
+      "name": "second account has no foreign stock",
+      "passed": true
+    },
+    {
+      "name": "foreign removal leaves owner stock unchanged",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: all five mood controls are available",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: actual UI generation observes expected source",
+      "passed": true
+    },
+    {
+      "name": "Normal with 14 measured pantry entries UI: actual UI generation returns complete recipes",
+      "passed": false
+    },
+    {
+      "name": "Normal with 14 measured pantry entries browser flow completes on the intended target",
+      "passed": false
+    }
+  ],
+  "generations": [
+    {
+      "scenario": "Normal with 14 measured pantry entries",
+      "kind": "normal",
+      "status": 502,
+      "seconds": 23.083,
+      "recipes": [],
+      "browser": {
+        "target_kind": "actual_production",
+        "status": 502,
+        "seconds": 23.083435100000003,
+        "recipes": [],
+        "incomplete": false,
+        "requests": [
+          {
+            "method": "POST",
+            "path": "/api/sessions",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/favorites",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/inventory",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/history",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/shopping-items",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "GET",
+            "path": "/api/profile/preferences",
+            "status": 200,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          },
+          {
+            "method": "POST",
+            "path": "/api/recipes/generate",
+            "status": 502,
+            "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15"
+          }
+        ],
+        "checks": [
+          {
+            "name": "all five mood controls are available",
+            "passed": true
+          },
+          {
+            "name": "actual UI generation observes expected source",
+            "passed": true
+          },
+          {
+            "name": "actual UI generation returns complete recipes",
+            "passed": false
+          }
+        ],
+        "viewed_recipe_ids": [],
+        "successful": false,
+        "revision": "94e98abf630a0b8fc3c775222f01eeb0d95d2c15",
+        "error": {
+          "stage": "real-generation",
+          "type": "Error",
+          "message": "Production browser check failed; authentication values were not exported."
+        }
+      },
+      "inventory_unchanged": true,
+      "preferences_unchanged": true
+    }
+  ],
+  "external_generation_requests": 1,
+  "generation_request_unit": "Public feature API invocations; a normal/Quick invocation may fan out to parallel provider calls",
+  "manual_recipe_review_pending": true,
+  "automated_checks_passed": false,
+  "failure": {
+    "type": "AssertionError",
+    "message": "Failed live check: Normal with 14 measured pantry entries browser flow completes on the intended target"
+  },
+  "completed_at_utc": "2026-11-28T21:20:09.257783+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "name": "Fridgely measured release conditions",
+  "project": "fridgely",
+  "revision": "31f3b4a71ffd84b6d7330ee09a18e19e5ad2960b",
+  "conditions": {
+    "bugs": [
+      "GT",
+      "0"
+    ],
+    "vulnerabilities": [
+      "GT",
+      "0"
+    ],
+    "coverage": [
+      "LT",
+      "90"
+    ],
+    "blocker_violations": [
+      "GT",
+      "0"
+    ],
+    "critical_violations": [
+      "GT",
+      "0"
+    ]
+  }
+}

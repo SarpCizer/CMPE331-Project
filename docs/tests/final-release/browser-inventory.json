@@ -1,5 +1,5 @@
 {
-  "source_revision": "93d60d0c425f2ba1b6e61d13b03db484982be0b5",
+  "source_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
   "files": [
     {
       "path": "frontend/tests/completion.spec.js",
@@ -15,6 +15,11 @@
       "path": "frontend/tests/entry-units.spec.js",
       "cases": 2,
       "git_blob_sha": "9eb56cae2507b847107909b7897e1e3f4960a704"
+    },
+    {
+      "path": "frontend/tests/generation-resilience.spec.js",
+      "cases": 2,
+      "git_blob_sha": "d031de600082578b0a49c83c400caebe3806a705"
     },
     {
       "path": "frontend/tests/kitchen.spec.js",

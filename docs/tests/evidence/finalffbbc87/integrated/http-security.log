@@ -1,0 +1,20 @@
+✔ B-AUTH-01 registration returns public account fields and enables sign-in (159.901215ms)
+✔ B-AUTH-02 normalized duplicate email is rejected (168.989424ms)
+✔ B-AUTH-03 invalid registration does not reserve the email (55.896195ms)
+✔ B-AUTH-04 wrong and unknown credentials return no token (193.925256ms)
+✔ B-AUTH-05 issued JWT has finite expiry and a signature (103.679658ms)
+✔ B-PREF-01 save and explicitly clear both preference lists (126.014382ms)
+✔ B-PREF-02 invalid lists do not partially change preferences (109.299094ms)
+✔ B-SEC-01 every protected method rejects missing and malformed tokens (45.619992ms)
+✔ B-SEC-02 a modified JWT payload is rejected (97.118516ms)
+✔ B-SEC-05 unsigned JWT algorithm cannot bypass verification (96.395592ms)
+✔ B-SEC-03 two users cannot list or delete each other inventory (214.999126ms)
+✔ B-SEC-04 profile and shopping remain isolated, including supplied owner IDs (231.238096ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1652.317825

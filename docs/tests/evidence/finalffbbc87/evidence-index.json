@@ -1,0 +1,222 @@
+{
+  "source_revision": "ffbbc876f15ff2f237139cc59c41a1e7d27c9284",
+  "ci_run_id": 46187587994,
+  "files": {
+    "ci-artifacts.json": {
+      "bytes": 7362,
+      "sha256": "dbc7545498b363cf908b741ed2bcc4cccb8b4e099dc74e068df0be903617af24"
+    },
+    "ci-jobs.json": {
+      "bytes": 18753,
+      "sha256": "480d6f61944a0cfe08e076b16b5373cf6941f4cadc6bdee6bc10b7ce8f738cc6"
+    },
+    "container/container-smoke.json": {
+      "bytes": 2614,
+      "sha256": "ba272d9e7af99b2065d482c155a3ca206aa4d238a505fb45b642bcbd1e953eff"
+    },
+    "coverage-policy/coverage-gate-canary.json": {
+      "bytes": 55,
+      "sha256": "5ea1451c64e1d597de88ad11bcc355e55c0cbecce51f01856781e42297879e77"
+    },
+    "coverage-policy/coverage-gate.json": {
+      "bytes": 507,
+      "sha256": "3892a95ff4db9468ad5268a1a7d33f31d932e0a22b2108240bb2d0a3d4950e2a"
+    },
+    "integrated/acceptance.log": {
+      "bytes": 2624,
+      "sha256": "02c218aedb196aabe91ab3e12ffe0a3b9ceccfc4c5cfd2c42957772144d83b06"
+    },
+    "integrated/backend-coverage.json": {
+      "bytes": 286539,
+      "sha256": "001ad87df96f15a0d0117741310eb3cbb7ea2e396288f167c880408a809a2f36"
+    },
+    "integrated/backend-junit.xml": {
+      "bytes": 195290,
+      "sha256": "3da8eb1daebbefee73ecdbdee002721da561a1b04ef6aec604ac0bfe085fa5d1"
+    },
+    "integrated/backend.log": {
+      "bytes": 2611,
+      "sha256": "aa62323a61e52c93844d0b8276b0a34f9502cf91238f724908c60d7b94252d34"
+    },
+    "integrated/browser-junit.xml": {
+      "bytes": 10631,
+      "sha256": "c30926cd86c905fad8f38f75f81ea7eb1c1e0374afc6949adec08d4748cfe355"
+    },
+    "integrated/browser.log": {
+      "bytes": 7494,
+      "sha256": "0deacba3847b7e997d928352de3123df819ead42949d597f1ee455ada7a7731d"
+    },
+    "integrated/frontend-coverage/coverage-summary.json": {
+      "bytes": 12025,
+      "sha256": "f7dbcbf34b1e10b8fbd5ab5c0997ad3c859cb17455dafc0d657e48163fd07f0c"
+    },
+    "integrated/frontend-dependencies.json": {
+      "bytes": 279,
+      "sha256": "5d7b214a9e8076f5becf314750b523083b82de52509ccc4e7dbd92989e2a8c9d"
+    },
+    "integrated/http-security.log": {
+      "bytes": 1061,
+      "sha256": "14e954bf2cec66585d4eeee8600ba311065a145e3de99acb423408aa61e8bf5c"
+    },
+    "integrated/penetration.json": {
+      "bytes": 943,
+      "sha256": "b8d614321622bbbd6438a53a2c598bb5a63e4ce3e6c15b760f8a8ee401b5798e"
+    },
+    "integrated/postgresql-load.json": {
+      "bytes": 2022,
+      "sha256": "f7fdab70a03f39f0201bf2eaa07b74e1687fcfd7416b5bb4e40e9149859b0b1c"
+    },
+    "integrated/provider-timeout.json": {
+      "bytes": 159,
+      "sha256": "e8f41a55f46f273d8f6b7171be83c147573b9298e9024d9b65711f6a52b49f91"
+    },
+    "integrated/python-dependencies.json": {
+      "bytes": 3654,
+      "sha256": "1548628e02620057fd305650adae7fb70d45b44aca6eaaf425ac8bc6dc069c29"
+    },
+    "integrated/recipe-generation-load.json": {
+      "bytes": 1851,
+      "sha256": "bda342ec064fe1ddd19f2fca5985501d6888dd527b9de0e59c23f288cb959ab2"
+    },
+    "integrated/skip-audit.json": {
+      "bytes": 232,
+      "sha256": "55a1a3519311f757ab7b917972126a64e6111a179f57d9099e703b2208a83810"
+    },
+    "live/attempt-1-http502.json": {
+      "bytes": 15992,
+      "sha256": "13d69a96bd75ad7a0c0ef1ef225f28d91de56f11b2c82527760f32f2d0234eee"
+    },
+    "live/attempt-2-mobile-overflow.json": {
+      "bytes": 47338,
+      "sha256": "d4fd56784ca3de739978bfc4beb2c6db2cfa8b482a8a8771cf5a7150fd43cb48"
+    },
+    "live/source-equivalence.json": {
+      "bytes": 59311,
+      "sha256": "0501c6b7faeec852f41c88b0ae0ccf73c61905b3d9c11b96b3081b8de2835046"
+    },
+    "local/ayse-preparation-green.xml": {
+      "bytes": 16245,
+      "sha256": "0baee5e5311e44a87864d07d094a9a3bef5c9e01b93b334334239507d6160204"
+    },
+    "local/ayse-preparation-red.xml": {
+      "bytes": 15817,
+      "sha256": "6bcb2e988767f54b387b75ff02d80c5e5720caa60d7266b9f945e683a71322ec"
+    },
+    "local/backend-66e1ffe-failed.xml": {
+      "bytes": 330289,
+      "sha256": "9fce0a3d3e7b25856776daef7c855114c0055eb677af93444788cb55940ed67a"
+    },
+    "local/backend-junit.xml": {
+      "bytes": 333764,
+      "sha256": "e259f6547420015da3b6733454706f69664aaaf799b96deb21f96febc4fdfc31"
+    },
+    "local/contracted-omission-red.xml": {
+      "bytes": 1366,
+      "sha256": "190fc94e94fe12310b431f48e37ca627d422e25cf29082fcb9041e7eaaa29bf4"
+    },
+    "local/preparation-red.xml": {
+      "bytes": 18258,
+      "sha256": "c9076f976f48a1aaf2e42bf17a0fd0fad0163d923af684678adabebb804fc88c"
+    },
+    "local/skip-pair-audit.json": {
+      "bytes": 140541,
+      "sha256": "81ac651319798cb5c35dbaf0587944813b63fa3a46df5eaa8aee3d3cb1644388"
+    },
+    "local/source.json": {
+      "bytes": 249,
+      "sha256": "1b0da5243ee0f4353b55ede50e58de0ce9a8159256b7643d196b63658129e1cc"
+    },
+    "mutation/mutation.json": {
+      "bytes": 45533,
+      "sha256": "84c1f69cedd2aae7f887d89def90fcff8fcdb3b5395f4ceb8885c2b66c25578b"
+    },
+    "release/accepted-pr.json": {
+      "bytes": 1386,
+      "sha256": "1203de48a964f9ca082b10f882e25c5f15d4815c7a10a892a1cb9a3c8eecbf63"
+    },
+    "release/main-ci-jobs.json": {
+      "bytes": 18753,
+      "sha256": "ee54cc66ebdbb14c4ab1273ffe708047ded71af54b4b491c97663653a3c4104e"
+    },
+    "release/progress.json": {
+      "bytes": 1281,
+      "sha256": "fdb197855b9975f6bd4740b4098345b73788ec45176d8523d9ea1721ba663031"
+    },
+    "secret/gitleaks.json": {
+      "bytes": 3,
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570"
+    },
+    "secret/secret-gate-canary.json": {
+      "bytes": 80,
+      "sha256": "44c5ed3f3a5f51569cf530818bfc34e2d9d17dbd0250bebeef7a979f7ee644e9"
+    },
+    "sonar/compute-task.json": {
+      "bytes": 577,
+      "sha256": "0032fac55f7cf350a1c8d6c66b5a586ac6f2828791519fcbdfad24adb1e4abc6"
+    },
+    "sonar/configured-gate.json": {
+      "bytes": 418,
+      "sha256": "5e9dab23cbd41f400cd7761e9457fb8a6e115a808714a6deaa8164dba5e4bd7b"
+    },
+    "sonar/dashboard-capture.json": {
+      "bytes": 286,
+      "sha256": "c0895b9c93e5cdc04f4c6ed80a20ab58c09080d3bdef843f8a7a922823af2164"
+    },
+    "sonar/dashboard.png": {
+      "bytes": 237101,
+      "sha256": "020bec4e104cdbc2a89d47f319ddd7b1b180f752aad73847f0c5cf06d463ccbd"
+    },
+    "sonar/gate-regressions.log": {
+      "bytes": 1516,
+      "sha256": "ff24e500cc9c0749b84223e383c2055ef3918b7057f3c366822f5ee45fbed82e"
+    },
+    "sonar/issues.json": {
+      "bytes": 91,
+      "sha256": "a6d8d1611f31296d4595fe3e49a52035d65d13f49178d01246717f7f5d80aabb"
+    },
+    "sonar/metrics.json": {
+      "bytes": 1215,
+      "sha256": "92d1000e68a8873041a170c628a9dd7040b8819a91fa37c38b8a94283be4460b"
+    },
+    "sonar/quality-gate.json": {
+      "bytes": 970,
+      "sha256": "664c79c3dcd8b41829bec16ca8ad1ebd19555d17893e6b960cc0f29e4e91ed56"
+    },
+    "sonar/quality-policy.json": {
+      "bytes": 496,
+      "sha256": "b5bf450ba317c6cfb9e46e7d621c580089cfcc92be4ce445a1ed3f3d21402a29"
+    },
+    "sonar/security-hotspots.json": {
+      "bytes": 152,
+      "sha256": "54d8ae054cf7cdd8aecc705fa4e693c0b3743db57fda8aa3be576f2fcf24a93d"
+    },
+    "sonar/server.json": {
+      "bytes": 107,
+      "sha256": "f9052ba30a2c28275dfccce0ca999708bd478a51f183c7f039b7c29277dc81a3"
+    },
+    "sonar/source-identity.json": {
+      "bytes": 166,
+      "sha256": "ef3f5915d84e227572be40b9ece489af25789845f75f8647cf23675b82f6818e"
+    },
+    "zap/scanner.log": {
+      "bytes": 7489,
+      "sha256": "834ae8273418b6baee0246f56a0ef34e7077c640227dfcc828d6695e64bffcfd"
+    },
+    "zap/summary.json": {
+      "bytes": 1382,
+      "sha256": "0c6cc3e7f0eefcc0779e62334fe726d052db1b2717517daf5e0fc199eb2d67a0"
+    },
+    "zap/zap-report.html": {
+      "bytes": 109089,
+      "sha256": "57c4a632712875131fe265f4e1fc494c0dfa27857b6eb0d3ce019d67df84cd94"
+    },
+    "zap/zap-report.json": {
+      "bytes": 32698,
+      "sha256": "9b5d15afc0dba4f7bf7226cc56ad7e53a4e25af96e75e2ef7e148f6035a80af9"
+    },
+    "zap-host.log": {
+      "bytes": 197,
+      "sha256": "92dd86d27af7df5e976b2c02d789e5c204325328d591ca6b1e59216a1778e33d"
+    }
+  }
+}

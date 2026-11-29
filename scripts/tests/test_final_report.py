@@ -19,7 +19,7 @@ class FinalReportTests(unittest.TestCase):
         self.base = self.root/'docs/tests'
         shutil.copytree(report.BASE,self.base)
         scripts = self.root/'scripts/tests';scripts.mkdir(parents=True)
-        for name in ('export_final_report.py','review_follow_up.py'):
+        for name in ('export_final_report.py','review_follow_up.py','final_release_evidence.py','audit_skips.py'):
             shutil.copy2(report.ROOT/'scripts/tests'/name,scripts/name)
         self.output = self.root/'build/not-created/final'
 
@@ -33,14 +33,25 @@ class FinalReportTests(unittest.TestCase):
         self.assertFalse(self.output.exists())
         result = self.run_export()
         self.assertEqual(result.returncode,0,result.stderr)
-        self.assertTrue((self.output/'Fridgely-Final-Software-Test-Report.pdf').read_bytes().startswith(b'%PDF-'))
-        text = (self.output/'Fridgely-Final-Software-Test-Report.md').read_text(encoding='utf-8')
+        config=report.read(self.base/'final-report-input.json')
+        name='Fridgely-Software-Test-Report-Review-Copy' if config.get('publication_status')=='review-candidate' else 'Fridgely-Final-Software-Test-Report'
+        self.assertTrue((self.output/(name+'.pdf')).read_bytes().startswith(b'%PDF-'))
+        text = (self.output/(name+'.md')).read_text(encoding='utf-8')
         self.assertIn(report.read(self.base/'final-report-input.json')['source_revision'],text)
         self.assertIn('completion.spec.js',text)
         self.assertIn('failed the 500 ms requirement',text)
         self.assertIn('371.47',text)
         self.assertIn('28 unique',text)
         self.assertEqual(len(list((self.output/'final-release/figures').glob('*.svg'))),3)
+        if config.get('publication_status')=='review-candidate':
+            self.assertIn('Review copy - release gates pending',text)
+            root=self.base/config['evidence_root']
+            if (root/'release/progress.json').is_file():
+                self.assertIn('final publication and successful live verification remain pending',text)
+                self.assertIn('HTTP 502',text)
+                self.assertIn('360px width check failed',text)
+            else:
+                self.assertIn('independent peer approval, protected-main merge and exact-source live verification remain pending',text)
 
     def test_mismatched_revision_cannot_publish(self):
         config = report.read(self.base/'final-report-input.json');config['source_revision']='0'*40
@@ -78,7 +89,6 @@ class FinalReportTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'evaluated Sonar conditions'):
             report.load(self.base)
 
-
 class FinalEvidenceCheckoutTests(unittest.TestCase):
     def git(self,*args):
         return subprocess.check_output(['git','-c','safe.directory='+str(report.ROOT),'-C',str(report.ROOT),*args])
@@ -101,6 +111,15 @@ class FinalEvidenceCheckoutTests(unittest.TestCase):
             with self.subTest(path=item['path']):
                 actual = self.git('rev-parse',config['source_revision']+':'+item['path']).decode().strip()
                 self.assertEqual(actual,item['git_blob_sha'])
+
+    def test_historical_charts_are_not_overwritten_by_a_new_report_edition(self):
+        historical='73fc27d148f074ee99bf6660e4db5af14b1099b1'
+        for name in ('final-coverage.svg','final-current-load.svg','final-historical-load.svg'):
+            path='docs/tests/final-release/figures/'+name
+            with self.subTest(path=path):
+                original=self.git('show',historical+':'+path).replace(b'\r\n',b'\n')
+                self.assertEqual(hashlib.sha256(original).hexdigest(),
+                    hashlib.sha256((report.ROOT/path).read_bytes().replace(b'\r\n',b'\n')).hexdigest())
 
 
 if __name__ == '__main__': unittest.main()

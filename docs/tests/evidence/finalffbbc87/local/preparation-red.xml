@@ -1,0 +1,271 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="13" time="0.578" timestamp="2026-11-28T22:28:58.651220+03:00" hostname="Sarp"><testcase classname="tests.test_recipe_preparation" name="test_explicit_seasoning_omissions_preserve_complete_recipes[Serve without salt.]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">instruction = 'Serve without salt.'
+
+    @pytest.mark.parametrize('instruction', [
+        'Serve without salt.',
+        'Do not add salt.',
+        'No salt is needed.',
+        'Skip the pepper.',
+        'Serve without salt and pepper.',
+        'Bake without adding black pepper.',
+    ])
+    def test_explicit_seasoning_omissions_preserve_complete_recipes(instruction):
+        candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+            'steps': ['Place the fish in a baking dish.', 'Bake for 20 minutes.', instruction]}
+&gt;       recipe, = validate_batch([candidate], (), curate=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_recipe_preparation.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipes = [RecipeDTO(id='948186998fc34f6aaa5917c9a6ece79c', title='Tomato rice', ingredients=['fish'], ingredientAmounts=['200 g...ing dish.', 'Bake for 20 minutes.', 'Serve without salt.'], cookingMinutes=20.0, caloriesPerServing=325.0, servings=2)]
+curate = True
+
+    def reviewed_batch(recipes, *, curate):
+        reviewed = []
+        for recipe in recipes:
+            try:
+                recipe = review_recipe(recipe)
+            except ValueError as error:
+                if not curate or not isinstance(error, RecipeQualityError):
+                    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+                logging.getLogger(__name__).warning('Recipe candidate withheld code=%s', error.code)
+                continue
+            reviewed.append(recipe)
+        if not reviewed:
+&gt;           raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E           fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.
+
+backend\src\fridgely_recipes\service.py:58: RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_explicit_seasoning_omissions_preserve_complete_recipes[Do not add salt.]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">instruction = 'Do not add salt.'
+
+    @pytest.mark.parametrize('instruction', [
+        'Serve without salt.',
+        'Do not add salt.',
+        'No salt is needed.',
+        'Skip the pepper.',
+        'Serve without salt and pepper.',
+        'Bake without adding black pepper.',
+    ])
+    def test_explicit_seasoning_omissions_preserve_complete_recipes(instruction):
+        candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+            'steps': ['Place the fish in a baking dish.', 'Bake for 20 minutes.', instruction]}
+&gt;       recipe, = validate_batch([candidate], (), curate=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_recipe_preparation.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipes = [RecipeDTO(id='1ce117c19397418a8d37120b77501ac3', title='Tomato rice', ingredients=['fish'], ingredientAmounts=['200 g...baking dish.', 'Bake for 20 minutes.', 'Do not add salt.'], cookingMinutes=20.0, caloriesPerServing=325.0, servings=2)]
+curate = True
+
+    def reviewed_batch(recipes, *, curate):
+        reviewed = []
+        for recipe in recipes:
+            try:
+                recipe = review_recipe(recipe)
+            except ValueError as error:
+                if not curate or not isinstance(error, RecipeQualityError):
+                    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+                logging.getLogger(__name__).warning('Recipe candidate withheld code=%s', error.code)
+                continue
+            reviewed.append(recipe)
+        if not reviewed:
+&gt;           raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E           fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.
+
+backend\src\fridgely_recipes\service.py:58: RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_explicit_seasoning_omissions_preserve_complete_recipes[No salt is needed.]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">instruction = 'No salt is needed.'
+
+    @pytest.mark.parametrize('instruction', [
+        'Serve without salt.',
+        'Do not add salt.',
+        'No salt is needed.',
+        'Skip the pepper.',
+        'Serve without salt and pepper.',
+        'Bake without adding black pepper.',
+    ])
+    def test_explicit_seasoning_omissions_preserve_complete_recipes(instruction):
+        candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+            'steps': ['Place the fish in a baking dish.', 'Bake for 20 minutes.', instruction]}
+&gt;       recipe, = validate_batch([candidate], (), curate=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_recipe_preparation.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipes = [RecipeDTO(id='5696ac24926d4546bb792d05aeb94b08', title='Tomato rice', ingredients=['fish'], ingredientAmounts=['200 g...king dish.', 'Bake for 20 minutes.', 'No salt is needed.'], cookingMinutes=20.0, caloriesPerServing=325.0, servings=2)]
+curate = True
+
+    def reviewed_batch(recipes, *, curate):
+        reviewed = []
+        for recipe in recipes:
+            try:
+                recipe = review_recipe(recipe)
+            except ValueError as error:
+                if not curate or not isinstance(error, RecipeQualityError):
+                    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+                logging.getLogger(__name__).warning('Recipe candidate withheld code=%s', error.code)
+                continue
+            reviewed.append(recipe)
+        if not reviewed:
+&gt;           raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E           fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.
+
+backend\src\fridgely_recipes\service.py:58: RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_explicit_seasoning_omissions_preserve_complete_recipes[Skip the pepper.]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">instruction = 'Skip the pepper.'
+
+    @pytest.mark.parametrize('instruction', [
+        'Serve without salt.',
+        'Do not add salt.',
+        'No salt is needed.',
+        'Skip the pepper.',
+        'Serve without salt and pepper.',
+        'Bake without adding black pepper.',
+    ])
+    def test_explicit_seasoning_omissions_preserve_complete_recipes(instruction):
+        candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+            'steps': ['Place the fish in a baking dish.', 'Bake for 20 minutes.', instruction]}
+&gt;       recipe, = validate_batch([candidate], (), curate=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_recipe_preparation.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipes = [RecipeDTO(id='67ffea45cceb40949d925b23241cedf6', title='Tomato rice', ingredients=['fish'], ingredientAmounts=['200 g...baking dish.', 'Bake for 20 minutes.', 'Skip the pepper.'], cookingMinutes=20.0, caloriesPerServing=325.0, servings=2)]
+curate = True
+
+    def reviewed_batch(recipes, *, curate):
+        reviewed = []
+        for recipe in recipes:
+            try:
+                recipe = review_recipe(recipe)
+            except ValueError as error:
+                if not curate or not isinstance(error, RecipeQualityError):
+                    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+                logging.getLogger(__name__).warning('Recipe candidate withheld code=%s', error.code)
+                continue
+            reviewed.append(recipe)
+        if not reviewed:
+&gt;           raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E           fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.
+
+backend\src\fridgely_recipes\service.py:58: RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_explicit_seasoning_omissions_preserve_complete_recipes[Serve without salt and pepper.]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">instruction = 'Serve without salt and pepper.'
+
+    @pytest.mark.parametrize('instruction', [
+        'Serve without salt.',
+        'Do not add salt.',
+        'No salt is needed.',
+        'Skip the pepper.',
+        'Serve without salt and pepper.',
+        'Bake without adding black pepper.',
+    ])
+    def test_explicit_seasoning_omissions_preserve_complete_recipes(instruction):
+        candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+            'steps': ['Place the fish in a baking dish.', 'Bake for 20 minutes.', instruction]}
+&gt;       recipe, = validate_batch([candidate], (), curate=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_recipe_preparation.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipes = [RecipeDTO(id='b3a1abbe3fb342d2980bfb5588f1d4b3', title='Tomato rice', ingredients=['fish'], ingredientAmounts=['200 g... 'Bake for 20 minutes.', 'Serve without salt and pepper.'], cookingMinutes=20.0, caloriesPerServing=325.0, servings=2)]
+curate = True
+
+    def reviewed_batch(recipes, *, curate):
+        reviewed = []
+        for recipe in recipes:
+            try:
+                recipe = review_recipe(recipe)
+            except ValueError as error:
+                if not curate or not isinstance(error, RecipeQualityError):
+                    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+                logging.getLogger(__name__).warning('Recipe candidate withheld code=%s', error.code)
+                continue
+            reviewed.append(recipe)
+        if not reviewed:
+&gt;           raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E           fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.
+
+backend\src\fridgely_recipes\service.py:58: RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_explicit_seasoning_omissions_preserve_complete_recipes[Bake without adding black pepper.]" time="0.001"><failure message="fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.">instruction = 'Bake without adding black pepper.'
+
+    @pytest.mark.parametrize('instruction', [
+        'Serve without salt.',
+        'Do not add salt.',
+        'No salt is needed.',
+        'Skip the pepper.',
+        'Serve without salt and pepper.',
+        'Bake without adding black pepper.',
+    ])
+    def test_explicit_seasoning_omissions_preserve_complete_recipes(instruction):
+        candidate = {**RECIPE, 'ingredients': ['fish'], 'ingredientAmounts': ['200 g'],
+            'steps': ['Place the fish in a baking dish.', 'Bake for 20 minutes.', instruction]}
+&gt;       recipe, = validate_batch([candidate], (), curate=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend\tests\test_recipe_preparation.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\src\fridgely_recipes\service.py:85: in validate_batch
+    return reviewed_batch(recipes, curate=curate)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+recipes = [RecipeDTO(id='9166ed6bc4534f009c47e69d7521c7c3', title='Tomato rice', ingredients=['fish'], ingredientAmounts=['200 g...ake for 20 minutes.', 'Bake without adding black pepper.'], cookingMinutes=20.0, caloriesPerServing=325.0, servings=2)]
+curate = True
+
+    def reviewed_batch(recipes, *, curate):
+        reviewed = []
+        for recipe in recipes:
+            try:
+                recipe = review_recipe(recipe)
+            except ValueError as error:
+                if not curate or not isinstance(error, RecipeQualityError):
+                    raise RecipeError(502, 'The recipe service returned an invalid response.') from None
+                logging.getLogger(__name__).warning('Recipe candidate withheld code=%s', error.code)
+                continue
+            reviewed.append(recipe)
+        if not reviewed:
+&gt;           raise RecipeError(502, 'The recipe service returned no usable complete recipes. Please try again.')
+E           fridgely_recipes.service.RecipeError: The recipe service returned no usable complete recipes. Please try again.
+
+backend\src\fridgely_recipes\service.py:58: RecipeError</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_an_omission_does_not_hide_a_separate_required_unlisted_seasoning[Serve without salt; add pepper.]" time="0.001" /><testcase classname="tests.test_recipe_preparation" name="test_an_omission_does_not_hide_a_separate_required_unlisted_seasoning[Do not add salt, but season with pepper.]" time="0.000" /><testcase classname="tests.test_recipe_preparation" name="test_an_omission_does_not_hide_a_separate_required_unlisted_seasoning[Serve without salt and season with pepper.]" time="0.000" /><testcase classname="tests.test_recipe_preparation" name="test_an_omission_does_not_hide_a_separate_required_unlisted_seasoning[Do not forget to add salt.]" time="0.000" /><testcase classname="tests.test_recipe_preparation" name="test_generic_baking_only_applies_to_the_food_previously_placed[chicken-fish]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">first_food = 'chicken', other_food = 'fish'
+
+    @pytest.mark.parametrize('first_food,other_food', [('chicken','fish'),('potatoes','fish')])
+    def test_generic_baking_only_applies_to_the_food_previously_placed(first_food,other_food):
+        candidate = {**RECIPE, 'ingredients': [first_food,other_food,'salt'],
+            'ingredientAmounts': ['200 g','200 g','2 g'],
+            'steps': [f'Place the {first_food} in a baking dish.', 'Bake for 20 minutes.',
+                      f'Season the {other_food} with salt.', 'Serve.']}
+&gt;       with pytest.raises(RecipeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RecipeError
+
+backend\tests\test_recipe_preparation.py:155: Failed</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_generic_baking_only_applies_to_the_food_previously_placed[potatoes-fish]" time="0.001"><failure message="Failed: DID NOT RAISE RecipeError">first_food = 'potatoes', other_food = 'fish'
+
+    @pytest.mark.parametrize('first_food,other_food', [('chicken','fish'),('potatoes','fish')])
+    def test_generic_baking_only_applies_to_the_food_previously_placed(first_food,other_food):
+        candidate = {**RECIPE, 'ingredients': [first_food,other_food,'salt'],
+            'ingredientAmounts': ['200 g','200 g','2 g'],
+            'steps': [f'Place the {first_food} in a baking dish.', 'Bake for 20 minutes.',
+                      f'Season the {other_food} with salt.', 'Serve.']}
+&gt;       with pytest.raises(RecipeError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE RecipeError
+
+backend\tests\test_recipe_preparation.py:155: Failed</failure></testcase><testcase classname="tests.test_recipe_preparation" name="test_a_shared_generic_cooking_step_can_apply_to_both_named_proteins" time="0.000" /></testsuite></testsuites>
