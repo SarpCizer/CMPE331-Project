@@ -54,7 +54,7 @@ def used_in_preparation(required,steps,*,all_words):
             if not present or (all_words and present!=required):
                 continue
             # A standalone optional accompaniment is not the requested dish's core.
-            if tokens[:2]==['serve','with'] or tokens[:1]==['garnish']:
+            if tokens[:1] in (['serve'],['garnish']):
                 continue
             if any(not omission_before(tokens[:i]) and not omission_after(tokens[i+1:i+6])
                    for i,token in enumerate(tokens) if token in present):

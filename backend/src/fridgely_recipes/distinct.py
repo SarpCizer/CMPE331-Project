@@ -1,5 +1,6 @@
 """Remove presentation-only duplicates after every candidate passed validation."""
 from decimal import Decimal
+import re
 from .dish_contract import words
 
 
@@ -13,7 +14,9 @@ def distinct_recipes(recipes):
             dimension={'kg':'g','L':'ml'}.get(unit,unit)
             dose=Decimal(number)*factor/recipe.servings
             amounts.append((words(name),dimension,dose.normalize()))
-        signature=(tuple(sorted(amounts)),tuple(words(step) for step in recipe.steps))
+        # Durations and temperatures distinguish preparation, even with equal doses.
+        steps=tuple((words(step),tuple(re.findall(r'\d+(?:[.,]\d+)?',step))) for step in recipe.steps)
+        signature=(tuple(sorted(amounts)),steps)
         if signature not in seen:
             seen.add(signature);result.append(recipe)
     return result
